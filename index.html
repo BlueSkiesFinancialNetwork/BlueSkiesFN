@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blue Skies Financial Network | Fee-only financial planning for pilots</title>
+  <meta name="description" content="Fee-only financial planning built for pilots, from cadets to captains. Book an intro call with Trevor at Blue Skies Financial Network.">
+  <meta name="theme-color" content="#004B8D">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Blue Skies Financial Network">
+  <meta property="og:description" content="Fee-only financial planning built for pilots, from cadets to captains.">
+  <meta property="og:image" content="assets/video/hero-poster.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <!-- Every "See if you're a fit" and "Book a call" button carries data-book.
+       Put the Calendly link in data-calendly below and site.js points them all at it. -->
+  <div id="config" data-calendly="" hidden></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Blue Skies Financial Network, home">
+        <img class="logo-rev" src="assets/brand/logo-reversed.svg" alt="" width="206" height="48">
+        <img class="logo-pri" src="assets/brand/logo-primary.svg" alt="" width="206" height="48">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#who-we-serve">Who We Serve</a></li>
+          <li><a href="#approach">Our Approach</a></li>
+          <li><a href="#why">Why Blue Skies</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-small" href="#book" data-book>See if you're a fit.</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. Hero -->
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="hero-media" aria-hidden="true">
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcset="assets/video/hero-poster-portrait.jpg">
+          <img src="assets/video/hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+        </picture>
+        <video muted loop playsinline preload="none" disablepictureinpicture
+          data-src-portrait="assets/video/hero-portrait.mp4"
+          data-src-1080="assets/video/hero-1080.mp4"
+          data-src-1440="assets/video/hero-1440.mp4"></video>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-copy">
+        <h1 class="hero-title">
+          <span class="hero-static">Financial Planning built for</span>
+          <span class="rotator" aria-hidden="true" data-rotator
+            data-words="Pilots|Captains|First Officers|Cadets|Part 91 Pilots|Military Pilots|Hobby Aviators|Regional Pilots|Hour Builders|Part 135 Pilots|Flight Attendants|Flight Instructors|Pilot Couples"><span class="rotator-word is-current">Pilots</span></span>
+          <span class="sr-only">pilots, captains, first officers, cadets, Part 91 pilots, military pilots, hobby aviators, regional pilots, hour builders, Part 135 pilots, flight attendants, flight instructors, and pilot couples</span>
+        </h1>
+        <div class="hero-cta">
+          <a class="btn btn-light btn-lg" href="#book" data-book>See if you're a fit. <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#airlines"><span class="sr-only">Scroll to the next section</span></a>
+    </section>
+
+    <!-- 2. Airline logo strip -->
+    <section class="airlines" id="airlines" aria-labelledby="airlines-title">
+      <div class="wrap">
+        <header class="section-head center reveal">
+          <svg class="wingmark" viewBox="0 0 46 20" aria-hidden="true"><rect x="0" y="0" width="30" height="3.2" rx="1.6"/><rect x="6" y="5.5" width="27" height="3.2" rx="1.6"/><rect x="12" y="11" width="24" height="3.2" rx="1.6"/><rect x="18" y="16.5" width="21" height="3.2" rx="1.6"/></svg>
+          <h2 id="airlines-title">Pilots we serve fly for.</h2>
+        </header>
+      </div>
+      <div class="marquee reveal">
+        <div class="marquee-track">
+          <ul class="marquee-list">
+            <li><img src="assets/logos/delta.png" alt="Delta Air Lines" style="--h:28px" loading="lazy"></li>
+            <li><img src="assets/logos/united.png" alt="United Airlines" style="--h:30px" loading="lazy"></li>
+            <li><img src="assets/logos/american.png" alt="American Airlines" style="--h:35px" loading="lazy"></li>
+            <li><img src="assets/logos/southwest.png" alt="Southwest Airlines" style="--h:24px" loading="lazy"></li>
+            <li><img src="assets/logos/alaska.png" alt="Alaska Airlines" style="--h:38px" loading="lazy"></li>
+            <li><img src="assets/logos/jetblue.png" alt="JetBlue" style="--h:38px" loading="lazy"></li>
+            <li><img src="assets/logos/fedex.png" alt="FedEx Express" style="--h:42px" loading="lazy"></li>
+            <li><img src="assets/logos/republic.png" alt="Republic Airways" style="--h:52px" loading="lazy"></li>
+            <li><img src="assets/logos/envoy.png" alt="Envoy Air" style="--h:34px" loading="lazy"></li>
+            <li><img src="assets/logos/endeavor.png" alt="Endeavor Air" style="--h:52px" loading="lazy"></li>
+            <li><img src="assets/logos/piedmont.png" alt="Piedmont Airlines" style="--h:52px" loading="lazy"></li>
+            <li><img src="assets/logos/skywest.png" alt="SkyWest Airlines" style="--h:35px" loading="lazy"></li>
+            <li><img src="assets/logos/psa.png" alt="PSA Airlines" style="--h:32px" loading="lazy"></li>
+            <li><img src="assets/logos/netjets.png" alt="NetJets" style="--h:37px" loading="lazy"></li>
+            <li><img src="assets/logos/flexjet.png" alt="Flexjet" style="--h:33px" loading="lazy"></li>
+          </ul>
+          <ul class="marquee-list" aria-hidden="true">
+            <li><img src="assets/logos/delta.png" alt="" style="--h:28px" loading="lazy"></li>
+            <li><img src="assets/logos/united.png" alt="" style="--h:30px" loading="lazy"></li>
+            <li><img src="assets/logos/american.png" alt="" style="--h:35px" loading="lazy"></li>
+            <li><img src="assets/logos/southwest.png" alt="" style="--h:24px" loading="lazy"></li>
+            <li><img src="assets/logos/alaska.png" alt="" style="--h:38px" loading="lazy"></li>
+            <li><img src="assets/logos/jetblue.png" alt="" style="--h:38px" loading="lazy"></li>
+            <li><img src="assets/logos/fedex.png" alt="" style="--h:42px" loading="lazy"></li>
+            <li><img src="assets/logos/republic.png" alt="" style="--h:52px" loading="lazy"></li>
+            <li><img src="assets/logos/envoy.png" alt="" style="--h:34px" loading="lazy"></li>
+            <li><img src="assets/logos/endeavor.png" alt="" style="--h:52px" loading="lazy"></li>
+            <li><img src="assets/logos/piedmont.png" alt="" style="--h:52px" loading="lazy"></li>
+            <li><img src="assets/logos/skywest.png" alt="" style="--h:35px" loading="lazy"></li>
+            <li><img src="assets/logos/psa.png" alt="" style="--h:32px" loading="lazy"></li>
+            <li><img src="assets/logos/netjets.png" alt="" style="--h:37px" loading="lazy"></li>
+            <li><img src="assets/logos/flexjet.png" alt="" style="--h:33px" loading="lazy"></li>
+          </ul>
+        </div>
+      </div>
+      <p class="disclaimer">Blue Skies Financial Network is not affiliated with or endorsed by any airline.</p>
+    </section>
+
+    <!-- 3. Who we serve -->
+    <section class="serve" id="who-we-serve" aria-labelledby="serve-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <svg class="wingmark" viewBox="0 0 46 20" aria-hidden="true"><rect x="0" y="0" width="30" height="3.2" rx="1.6"/><rect x="6" y="5.5" width="27" height="3.2" rx="1.6"/><rect x="12" y="11" width="24" height="3.2" rx="1.6"/><rect x="18" y="16.5" width="21" height="3.2" rx="1.6"/></svg>
+          <p class="eyebrow">Who we serve</p>
+          <h2 id="serve-title">Financial planning for every stage of your aviation career.</h2>
+        </header>
+
+        <div class="tiles">
+          <article class="tile reveal" data-tile>
+            <div class="tile-inner">
+              <button class="tile-face tile-front" type="button" aria-expanded="false" aria-controls="back-cadet">
+                <picture>
+                  <source srcset="assets/img/tile-cadet.webp" type="image/webp">
+                  <img src="assets/img/tile-cadet.jpg" alt="" width="900" height="1205" loading="lazy">
+                </picture>
+                <span class="tile-shade"></span>
+                <span class="tile-text">
+                  <span class="tile-num">01</span>
+                  <span class="tile-name">Cadet</span>
+                  <span class="tile-problem">Training debt and no clear path.</span>
+                  <span class="tile-blurb"><span>You're investing in a career before it pays. We help you manage training costs, build savings on a starting salary, and map the road to the right seat.</span></span>
+                </span>
+              </button>
+              <div class="tile-face tile-back" id="back-cadet" inert>
+                <button class="tile-close" type="button" data-tile-close><span aria-hidden="true">&larr;</span> Photo</button>
+                <span class="tile-name">Cadet</span>
+                <a class="tile-link" href="cadet/">Cadet planning <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tile reveal" style="--d:0.1s" data-tile>
+            <div class="tile-inner">
+              <button class="tile-face tile-front" type="button" aria-expanded="false" aria-controls="back-fo">
+                <picture>
+                  <source srcset="assets/img/tile-fo.webp" type="image/webp">
+                  <img src="assets/img/tile-fo.jpg" alt="" width="900" height="1205" loading="lazy">
+                </picture>
+                <span class="tile-shade"></span>
+                <span class="tile-text">
+                  <span class="tile-num">02</span>
+                  <span class="tile-name">First Officer</span>
+                  <span class="tile-problem">Your pay just jumped. Now what?</span>
+                  <span class="tile-blurb"><span>Income climbs fast, and so do taxes, commuting costs, and lifestyle creep. We help you turn the raise into a plan.</span></span>
+                </span>
+              </button>
+              <div class="tile-face tile-back" id="back-fo" inert>
+                <button class="tile-close" type="button" data-tile-close><span aria-hidden="true">&larr;</span> Photo</button>
+                <span class="tile-name">First Officer</span>
+                <a class="tile-link" href="first-officer/">First Officer planning <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tile reveal" style="--d:0.2s" data-tile>
+            <div class="tile-inner">
+              <button class="tile-face tile-front" type="button" aria-expanded="false" aria-controls="back-captain">
+                <picture>
+                  <source srcset="assets/img/tile-captain.webp" type="image/webp">
+                  <img src="assets/img/tile-captain.jpg" alt="" width="900" height="1205" loading="lazy">
+                </picture>
+                <span class="tile-shade"></span>
+                <span class="tile-text">
+                  <span class="tile-num">03</span>
+                  <span class="tile-name">Captain</span>
+                  <span class="tile-problem">Peak earnings, bigger decisions.</span>
+                  <span class="tile-blurb"><span>Tax strategy, retirement timing, and protecting your income all matter more now. We build a plan for the years ahead.</span></span>
+                </span>
+              </button>
+              <div class="tile-face tile-back" id="back-captain" inert>
+                <button class="tile-close" type="button" data-tile-close><span aria-hidden="true">&larr;</span> Photo</button>
+                <span class="tile-name">Captain</span>
+                <a class="tile-link" href="captain/">Captain planning <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. The Blue Skies 3 C's -->
+    <section class="three-cs" aria-labelledby="cs-title">
+      <div class="wrap cs-grid">
+        <header class="section-head reveal">
+          <svg class="wingmark" viewBox="0 0 46 20" aria-hidden="true"><rect x="0" y="0" width="30" height="3.2" rx="1.6"/><rect x="6" y="5.5" width="27" height="3.2" rx="1.6"/><rect x="12" y="11" width="24" height="3.2" rx="1.6"/><rect x="18" y="16.5" width="21" height="3.2" rx="1.6"/></svg>
+          <h2 id="cs-title">The Blue Skies 3&nbsp;C's</h2>
+        </header>
+        <ol class="cs-list">
+          <li class="c-row reveal">
+            <span class="c-num" aria-hidden="true">01</span>
+            <div>
+              <h3><svg class="wingmark" viewBox="0 0 46 20" aria-hidden="true"><rect x="0" y="0" width="30" height="3.2" rx="1.6"/><rect x="6" y="5.5" width="27" height="3.2" rx="1.6"/><rect x="12" y="11" width="24" height="3.2" rx="1.6"/><rect x="18" y="16.5" width="21" height="3.2" rx="1.6"/></svg>Clarity.</h3>
+              <p>See your whole financial life in one place, from your paycheck to your pension.</p>
+            </div>
+          </li>
+          <li class="c-row reveal" style="--d:0.08s">
+            <span class="c-num" aria-hidden="true">02</span>
+            <div>
+              <h3><svg class="wingmark" viewBox="0 0 46 20" aria-hidden="true"><rect x="0" y="0" width="30" height="3.2" rx="1.6"/><rect x="6" y="5.5" width="27" height="3.2" rx="1.6"/><rect x="12" y="11" width="24" height="3.2" rx="1.6"/><rect x="18" y="16.5" width="21" height="3.2" rx="1.6"/></svg>Confidence.</h3>
+              <p>Make the big calls, like upgrading, buying a home, or retiring, with real numbers in front of you.</p>
+            </div>
+          </li>
+          <li class="c-row reveal" style="--d:0.16s">
+            <span class="c-num" aria-hidden="true">03</span>
+            <div>
+              <h3><svg class="wingmark" viewBox="0 0 46 20" aria-hidden="true"><rect x="0" y="0" width="30" height="3.2" rx="1.6"/><rect x="6" y="5.5" width="27" height="3.2" rx="1.6"/><rect x="12" y="11" width="24" height="3.2" rx="1.6"/><rect x="18" y="16.5" width="21" height="3.2" rx="1.6"/></svg>Control.</h3>
+              <p>Stay ahead of taxes, contract changes, and life events instead of reacting to them.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. The Blue Skies Approach -->
+    <section class="approach" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <svg class="wingmark" viewBox="0 0 46 20" aria-hidden="true"><rect x="0" y="0" width="30" height="3.2" rx="1.6"/><rect x="6" y="5.5" width="27" height="3.2" rx="1.6"/><rect x="12" y="11" width="24" height="3.2" rx="1.6"/><rect x="18" y="16.5" width="21" height="3.2" rx="1.6"/></svg>
+          <p class="eyebrow">Our approach</p>
+          <h2 id="approach-title">The Blue Skies Approach</h2>
+        </header>
+        <div class="approach-grid">
+          <div class="approach-wing" aria-hidden="true">
+            <svg viewBox="150 252 420 152">
+              <path class="wing-ghost" d="M158 265 H407 Q429 265 437 292 H202 Q166 292 158 265 Z"/>
+              <path class="wing-ghost" d="M226 299 H430 Q452 299 460 326 H268 Q234 326 226 299 Z"/>
+              <path class="wing-ghost" d="M293 333 H448 Q470 333 478 360 H335 Q301 360 293 333 Z"/>
+              <path class="wing-ghost" d="M360 367 H470 Q492 367 500 395 H402 Q368 395 360 367 Z"/>
+              <path class="wing-bar" data-bar="1" fill="#82CAFF" d="M158 265 H407 Q429 265 437 292 H202 Q166 292 158 265 Z"/>
+              <path class="wing-bar" data-bar="2" fill="#57A0D9" d="M226 299 H430 Q452 299 460 326 H268 Q234 326 226 299 Z"/>
+              <path class="wing-bar" data-bar="3" fill="#2B75B3" d="M293 333 H448 Q470 333 478 360 H335 Q301 360 293 333 Z"/>
+              <path class="wing-bar" data-bar="4" fill="#004B8D" d="M360 367 H470 Q492 367 500 395 H402 Q368 395 360 367 Z"/>
+              <text class="wing-label" data-bar="1" x="452" y="284">PREFLIGHT</text>
+              <text class="wing-label" data-bar="2" x="475" y="318">FLIGHT CHECK</text>
+              <text class="wing-label" data-bar="3" x="493" y="352">FLIGHT PLAN</text>
+              <text class="wing-label" data-bar="4" x="515" y="386">IN FLIGHT</text>
+            </svg>
+          </div>
+          <div class="steps" data-steps>
+            <div class="route" aria-hidden="true"><span class="route-fill"></span></div>
+            <ol class="step-list">
+            <li class="step" data-step="1">
+              <span class="waypoint" aria-hidden="true"></span>
+              <p class="step-num">Step 01</p>
+              <h3>Preflight.</h3>
+              <p class="step-sub">Understand where you want to go.</p>
+              <p>We start with your goals: the seat you want, the base you want, when you want to stop flying, and the life you want around it. No spreadsheets yet. Just the destination.</p>
+            </li>
+            <li class="step" data-step="2">
+              <span class="waypoint" aria-hidden="true"></span>
+              <p class="step-num">Step 02</p>
+              <h3>Flight Check.</h3>
+              <p class="step-sub">Understand where you are.</p>
+              <p>We look at everything you have today: pay, debt, savings, benefits, insurance, and your airline's retirement plans. You get an honest read on where you stand.</p>
+            </li>
+            <li class="step" data-step="3">
+              <span class="waypoint" aria-hidden="true"></span>
+              <p class="step-num">Step 03</p>
+              <h3>Flight Plan.</h3>
+              <p class="step-sub">Determine how you'll get there.</p>
+              <p>We build your plan step by step: what to save, what to pay down, how to lower your taxes, and how to protect your income if you lose your medical. Every step comes with a reason you can see.</p>
+            </li>
+            <li class="step" data-step="4">
+              <span class="waypoint" aria-hidden="true"></span>
+              <p class="step-num">Step 04</p>
+              <h3>In Flight.</h3>
+              <p class="step-sub">Stay on course along the way.</p>
+              <p>Upgrades, contract changes, a new base, a new baby. We meet through the year and adjust the plan as life changes, so you stay on course.</p>
+            </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Case stories -->
+    <section class="cases" id="case-stories" aria-labelledby="cases-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <svg class="wingmark" viewBox="0 0 46 20" aria-hidden="true"><rect x="0" y="0" width="30" height="3.2" rx="1.6"/><rect x="6" y="5.5" width="27" height="3.2" rx="1.6"/><rect x="12" y="11" width="24" height="3.2" rx="1.6"/><rect x="18" y="16.5" width="21" height="3.2" rx="1.6"/></svg>
+          <h2 id="cases-title">Case stories</h2>
+        </header>
+        <div class="case-grid">
+          <article class="case-card reveal">
+            <picture>
+              <source srcset="assets/img/case-cadet.webp" type="image/webp">
+              <img src="assets/img/case-cadet.jpg" alt="" width="1400" height="930" loading="lazy" style="object-position: 38% 50%">
+            </picture>
+            <div class="case-body">
+              <p class="case-label">Illustrative example</p>
+              <h3>Case Story 1: Cadet</h3>
+              <a class="btn btn-light btn-small" href="case-stories/cadet/">See case study <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="case-card reveal" style="--d:0.1s">
+            <picture>
+              <source srcset="assets/img/case-fo.webp" type="image/webp">
+              <img src="assets/img/case-fo.jpg" alt="" width="1400" height="930" loading="lazy" style="object-position: 40% 50%">
+            </picture>
+            <div class="case-body">
+              <p class="case-label">Illustrative example</p>
+              <h3>Case Story 2: First Officer</h3>
+              <a class="btn btn-light btn-small" href="case-stories/first-officer/">See case study <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="case-card reveal" style="--d:0.2s">
+            <picture>
+              <source srcset="assets/img/case-captain.webp" type="image/webp">
+              <img src="assets/img/case-captain.jpg" alt="" width="1400" height="930" loading="lazy" style="object-position: 62% 50%">
+            </picture>
+            <div class="case-body">
+              <p class="case-label">Illustrative example</p>
+              <h3>Case Story 3: Captain</h3>
+              <a class="btn btn-light btn-small" href="case-stories/captain/">See case study <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Why Blue Skies + Meet Trevor -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <svg class="wingmark" viewBox="0 0 46 20" aria-hidden="true"><rect x="0" y="0" width="30" height="3.2" rx="1.6"/><rect x="6" y="5.5" width="27" height="3.2" rx="1.6"/><rect x="12" y="11" width="24" height="3.2" rx="1.6"/><rect x="18" y="16.5" width="21" height="3.2" rx="1.6"/></svg>
+          <h2 id="why-title">Why Blue Skies.</h2>
+        </header>
+        <div class="why-grid">
+          <div class="why-item reveal">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13.5l7.2-2.1 4.6-7.6c.4-.7 1.5-.5 1.5.3l-.8 6.2 4.9-1.4c1-.3 1.8.8 1.2 1.6l-1.1 1.4-16.5 4.7z"/><path d="M5 18.5h14"/></svg>
+            </div>
+            <h3>Our Niche.</h3>
+            <p>We work with pilots. We know the pay scales, schedules, and benefits, so you don't have to explain them.</p>
+          </div>
+          <div class="why-item reveal" style="--d:0.1s">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.9 3.9-6 7.5-6s6.6 2.1 7.5 6"/></svg>
+            </div>
+            <h3>Our People.</h3>
+            <p>You work directly with Trevor, not a call center or a rotating team.</p>
+          </div>
+          <div class="why-item reveal" style="--d:0.2s">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.4-7.5 9.8-4.4-1.4-7.5-5.2-7.5-9.8V5.8z"/><path d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg>
+            </div>
+            <h3>Fee Only.</h3>
+            <p>No commissions and nothing to sell. Our only job is you.</p>
+          </div>
+        </div>
+        <div class="why-more reveal">
+          <a class="btn btn-outline" href="why-blue-skies/">Learn more <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="trevor" id="meet-trevor">
+          <figure class="trevor-photo reveal">
+            <picture>
+              <source srcset="assets/img/trevor-960.webp" type="image/webp">
+              <img src="assets/img/trevor-960.jpg" alt="Trevor, founder of Blue Skies Financial Network" width="960" height="1189" loading="lazy">
+            </picture>
+          </figure>
+          <div class="trevor-copy reveal" style="--d:0.1s">
+            <svg class="wingmark" viewBox="0 0 46 20" aria-hidden="true"><rect x="0" y="0" width="30" height="3.2" rx="1.6"/><rect x="6" y="5.5" width="27" height="3.2" rx="1.6"/><rect x="12" y="11" width="24" height="3.2" rx="1.6"/><rect x="18" y="16.5" width="21" height="3.2" rx="1.6"/></svg>
+            <h2>Meet Trevor.</h2>
+            <!-- NEEDS TREVOR: one sentence on why pilots goes after the first sentence. -->
+            <p>I started Blue Skies to give pilots planning built around how they actually earn and live. I'm a fee-only advisor, so the only way I'm paid is by you. That keeps my advice simple: what's best for you, your family, and the career you worked so hard to build.</p>
+            <a class="btn" href="#book" data-book>Book a call with Trevor <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <header class="section-head reveal">
+          <svg class="wingmark" viewBox="0 0 46 20" aria-hidden="true"><rect x="0" y="0" width="30" height="3.2" rx="1.6"/><rect x="6" y="5.5" width="27" height="3.2" rx="1.6"/><rect x="12" y="11" width="24" height="3.2" rx="1.6"/><rect x="18" y="16.5" width="21" height="3.2" rx="1.6"/></svg>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Here's what people are asking.</h2>
+        </header>
+        <div class="faq-groups" data-faq>
+          <div class="faq-group reveal">
+            <h3 class="faq-tier">Cadets</h3>
+            <details class="faq-item" name="faq">
+              <summary>I have big training loans. Should I pay them off fast or start saving?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer"><p>Usually some of both. We look at your interest rates, your starting pay, and when you expect to upgrade, then set a payoff pace that still builds an emergency fund and captures any 401(k) match.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>I barely earn anything yet. Is it too early for a planner?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer"><p>No. The habits you set on a first-year salary carry into every raise that follows. Starting now means your first big raise goes into a plan, not into lifestyle creep.</p></div>
+            </details>
+          </div>
+          <div class="faq-group reveal">
+            <h3 class="faq-tier">First Officers</h3>
+            <details class="faq-item" name="faq">
+              <summary>My pay just jumped. What should I do first?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer"><p>Give the raise a job before you spend it. We set your savings rate, fix your tax withholding for the new income, and plan for commuting costs, so the raise turns into progress.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>What if I get furloughed or my airline hits hard times?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer"><p>Airline careers run in cycles. We size a cash cushion to your situation, check your disability and loss-of-medical coverage, and keep your plan flexible, so a downturn is a setback and not a crisis.</p></div>
+            </details>
+          </div>
+          <div class="faq-group reveal">
+            <h3 class="faq-tier">Captains</h3>
+            <details class="faq-item" name="faq">
+              <summary>I'm maxing my 401(k). Where does the rest go?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer"><p>Many captains hit the federal limit on retirement contributions, and the extra often arrives as taxable pay. We look at your airline's plans, Roth options, and taxable investing, and build a tax plan around all of it.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>I have to retire at 65. How do I plan for that?<span class="faq-icon" aria-hidden="true"></span></summary>
+              <div class="faq-answer"><p>A mandatory retirement date is a gift for planning, because you know exactly when the paychecks stop. We plan the years after: when to start Social Security, which accounts to draw from first, and how to keep your taxes low.</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Call to action -->
+    <section class="cta" id="book" aria-labelledby="cta-title">
+      <div class="cta-clouds" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap">
+        <div class="reveal">
+          <img class="cta-logo" src="assets/brand/logo-white.svg" alt="Blue Skies Financial Network" width="260" height="60" loading="lazy">
+          <h2 id="cta-title">Let's plan your next leg.</h2>
+          <p>Tell me where you are in your career and where you want to go. If we're a fit, we'll build the plan together.</p>
+          <a class="btn btn-light btn-lg" href="#book" data-book>See if you're a fit. <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <img class="footer-logo" src="assets/brand/logo-white.svg" alt="Blue Skies Financial Network" width="200" height="46" loading="lazy">
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="#who-we-serve">Who We Serve</a></li>
+            <li><a href="#approach">Our Approach</a></li>
+            <li><a href="#why">Why Blue Skies</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#book" data-book>See if you're a fit.</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <p>Blue Skies Financial Network is not affiliated with or endorsed by any airline.</p>
+        <!-- NEEDS TREVOR: regulatory disclosures (firm registration, Form ADV link). -->
+        <p class="pending">Regulatory disclosures will appear here.</p>
+        <p>&copy; 2026 Blue Skies Financial Network</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
