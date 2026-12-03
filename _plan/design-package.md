@@ -18,7 +18,7 @@ Fee-only financial planning built only for aviation careers. The page should fee
 **Concept (recommended): "Cruise above the deck."**
 A 15-second, silent, 1080p clip. The camera glides straight ahead at cruise altitude, just above a sunlit field of white cumulus. Small cloud puffs drift past on the left and right, and one soft wisp brushes the lens before it clears. Thin cirrus streaks slide overhead. The center of the frame stays open blue sky the whole time, so the headline always sits on a clean background.
 
-**How the loop stays seamless:** the clip is generated with the same picture as its first and last frame, so it ends exactly where it started and loops with no visible jump.
+**How the loop hides its seam:** the clip is generated with the same picture as its first and last frame, so it ends exactly where it started and loops with no visible jump.
 
 **Alternate concept: "Through the puffs."** A little lower, flying between scattered cloud towers that pass close on both sides, with one brief white-out as the camera goes through a cloud. More drama, but more motion behind the words.
 
