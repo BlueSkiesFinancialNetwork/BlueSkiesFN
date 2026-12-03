@@ -1,6 +1,6 @@
 # Blue Skies Financial Network: Main Page Design Package
 
-Version 1, for Trevor's review. Every line of copy here ships exactly as written once approved.
+Version 2. Hero concept, altitude rail (removed), and the 13 words approved by Trevor. Every line of copy here ships exactly as written once approved.
 Lines marked **[NEEDS TREVOR]** are waiting on details only Trevor can give.
 
 ---
@@ -15,12 +15,10 @@ Fee-only financial planning built only for aviation careers. The page should fee
 
 ## 2. The hero film
 
-**Concept (recommended): "Cruise above the deck."**
-A 15-second, silent, 1080p clip. The camera glides straight ahead at cruise altitude, just above a sunlit field of white cumulus. Small cloud puffs drift past on the left and right, and one soft wisp brushes the lens before it clears. Thin cirrus streaks slide overhead. The center of the frame stays open blue sky the whole time, so the headline always sits on a clean background.
+**Concept (approved): match Trevor's cloud reference as closely as possible.**
+A 15-second, silent, 1080p clip. Medium cornflower-blue sky, thin cirrus streaks across the top, open sky through the middle where the headline sits, and a bed of soft, bright white cumulus rising from the bottom edge, higher at the sides and dipping in the center. The camera drifts gently forward, as if cruising just above the clouds, and small puffs pass by along the bottom edges.
 
 **How the loop hides its seam:** the clip is generated with the same picture as its first and last frame, so it ends exactly where it started and loops with no visible jump.
-
-**Alternate concept: "Through the puffs."** A little lower, flying between scattered cloud towers that pass close on both sides, with one brief white-out as the camera goes through a cloud. More drama, but more motion behind the words.
 
 **Starting frame prompt (image, 16:9, 2K):**
 > Photorealistic view from an aircraft cockpit window position flying level at cruise altitude, looking straight ahead, no aircraft parts visible in frame. Upper third: deep clear cerulean sky with delicate thin cirrus wisps streaking diagonally. Center: open, clean, pale-blue sky toward a soft hazy horizon, completely empty. Lower third: a soft sunlit field of white cumulus clouds with gentle cool-blue shadows, rolling to the horizon. Two or three small isolated cloud puffs float at mid-height near the left and right edges, close to the camera. Bright midday light, high-key, airy, calm, cinematic aerial plate, 35mm lens, crisp cloud detail. Colors in the blue family of #2B75B3, #57A0D9, #82CAFF, #DCF0FF. No text, no logos, no aircraft, no birds, no sun or lens flare.
@@ -51,7 +49,7 @@ A 15-second, silent, 1080p clip. The camera glides straight ahead at cruise alti
 - **Lato** for body text (your tagline font).
 - **B612 Mono** for small labels and numbers. Airbus designed this typeface for cockpit displays, so the small print reads like a flight instrument.
 
-**Signature element: the altitude rail.** A thin line down the left edge with small mono labels, like the "51 000 ft" marks in your cloud reference. As visitors scroll, the altitude counts down from cruise to the ground. Each section is a phase of flight, and the final call to action is the landing. It stays quiet and easy to miss, and it disappears on phones.
+**Signature element: the wing logo, drawn.** Your four wing lines are the motif through the page: they draw themselves in the Approach section, mark each of the 3 C's, and frame the section headings.
 
 **Motion across the page:** soft cloud wisps drift slowly behind section headings. Your wing lines draw themselves in the Approach section. Every reveal eases in, and nothing snaps.
 
@@ -67,9 +65,8 @@ Logo · Who We Serve · Our Approach · Why Blue Skies · FAQ · **[See if you'r
 ### Section 1: Hero
 - Static line: **Financial Planning built for**
 - Rotating word (changes every 2.5 seconds, slides up into place): Pilots · Captains · First Officers · Cadets · Part 91 Pilots · Military Pilots · Hobby Aviators · Regional Pilots · Hour Builders · Part 135 Pilots · Flight Attendants · Flight Instructors · Pilot Couples
-  - **Note:** your doc says "these 12," and the list has 13. I kept all 13 unless you want one dropped.
+  - All 13 kept (approved).
 - Button: **See if you're a fit.** (Calendly)
-- Altitude rail: `FL350 · CRUISE`
 
 ### Section 2: Airline logo strip
 - Heading: **Pilots we serve fly for.**
@@ -156,7 +153,6 @@ Full-width navy band, white logo, soft cloud wisps drifting behind.
 - Heading: **Let's plan your next leg.**
 - Blurb: Tell me where you are in your career and where you want to go. If we're a fit, we'll build the plan together.
 - Button: **See if you're a fit.** (Calendly)
-- Altitude rail lands: `0 FT · AT THE GATE`
 
 ### Footer
 White logo, nav links, the airline disclaimer, and **[NEEDS TREVOR: any required regulatory disclosures, such as firm registration and a Form ADV link]**, © 2026 Blue Skies Financial Network.
