@@ -1,0 +1,6 @@
+# Raw and review media never ship with the site
+_raw/
+_review/
+*.zip
+node_modules/
+.DS_Store
