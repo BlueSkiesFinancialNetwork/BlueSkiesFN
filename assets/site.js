@@ -199,6 +199,7 @@
     var ports = Array.prototype.slice.call(root.querySelectorAll('.map-port'));
     var active = [];
     var running = false, timer = null, unit = 1, uid = 0;
+    var recent = [], lastOut = {}; // recent departure cities, newest first; last departure time per city
 
     function measure() {
       var w = stage.getBoundingClientRect().width;
@@ -245,9 +246,12 @@
       make('stop', { offset: '1', 'stop-color': '#004B8D' }, grad);
       var g = make('g', { 'class': 'map-flight' }, layer);
       var line = make('path', { 'class': 'map-route', stroke: 'url(#' + id + ')', d: partial(r, still ? 1 : 0.001).d }, g);
-      var rec = { key: key };
+      var rec = { key: key, a: a, b: b };
       active.push(rec);
       if (still) return;
+      recent.unshift(a);
+      recent.length = Math.min(recent.length, 4);
+      lastOut[a] = performance.now();
       var plane = make('circle', { 'class': 'map-plane', r: (3.6 * unit).toFixed(2), cx: r.p[0], cy: r.p[1] }, g);
       var dur = 1100 + r.len * 3.4, t0 = performance.now();
       function step(now) {
@@ -279,29 +283,44 @@
       raf(step);
     }
 
-    // A random airport, or one at least a short hop away from `from`.
-    function pick(from) {
-      var c, tries = 0;
-      do { c = codes[Math.floor(Math.random() * codes.length)]; tries++; }
-      while (from && (c === from || (dist(from, c) < 110 && tries < 20)));
-      return c;
+    // Spread the routes out: a new route leaves from a city that hasn't sent one recently,
+    // and neither end is a city a route on screen is already using.
+    function choose(ok) {
+      var list = codes.filter(ok);
+      return list.length ? list[Math.floor(Math.random() * list.length)] : null;
+    }
+    function inUse() {
+      var used = {};
+      active.forEach(function (x) { used[x.a] = used[x.b] = true; });
+      return used;
+    }
+    function pickFrom() {
+      var used = inUse();
+      return choose(function (c) { return recent.indexOf(c) < 0 && !used[c]; }) ||
+        choose(function (c) { return c !== recent[0]; });
+    }
+    function pickTo(from) {
+      var used = inUse();
+      return choose(function (c) { return c !== from && !used[c] && dist(from, c) >= 110; }) ||
+        choose(function (c) { return c !== from && dist(from, c) >= 110; });
     }
     function spawn() {
       if (!running) return;
       var max = stage.getBoundingClientRect().width < 600 ? 4 : 5;
-      if (active.length < max) { var a = pick(); route(a, pick(a)); }
+      if (active.length < max) { var a = pickFrom(); route(a, pickTo(a)); }
       timer = setTimeout(spawn, 850 + Math.random() * 500);
     }
     function start() { if (running) return; running = true; spawn(); }
     function stop() { running = false; clearTimeout(timer); }
 
-    // Airports: hover, focus or tap shows the name and sends a route out from that airport.
-    var lastOut = 0;
+    // Airports: hover, focus or tap shows the name and sends a route out from that airport
+    // (unless that airport sent one in the last few seconds).
+    var lastSend = 0;
     function sendFrom(btn) {
-      if (reduceMotion || performance.now() - lastOut < 500) return;
-      lastOut = performance.now();
-      var a = btn.getAttribute('data-code');
-      route(a, pick(a));
+      var a = btn.getAttribute('data-code'), now = performance.now();
+      if (reduceMotion || now - lastSend < 500 || now - (lastOut[a] || -1e9) < 3000) return;
+      lastSend = now;
+      route(a, pickTo(a));
     }
     ports.forEach(function (btn) {
       btn.addEventListener('mouseenter', function () { sendFrom(btn); });
