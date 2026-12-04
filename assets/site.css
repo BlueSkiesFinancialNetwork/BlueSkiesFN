@@ -88,13 +88,13 @@ button { font: inherit; color: inherit; }
 .btn:hover .arrow { transform: translateX(4px); }
 
 /* ---------- Signature wing mark (frames headings) ---------- */
-.wingmark { display: block; width: 46px; height: 20px; margin-bottom: 18px; }
-.wingmark rect { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 0.9s var(--ease); }
-.wingmark rect:nth-child(1) { fill: var(--sky); }
-.wingmark rect:nth-child(2) { fill: var(--light); transition-delay: 0.08s; }
-.wingmark rect:nth-child(3) { fill: var(--steel); transition-delay: 0.16s; }
-.wingmark rect:nth-child(4) { fill: var(--navy); transition-delay: 0.24s; }
-.is-in .wingmark rect, .wingmark.is-in rect { transform: scaleX(1); }
+.wingmark { display: block; width: 50px; height: auto; aspect-ratio: 342 / 130; margin-bottom: 18px; overflow: visible; }
+.wingmark path { clip-path: inset(0 100% 0 0); transition: clip-path 0.9s var(--ease); }
+.wingmark path:nth-child(1) { fill: var(--sky); }
+.wingmark path:nth-child(2) { fill: var(--light); transition-delay: 0.08s; }
+.wingmark path:nth-child(3) { fill: var(--steel); transition-delay: 0.16s; }
+.wingmark path:nth-child(4) { fill: var(--navy); transition-delay: 0.24s; }
+.is-in .wingmark path, .wingmark.is-in path, .no-js .wingmark path { clip-path: inset(0 0 0 0); }
 .section-head { max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
 .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
 .section-head.center .wingmark { margin-left: auto; margin-right: auto; }
@@ -270,7 +270,7 @@ button { font: inherit; color: inherit; }
 .c-row { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 3vw, 40px); padding: clamp(28px, 3.4vw, 42px) 0; border-bottom: 1px solid var(--line); align-items: start; }
 .c-num { font-family: var(--font-mono); font-size: clamp(2.4rem, 1.8rem + 2vw, 3.6rem); line-height: 1; color: var(--pale); -webkit-text-stroke: 1.5px var(--light); letter-spacing: -0.04em; }
 .c-row h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); display: flex; align-items: center; gap: 14px; }
-.c-row h3 .wingmark { margin: 0; width: 38px; height: 16px; }
+.c-row h3 .wingmark { margin: 0; width: 42px; }
 .c-row p { margin-top: 10px; font-size: 1.08rem; max-width: 34em; }
 @media (max-width: 900px) {
   .cs-grid { grid-template-columns: 1fr; }
@@ -721,7 +721,7 @@ html:has(.svc-bar) { scroll-padding-top: calc(var(--header-h) + 88px); }
   .marquee-list { flex-wrap: wrap; justify-content: center; padding: 0 var(--gutter); row-gap: 20px; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .hero-media video { display: none; }
-  .wing-bar { clip-path: none; }
+  .wing-bar, .wingmark path { clip-path: none; }
   .wing-label { opacity: 1; }
   .cta-clouds span { animation: none; }
   .js .inv-noise, .js .inv-plan { stroke-dashoffset: 0; }
