@@ -182,30 +182,37 @@
     });
   });
 
-  /* ---------- Who We Serve: chart map (magenta routes draw on between random airports) ---------- */
-  var chartEl = document.querySelector('[data-chart]');
-  if (chartEl) initChart(chartEl);
+  /* ---------- Who We Serve: route map (blue routes draw on between random airports, about one a second) ---------- */
+  var mapEl = document.querySelector('[data-map]');
+  if (mapEl) initMap(mapEl);
 
-  function initChart(root) {
-    var dataEl = root.querySelector('[data-chart-data]');
-    var layer = root.querySelector('[data-chart-routes]');
-    var frame = root.querySelector('.chart-frame');
-    if (!dataEl || !layer || !frame) return;
+  function initMap(root) {
+    var dataEl = root.querySelector('[data-map-data]');
+    var stage = root.querySelector('.map-stage');
+    var svg = root.querySelector('.map-svg');
+    var layer = root.querySelector('[data-map-routes]');
+    if (!dataEl || !stage || !svg || !layer) return;
     var data = JSON.parse(dataEl.textContent);
     var NS = 'http://www.w3.org/2000/svg';
+    var defs = svg.querySelector('defs');
     var codes = Object.keys(data.ports);
-    var ports = Array.prototype.slice.call(root.querySelectorAll('.port'));
+    var ports = Array.prototype.slice.call(root.querySelectorAll('.map-port'));
     var active = [];
-    var running = false, timer = null, unit = 1;
+    var running = false, timer = null, unit = 1, uid = 0;
 
     function measure() {
-      var w = frame.getBoundingClientRect().width;
+      var w = stage.getBoundingClientRect().width;
       unit = w ? data.W / w : 1; // map units per screen pixel
     }
-    function make(tag, attrs) {
+    function make(tag, attrs, parent) {
       var e = document.createElementNS(NS, tag);
       for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(e);
       return e;
+    }
+    function dist(a, b) {
+      var p = data.ports[a], q = data.ports[b];
+      return Math.hypot(q[0] - p[0], q[1] - p[1]);
     }
     // A gentle arc between two airports, bowed to the north like a great-circle route.
     function arc(a, b) {
@@ -226,63 +233,64 @@
     }
     function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
+    // One flight: a line from sky blue at the start to navy at the end, led by a navy dot.
     function route(a, b, still) {
       var key = a < b ? a + b : b + a;
-      if (active.some(function (r) { return r.key === key; }) || active.length >= 6) return;
+      if (active.some(function (x) { return x.key === key; }) || active.length >= 8) return;
       var r = arc(a, b);
-      var start = partial(r, still ? 1 : 0.001);
-      var g = make('g', { 'class': 'c-flight' });
-      var halo = make('path', { d: start.d, 'class': 'c-route-halo' });
-      var line = make('path', { d: start.d, 'class': 'c-route' });
-      var tip = make('circle', { 'class': 'c-route-tip', r: (3.6 * unit).toFixed(2), cx: r.p[0], cy: r.p[1] });
-      g.appendChild(halo); g.appendChild(line);
-      if (!still) g.appendChild(tip);
-      layer.appendChild(g);
+      var id = 'map-route-' + (++uid);
+      var grad = make('linearGradient', { id: id, gradientUnits: 'userSpaceOnUse', x1: r.p[0], y1: r.p[1], x2: r.q[0], y2: r.q[1] }, defs);
+      make('stop', { offset: '0', 'stop-color': '#82CAFF' }, grad);
+      make('stop', { offset: '0.5', 'stop-color': '#2B75B3' }, grad);
+      make('stop', { offset: '1', 'stop-color': '#004B8D' }, grad);
+      var g = make('g', { 'class': 'map-flight' }, layer);
+      var line = make('path', { 'class': 'map-route', stroke: 'url(#' + id + ')', d: partial(r, still ? 1 : 0.001).d }, g);
       var rec = { key: key };
       active.push(rec);
       if (still) return;
-      var dur = 900 + r.len * 3.6, t0 = performance.now();
+      var plane = make('circle', { 'class': 'map-plane', r: (3.6 * unit).toFixed(2), cx: r.p[0], cy: r.p[1] }, g);
+      var dur = 800 + r.len * 2.6, t0 = performance.now();
       function step(now) {
         var t = Math.min(1, (now - t0) / dur), seg = partial(r, Math.max(0.001, ease(t)));
-        halo.setAttribute('d', seg.d);
         line.setAttribute('d', seg.d);
-        tip.setAttribute('cx', seg.x.toFixed(1));
-        tip.setAttribute('cy', seg.y.toFixed(1));
+        plane.setAttribute('cx', seg.x.toFixed(1));
+        plane.setAttribute('cy', seg.y.toFixed(1));
         if (t < 1) raf(step); else arrive();
       }
       function arrive() {
-        var q = data.ports[b];
-        var ring = make('circle', { 'class': 'c-ping', cx: q[0], cy: q[1], r: (5 * unit).toFixed(2) });
-        g.appendChild(ring);
+        var ring = make('circle', { 'class': 'map-ping', cx: r.q[0], cy: r.q[1], r: (5 * unit).toFixed(2) }, g);
         if (ring.animate) {
-          ring.animate([{ transform: 'scale(1)', opacity: 0.9 }, { transform: 'scale(4.5)', opacity: 0 }], { duration: 1200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
-          tip.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+          ring.animate([{ transform: 'scale(1)', opacity: 0.9 }, { transform: 'scale(4)', opacity: 0 }], { duration: 1200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+          plane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
         } else {
-          ring.remove(); tip.remove();
+          ring.remove(); plane.remove();
         }
-        setTimeout(fade, 1900);
+        setTimeout(fade, 1300);
       }
       function fade() {
-        if (g.animate) g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1000, easing: 'ease-in', fill: 'forwards' }).onfinish = done;
+        if (g.animate) g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-in', fill: 'forwards' }).onfinish = done;
         else done();
       }
       function done() {
         g.remove();
-        active = active.filter(function (r) { return r !== rec; });
+        grad.remove();
+        active = active.filter(function (x) { return x !== rec; });
       }
       raf(step);
     }
 
-    function pick(not) {
-      var c;
-      do { c = codes[Math.floor(Math.random() * codes.length)]; } while (c === not);
+    // A random airport, or one at least a short hop away from `from`.
+    function pick(from) {
+      var c, tries = 0;
+      do { c = codes[Math.floor(Math.random() * codes.length)]; tries++; }
+      while (from && (c === from || (dist(from, c) < 110 && tries < 20)));
       return c;
     }
     function spawn() {
       if (!running) return;
-      var max = frame.getBoundingClientRect().width < 600 ? 2 : 3;
+      var max = stage.getBoundingClientRect().width < 600 ? 4 : 6;
       if (active.length < max) { var a = pick(); route(a, pick(a)); }
-      timer = setTimeout(spawn, 1100 + Math.random() * 1300);
+      timer = setTimeout(spawn, 750 + Math.random() * 500);
     }
     function start() { if (running) return; running = true; spawn(); }
     function stop() { running = false; clearTimeout(timer); }
@@ -307,18 +315,19 @@
     });
     function clearTips() { ports.forEach(function (o) { o.classList.remove('is-on'); }); }
     document.addEventListener('click', function (e) {
-      if (!(e.target.closest && e.target.closest('.port'))) clearTips();
+      if (!(e.target.closest && e.target.closest('.map-port'))) clearTips();
     });
     root.addEventListener('keydown', function (e) { if (e.key === 'Escape') clearTips(); });
 
     measure();
-    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(frame);
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage);
     else window.addEventListener('resize', measure);
 
     if (reduceMotion) {
       route('SEA', 'ATL', true);
       route('LAX', 'JFK', true);
       route('ORD', 'MIA', true);
+      route('LAS', 'CLT', true);
       return;
     }
     if ('IntersectionObserver' in window) {
@@ -326,7 +335,7 @@
       new IntersectionObserver(function (entries) {
         inView = entries[0].isIntersecting;
         if (inView && !document.hidden) start(); else stop();
-      }, { threshold: 0.15 }).observe(frame);
+      }, { threshold: 0.15 }).observe(stage);
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) stop(); else if (inView) start();
       });

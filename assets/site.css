@@ -454,85 +454,60 @@ button { font: inherit; color: inherit; }
 }
 .hub-wing { position: absolute; right: clamp(18px, 2.4vw, 32px); bottom: clamp(13px, 1.5vw, 20px); width: clamp(46px, 4vw, 60px); height: auto; opacity: 0.75; pointer-events: none; }
 
-/* Pilot's chart map */
-.chart-sec { padding: clamp(64px, 8vw, 110px) 0 clamp(40px, 6vw, 90px); background: linear-gradient(to bottom, var(--bg), #edf4fb 45%, #edf4fb 70%, var(--bg)); }
-.chart-sec .section-head { margin-bottom: clamp(30px, 4vw, 50px); }
-.chart-wrap { padding: 0 var(--gutter); }
-.chart {
-  --apt: #0b4f8f; --route: #b2358a;
-  max-width: 1320px; margin: 0 auto;
-  padding: clamp(14px, 2.2vw, 30px) clamp(14px, 3.2vw, 46px) clamp(26px, 3.4vw, 42px);
-  background: #fbfbf8; border-radius: 6px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 30px 70px -42px rgba(11, 42, 74, 0.45), 0 2px 8px -4px rgba(11, 42, 74, 0.18);
-}
-.chart-frame { position: relative; aspect-ratio: 1000 / 600; outline: 1px solid rgba(11, 42, 74, 0.7); outline-offset: 0; box-shadow: 0 0 0 4px #fbfbf8, 0 0 0 5px rgba(11, 42, 74, 0.35); }
-.chart-terrain, .chart-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.chart-terrain { object-fit: fill; background: #d9e8f3; }
-.chart-svg { overflow: hidden; }
-.chart-svg path, .chart-svg line, .chart-svg circle { vector-effect: non-scaling-stroke; }
-.c-grat { fill: none; stroke: rgba(11, 79, 143, 0.22); stroke-width: 0.8px; }
-.c-states { fill: none; stroke: rgba(60, 70, 92, 0.38); stroke-width: 0.8px; stroke-dasharray: 5 2 1 2; }
-.c-outline { fill: none; stroke: rgba(11, 79, 143, 0.62); stroke-width: 1.1px; stroke-linejoin: round; }
-.c-ticks { fill: none; stroke: rgba(11, 42, 74, 0.7); stroke-width: 1px; }
-.c-rose circle { fill: none; stroke: rgba(11, 79, 143, 0.55); stroke-width: 1px; }
-.c-rose .c-rose-in { stroke: rgba(11, 79, 143, 0.25); }
-.c-rose line { stroke: rgba(11, 79, 143, 0.55); stroke-width: 0.8px; }
-.c-rose text { font-family: var(--font-mono); font-size: 7.5px; fill: rgba(11, 79, 143, 0.75); text-anchor: middle; dominant-baseline: middle; }
-.c-rose .c-rose-n { font-size: 9px; font-weight: 700; fill: var(--apt); }
-.c-rose-arrow { fill: rgba(11, 79, 143, 0.7); }
-.c-rose-dot { fill: rgba(11, 79, 143, 0.7); stroke: none !important; }
-.c-route-halo { fill: none; stroke: rgba(251, 251, 248, 0.75); stroke-width: 4.5px; stroke-linecap: round; }
-.c-route { fill: none; stroke: var(--route); stroke-width: 2.1px; stroke-linecap: round; }
-.c-route-tip { fill: var(--route); stroke: #fbfbf8; stroke-width: 1.2px; }
-.c-ping { fill: none; stroke: var(--route); stroke-width: 1.4px; transform-box: fill-box; transform-origin: center; }
-.chart-labels { position: absolute; inset: 0; pointer-events: none; }
-.c-lab { position: absolute; font-family: var(--font-mono); font-size: clamp(0.56rem, 0.5rem + 0.2vw, 0.7rem); letter-spacing: 0.08em; color: rgba(11, 42, 74, 0.72); white-space: nowrap; }
-.c-lab-bottom { left: var(--p); top: calc(100% + 9px); transform: translateX(-50%); }
-.c-lab-left { top: var(--p); right: calc(100% + 9px); transform: translateY(-50%); }
-
-.chart-ports li { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
-.chart-ports li:has(.port:hover), .chart-ports li:has(.port:focus-visible), .chart-ports li:has(.is-on) { z-index: 4; }
-.port {
+/* Route map: a pale US on the page; routes draw on in the wing-mark blues */
+.map-sec { padding: clamp(64px, 8vw, 110px) 0 clamp(48px, 6vw, 90px); }
+.map-sec .section-head { margin-bottom: clamp(26px, 3.4vw, 44px); }
+.map-wrap { padding: 0 var(--gutter); }
+.route-map { max-width: 1120px; margin: 0 auto; }
+.map-stage { position: relative; aspect-ratio: 1000 / 620; }
+.map-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.map-svg path, .map-svg circle { vector-effect: non-scaling-stroke; }
+.map-land { fill: url(#map-land-fill); stroke: rgba(43, 117, 179, 0.22); stroke-width: 1px; stroke-linejoin: round; }
+.map-states { fill: none; stroke: #fff; stroke-width: 1.1px; stroke-linejoin: round; }
+.map-route { fill: none; stroke-width: 2.2px; stroke-linecap: round; }
+.map-plane { fill: var(--navy); stroke: #fff; stroke-width: 1.6px; }
+.map-ping { fill: none; stroke: var(--light); stroke-width: 1.6px; transform-box: fill-box; transform-origin: center; }
+.map-ports li { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+.map-ports li:has(.map-port:hover), .map-ports li:has(.map-port:focus-visible), .map-ports li:has(.is-on) { z-index: 4; }
+.map-port {
   position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
-  display: block; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; color: inherit;
+  display: block; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; color: inherit;
 }
-.port::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; border: 1.5px solid var(--route); opacity: 0; transform: scale(0.6); transition: opacity 0.35s, transform 0.45s var(--ease); }
-.port:hover::before, .port:focus-visible::before, .port.is-on::before { opacity: 1; transform: none; }
-.port:focus-visible { outline: none; }
-.port-sym { position: absolute; left: 50%; top: 50%; width: 21px; height: 21px; margin: -10.5px 0 0 -10.5px; overflow: visible; transition: transform 0.4s var(--ease); }
-.port-sym circle { fill: #fbfbf8; stroke: var(--apt); stroke-width: 1.9; }
-.port-sym path { fill: none; stroke: var(--apt); stroke-width: 1.9; }
-.port:hover .port-sym, .port:focus-visible .port-sym, .port.is-on .port-sym { transform: scale(1.15); }
-.port-code {
-  position: absolute; left: 27px; top: 50%; transform: translateY(-50%);
-  font-family: var(--font-head); font-weight: 600; font-size: clamp(0.6rem, 0.48rem + 0.42vw, 0.86rem); letter-spacing: 0.06em; color: var(--apt); white-space: nowrap; pointer-events: none;
-  text-shadow: 0 0 2px #fbfbf8, 0 0 3px #fbfbf8, 0 0 5px #fbfbf8;
+.map-port:focus-visible { outline: 2px solid var(--sky); outline-offset: 0; }
+.map-dot {
+  position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  background: var(--navy); box-shadow: 0 0 0 2.5px #fff, 0 2px 6px rgba(11, 42, 74, 0.28); transition: transform 0.45s var(--ease);
 }
-.port-tip {
-  position: absolute; left: 50%; bottom: calc(100% + 2px); z-index: 5;
-  display: grid; gap: 1px; width: max-content; max-width: 250px; padding: 8px 12px; border-radius: 4px;
-  background: #fff; border: 1px solid rgba(11, 79, 143, 0.55); box-shadow: 0 10px 24px -12px rgba(11, 42, 74, 0.5);
+.map-port:hover .map-dot, .map-port:focus-visible .map-dot, .map-port.is-on .map-dot { transform: scale(1.45); }
+.map-code {
+  position: absolute; left: 25px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-mono); font-size: clamp(0.56rem, 0.5rem + 0.26vw, 0.74rem); letter-spacing: 0.12em; color: var(--navy); opacity: 0.72;
+  white-space: nowrap; pointer-events: none; transition: opacity 0.3s;
+}
+.map-port:hover .map-code, .map-port:focus-visible .map-code, .map-port.is-on .map-code { opacity: 0; }
+.map-tip {
+  position: absolute; left: 50%; bottom: calc(100% + 4px); z-index: 5;
+  display: grid; gap: 2px; width: max-content; max-width: 250px; padding: 10px 14px; border-radius: 12px;
+  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow);
   text-align: left; white-space: normal; pointer-events: none;
-  opacity: 0; transform: translate(-50%, 6px); transition: opacity 0.3s var(--ease), transform 0.4s var(--ease);
+  opacity: 0; transform: translate(-50%, 6px); transition: opacity 0.3s var(--ease), transform 0.45s var(--ease);
 }
-.port-city { font-family: var(--font-head); font-weight: 600; font-size: 0.92rem; color: var(--navy); line-height: 1.25; }
-.port-name { font-size: 0.78rem; color: rgba(11, 42, 74, 0.72); line-height: 1.35; }
-.port.tip-below .port-tip { bottom: auto; top: calc(100% + 2px); transform: translate(-50%, -6px); }
-.port.tip-left .port-tip { left: 4px; transform: translate(0, 6px); }
-.port.tip-right .port-tip { left: auto; right: 4px; transform: translate(0, 6px); }
-.port:hover .port-tip, .port:focus-visible .port-tip, .port.is-on .port-tip { opacity: 1; transform: translate(-50%, 0); }
-.port.tip-left:hover .port-tip, .port.tip-left:focus-visible .port-tip, .port.tip-left.is-on .port-tip,
-.port.tip-right:hover .port-tip, .port.tip-right:focus-visible .port-tip, .port.tip-right.is-on .port-tip { transform: none; }
+.map-city { font-family: var(--font-head); font-weight: 600; font-size: 0.92rem; color: var(--navy); line-height: 1.25; }
+.map-name { font-size: 0.78rem; color: rgba(11, 42, 74, 0.7); line-height: 1.35; }
+.map-port.tip-below .map-tip { bottom: auto; top: calc(100% + 4px); transform: translate(-50%, -6px); }
+.map-port.tip-left .map-tip { left: 2px; transform: translate(0, 6px); }
+.map-port.tip-right .map-tip { left: auto; right: 2px; transform: translate(0, 6px); }
+.map-port.tip-below.tip-left .map-tip, .map-port.tip-below.tip-right .map-tip { transform: translate(0, -6px); }
+.map-port:hover .map-tip, .map-port:focus-visible .map-tip, .map-port.is-on .map-tip { opacity: 1; transform: translate(-50%, 0); }
+.map-port.tip-left:hover .map-tip, .map-port.tip-left:focus-visible .map-tip, .map-port.tip-left.is-on .map-tip,
+.map-port.tip-right:hover .map-tip, .map-port.tip-right:focus-visible .map-tip, .map-port.tip-right.is-on .map-tip { transform: none; }
 @media (max-width: 640px) {
-  .chart { padding: 10px 10px 12px; }
-  .chart-labels { display: none; }
-  .port { width: 26px; height: 26px; }
-  .port-code { left: 17px; letter-spacing: 0.03em; }
-  .port-sym { width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; }
-  .port-tip { max-width: 180px; padding: 6px 9px; }
-  .port-city { font-size: 0.8rem; }
-  .port-name { font-size: 0.68rem; }
-  .c-rose { display: none; }
+  .map-port { width: 26px; height: 26px; }
+  .map-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
+  .map-code { left: 22px; letter-spacing: 0.06em; }
+  .map-tip { max-width: 180px; padding: 7px 10px; border-radius: 10px; }
+  .map-city { font-size: 0.8rem; }
+  .map-name { font-size: 0.68rem; }
 }
 
 /* Airline grid */
