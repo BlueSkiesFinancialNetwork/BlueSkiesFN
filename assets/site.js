@@ -363,6 +363,114 @@
     }
   }
 
+  /* ---------- Our Services: sticky section bar (highlights the section in view) ---------- */
+  var svcBar = document.querySelector('[data-svc-bar]');
+  if (svcBar) initSvcBar(svcBar);
+
+  function headerOffset() {
+    return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76;
+  }
+
+  function initSvcBar(bar) {
+    var inner = bar.querySelector('.svc-bar-inner');
+    var links = Array.prototype.slice.call(bar.querySelectorAll('[data-spy]'));
+    var targets = links.map(function (a) { return document.getElementById(a.getAttribute('data-spy')); });
+    var current = null, ticking = false;
+    function update() {
+      ticking = false;
+      var line = headerOffset() + bar.offsetHeight + 40;
+      var active = null;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) active = i; });
+      var last = targets[targets.length - 1];
+      if (last && last.getBoundingClientRect().bottom < line) active = null; // past the last section
+      if (active !== current) {
+        current = active;
+        links.forEach(function (a, i) {
+          a.classList.toggle('is-active', i === active);
+          if (i === active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+        });
+        if (active !== null && inner.scrollWidth > inner.clientWidth + 1) {
+          var a = links[active];
+          inner.scrollTo({ left: a.offsetLeft - (inner.clientWidth - a.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+      }
+      bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= headerOffset() + 12.5);
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; raf(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  /* ---------- Our Services: planning checkpoints (a card opens its detail panel below its row) ---------- */
+  var cpGrid = document.querySelector('[data-checkpoints]');
+  if (cpGrid) initCheckpoints(cpGrid);
+
+  function initCheckpoints(grid) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.cp-card'));
+    var items = cards.map(function (c) { return c.parentNode; });
+    var panel = grid.querySelector('[data-cp-panel]');
+    var details = Array.prototype.slice.call(panel.querySelectorAll('[data-cp-detail]'));
+    var open = -1;
+    panel.hidden = true;
+    details.forEach(function (d) { d.hidden = true; });
+    items.forEach(function (it, i) { it.style.order = 2 * i; });
+
+    function cols() { return getComputedStyle(grid).gridTemplateColumns.split(' ').length || 1; }
+    function place(i) {
+      var n = cols();
+      panel.style.order = 2 * Math.min(Math.floor(i / n) * n + n - 1, items.length - 1) + 1;
+    }
+    // Scroll as little as needed to show the chosen card and its panel below the sticky bar;
+    // if both can't fit, show the top of the panel.
+    function reveal(i) {
+      var bar = document.querySelector('[data-svc-bar]');
+      var top = (bar ? bar.getBoundingClientRect().bottom : headerOffset()) + 16;
+      var bottom = window.innerHeight - 20;
+      var cardTop = cards[i].getBoundingClientRect().top, p = panel.getBoundingClientRect();
+      var y = 0;
+      if (p.bottom - cardTop <= bottom - top) {
+        if (p.bottom > bottom) y = p.bottom - bottom;
+        if (cardTop - y < top) y = cardTop - top;
+      } else {
+        // Too tall for both: keep the whole panel in view and as much of the card above it as fits.
+        y = Math.min(p.bottom - bottom, p.top - top);
+      }
+      if (Math.abs(y) > 2) window.scrollBy({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    function show(i, moveFocus) {
+      var n = cols(), sameRow = open >= 0 && Math.floor(open / n) === Math.floor(i / n), opening = panel.hidden || !sameRow;
+      open = i;
+      cards.forEach(function (c, k) { c.setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
+      details.forEach(function (d, k) { d.hidden = k !== i; });
+      panel.setAttribute('aria-labelledby', 'cp-head-' + i);
+      place(i);
+      panel.hidden = false;
+      if (!reduceMotion && panel.animate) {
+        if (opening) panel.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        else details[i].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+      }
+      if (moveFocus) details[i].querySelector('.cp-d-head').focus({ preventScroll: true });
+      reveal(i);
+    }
+    function hide(returnFocus) {
+      if (open < 0) return;
+      var i = open;
+      open = -1;
+      cards[i].setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      if (returnFocus) cards[i].focus();
+    }
+    cards.forEach(function (c, i) {
+      c.addEventListener('click', function () { if (open === i) hide(false); else show(i, false); });
+    });
+    panel.querySelector('[data-cp-close]').addEventListener('click', function () { hide(true); });
+    Array.prototype.forEach.call(panel.querySelectorAll('[data-cp-go]'), function (b) {
+      b.addEventListener('click', function () { show(Number(b.getAttribute('data-cp-go')), true); });
+    });
+    grid.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open >= 0) hide(true); });
+    window.addEventListener('resize', function () { if (open >= 0) place(open); });
+  }
+
   /* ---------- Scroll loop ---------- */
   var ticking = false;
   function onScroll() {
