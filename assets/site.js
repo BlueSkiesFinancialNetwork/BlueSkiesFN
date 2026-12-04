@@ -182,297 +182,143 @@
     });
   });
 
-  /* ---------- Who We Serve: radar map (planes fly the routes between airports) ---------- */
-  var radarEl = document.querySelector('[data-radar]');
-  if (radarEl) initRadar(radarEl);
+  /* ---------- Who We Serve: chart map (magenta routes draw on between random airports) ---------- */
+  var chartEl = document.querySelector('[data-chart]');
+  if (chartEl) initChart(chartEl);
 
-  function initRadar(root) {
-    var dataEl = root.querySelector('[data-radar-data]');
-    var map = root.querySelector('.radar-map');
-    var canvas = root.querySelector('.radar-canvas');
-    var ctx = canvas && canvas.getContext && canvas.getContext('2d');
-    if (!dataEl || !map || !ctx) return;
+  function initChart(root) {
+    var dataEl = root.querySelector('[data-chart-data]');
+    var layer = root.querySelector('[data-chart-routes]');
+    var frame = root.querySelector('.chart-frame');
+    if (!dataEl || !layer || !frame) return;
     var data = JSON.parse(dataEl.textContent);
-    var inv = data.inv;
-    var RAD = Math.PI / 180;
-    var hudCoord = root.querySelector('[data-hud-coord]');
-    var hudInfo = root.querySelector('[data-hud-info]');
-    var defaultCoord = hudCoord.textContent;
-    var defaultInfo = hudInfo.textContent;
-    var routeEls = Array.prototype.slice.call(root.querySelectorAll('.radar-routes path'));
+    var NS = 'http://www.w3.org/2000/svg';
+    var codes = Object.keys(data.ports);
     var ports = Array.prototype.slice.call(root.querySelectorAll('.port'));
+    var active = [];
+    var running = false, timer = null, unit = 1;
 
-    // Screen point (map units) back to latitude and longitude (inverse of the map projection).
-    function toLL(x, y) {
-      var X = (x - inv.ox) / inv.k, Y = (inv.oy - y) / inv.k, r0y = inv.r0 - Y;
-      var l = Math.atan2(X, Math.abs(r0y)) * (r0y < 0 ? -1 : 1);
-      return [l / inv.n / RAD - 96, Math.asin((inv.c - (X * X + r0y * r0y) * inv.n * inv.n) / (2 * inv.n)) / RAD];
+    function measure() {
+      var w = frame.getBoundingClientRect().width;
+      unit = w ? data.W / w : 1; // map units per screen pixel
     }
-    function dm(v, pos, neg) {
-      var h = v >= 0 ? pos : neg;
-      v = Math.abs(v);
-      var d = Math.floor(v), m = (v - d) * 60;
-      if (m >= 59.95) { d += 1; m = 0; }
-      return h + d + '°' + (m < 10 ? '0' : '') + m.toFixed(1) + "'";
+    function make(tag, attrs) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
     }
-    function coordText(x, y) { var ll = toLL(x, y); return dm(ll[1], 'N', 'S') + ' / ' + dm(ll[0], 'E', 'W'); }
+    // A gentle arc between two airports, bowed to the north like a great-circle route.
+    function arc(a, b) {
+      var p = data.ports[a], q = data.ports[b];
+      var dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy);
+      var px = dy / len, py = -dx / len;
+      if (py > 0 || (Math.abs(py) < 0.2 && px > 0)) { px = -px; py = -py; }
+      var bow = Math.min(0.16 * len, 60);
+      return { p: p, q: q, c: [(p[0] + q[0]) / 2 + px * bow, (p[1] + q[1]) / 2 + py * bow], len: len };
+    }
+    // The first part of the curve, from the start to fraction t (de Casteljau split).
+    function partial(r, t) {
+      var p = r.p, c = r.c, q = r.q, u = 1 - t;
+      var c1x = p[0] + t * (c[0] - p[0]), c1y = p[1] + t * (c[1] - p[1]);
+      var ex = u * u * p[0] + 2 * u * t * c[0] + t * t * q[0];
+      var ey = u * u * p[1] + 2 * u * t * c[1] + t * t * q[1];
+      return { d: 'M' + p[0] + ' ' + p[1] + 'Q' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1), x: ex, y: ey };
+    }
+    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-    // Routes are gentle curves; an arc-length table keeps the planes at an even speed.
-    var routes = data.routes.map(function (r) {
-      var a = data.ports[r[0]], b = data.ports[r[1]];
-      var pts = [], len = 0, px = a[0], py = a[1];
-      for (var i = 0; i <= 80; i++) {
-        var t = i / 80, u = 1 - t;
-        var x = u * u * a[0] + 2 * u * t * r[2] + t * t * b[0];
-        var y = u * u * a[1] + 2 * u * t * r[3] + t * t * b[1];
-        len += Math.hypot(x - px, y - py);
-        pts.push([x, y, len]);
-        px = x; py = y;
+    function route(a, b, still) {
+      var key = a < b ? a + b : b + a;
+      if (active.some(function (r) { return r.key === key; }) || active.length >= 6) return;
+      var r = arc(a, b);
+      var start = partial(r, still ? 1 : 0.001);
+      var g = make('g', { 'class': 'c-flight' });
+      var halo = make('path', { d: start.d, 'class': 'c-route-halo' });
+      var line = make('path', { d: start.d, 'class': 'c-route' });
+      var tip = make('circle', { 'class': 'c-route-tip', r: (3.6 * unit).toFixed(2), cx: r.p[0], cy: r.p[1] });
+      g.appendChild(halo); g.appendChild(line);
+      if (!still) g.appendChild(tip);
+      layer.appendChild(g);
+      var rec = { key: key };
+      active.push(rec);
+      if (still) return;
+      var dur = 900 + r.len * 3.6, t0 = performance.now();
+      function step(now) {
+        var t = Math.min(1, (now - t0) / dur), seg = partial(r, Math.max(0.001, ease(t)));
+        halo.setAttribute('d', seg.d);
+        line.setAttribute('d', seg.d);
+        tip.setAttribute('cx', seg.x.toFixed(1));
+        tip.setAttribute('cy', seg.y.toFixed(1));
+        if (t < 1) raf(step); else arrive();
       }
-      var la = toLL(a[0], a[1]), lb = toLL(b[0], b[1]);
-      var f1 = la[1] * RAD, f2 = lb[1] * RAD, dl = (lb[0] - la[0]) * RAD;
-      var course = (Math.atan2(Math.sin(dl) * Math.cos(f2), Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl)) / RAD + 360) % 360;
-      return { a: r[0], b: r[1], pts: pts, len: len, course: course };
-    });
-
-    function pointAt(route, s, rev) {
-      var pts = route.pts;
-      if (rev) s = route.len - s;
-      s = Math.max(0, Math.min(route.len, s));
-      var lo = 0, hi = pts.length - 1;
-      while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (pts[mid][2] < s) lo = mid; else hi = mid; }
-      var p0 = pts[lo], p1 = pts[hi], span = p1[2] - p0[2] || 1, f = (s - p0[2]) / span;
-      return [p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f];
-    }
-    function ease(t) { return 0.5 - 0.5 * Math.cos(Math.PI * t); }
-    // Trail colour from tail to nose: beacon red, amber, then near white.
-    var stops = [[0, 200, 64, 82], [0.55, 234, 132, 64], [0.85, 255, 198, 142], [1, 255, 238, 218]];
-    function ramp(q) {
-      for (var i = 1; i < stops.length; i++) {
-        if (q <= stops[i][0]) {
-          var a = stops[i - 1], b = stops[i], f = (q - a[0]) / (b[0] - a[0]);
-          return [Math.round(a[1] + (b[1] - a[1]) * f), Math.round(a[2] + (b[2] - a[2]) * f), Math.round(a[3] + (b[3] - a[3]) * f)];
+      function arrive() {
+        var q = data.ports[b];
+        var ring = make('circle', { 'class': 'c-ping', cx: q[0], cy: q[1], r: (5 * unit).toFixed(2) });
+        g.appendChild(ring);
+        if (ring.animate) {
+          ring.animate([{ transform: 'scale(1)', opacity: 0.9 }, { transform: 'scale(4.5)', opacity: 0 }], { duration: 1200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+          tip.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+        } else {
+          ring.remove(); tip.remove();
         }
+        setTimeout(fade, 1900);
       }
-      return stops[stops.length - 1].slice(1);
-    }
-
-    var scale = 1, dpr = 1;
-    var flights = [], pings = [], tracked = null, hoverBtn = null;
-    var running = false, stoppedAt = 0, lastSpawn = -1e9, gap = 0, lastHud = 0;
-
-    function maxFlights() { return scale < 0.6 ? 3 : 5; }
-    function airborne() { return flights.filter(function (f) { return !f.landed; }); }
-
-    // Flight level follows the hemispheric rule: odd thousands eastbound, even westbound.
-    function flightLevel(route, rev) {
-      var course = rev ? (route.course + 180) % 360 : route.course;
-      var east = course < 180;
-      var opts = route.len < 120 ? (east ? [210, 230, 250, 270] : [220, 240, 260, 280])
-                                 : (east ? [330, 350, 370, 390] : [320, 340, 360, 380]);
-      return opts[Math.floor(Math.random() * opts.length)];
-    }
-
-    function spawn(now, opts) {
-      opts = opts || {};
-      var busy = {};
-      flights.forEach(function (f) { busy[f.r] = true; });
-      var choices = [];
-      routes.forEach(function (r, i) {
-        if (busy[i]) return;
-        if (opts.from && r.a !== opts.from && r.b !== opts.from) return;
-        choices.push(i);
-      });
-      if (!choices.length) return;
-      var idx = choices[Math.floor(Math.random() * choices.length)];
-      var r = routes[idx];
-      var rev = opts.from ? r.b === opts.from : Math.random() < 0.5;
-      var dur = 2600 + r.len * 9;
-      var f = {
-        r: idx, rev: rev, dur: dur,
-        t0: now - (opts.midway ? (0.15 + Math.random() * 0.55) * dur : 0),
-        fl: flightLevel(r, rev),
-        mach: (r.len < 120 ? 0.70 + Math.random() * 0.04 : 0.76 + Math.random() * 0.06).toFixed(2)
-      };
-      flights.push(f);
-      tracked = f;
-    }
-
-    function resize() {
-      var rect = map.getBoundingClientRect();
-      if (!rect.width) return;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      scale = rect.width / data.W;
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      if (!running) draw(stoppedAt || performance.now());
-    }
-
-    function draw(now) {
-      var k = scale * dpr;
-      var unit = dpr * Math.max(0.75, Math.min(1.1, scale));
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.lineCap = 'round';
-
-      pings = pings.filter(function (p) { return now - p.t < 1600; });
-      pings.forEach(function (p) {
-        var q = (now - p.t) / 1600;
-        ctx.beginPath();
-        ctx.arc(p.x * k, p.y * k, (4 + q * 24) * unit, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 178, 128, ' + (0.7 * (1 - q)).toFixed(3) + ')';
-        ctx.lineWidth = 1.3 * unit;
-        ctx.stroke();
-      });
-
-      flights.forEach(function (f) {
-        var r = routes[f.r];
-        var p = Math.min(1, Math.max(0, (now - f.t0) / f.dur));
-        var head = ease(p) * r.len;
-        var trail = Math.min(r.len * 0.72, 320);
-        var fade = p < 1 ? 1 : Math.max(0, 1 - (now - f.t0 - f.dur) / 1000);
-        if (p >= 1 && !f.landed) {
-          f.landed = true;
-          var dest = data.ports[f.rev ? r.a : r.b];
-          pings.push({ x: dest[0], y: dest[1], t: now });
-        }
-        if (fade <= 0) { f.gone = true; return; }
-        var tail = Math.max(0, head - trail);
-        ctx.globalCompositeOperation = 'lighter';
-        var prev = pointAt(r, tail, f.rev);
-        for (var s = tail + 4; s < head + 4; s += 4) {
-          var sc = Math.min(s, head);
-          var pt = pointAt(r, sc, f.rev);
-          var q = 1 - (head - sc) / trail;
-          var c = ramp(q);
-          ctx.strokeStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (Math.pow(q, 1.4) * 0.95 * fade).toFixed(3) + ')';
-          ctx.lineWidth = (0.7 + 1.7 * q) * unit;
-          ctx.beginPath();
-          ctx.moveTo(prev[0] * k, prev[1] * k);
-          ctx.lineTo(pt[0] * k, pt[1] * k);
-          ctx.stroke();
-          prev = pt;
-        }
-        var h = pointAt(r, head, f.rev), hx = h[0] * k, hy = h[1] * k, gr = 15 * unit;
-        var g = ctx.createRadialGradient(hx, hy, 0, hx, hy, gr);
-        g.addColorStop(0, 'rgba(255, 240, 222, ' + (0.6 * fade).toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(255, 190, 140, 0)');
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(hx, hy, gr, 0, Math.PI * 2); ctx.fill();
-        ctx.globalCompositeOperation = 'source-over';
-        ctx.fillStyle = 'rgba(255, 255, 255, ' + fade.toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(hx, hy, 3.3 * unit, 0, Math.PI * 2); ctx.fill();
-        f.hx = h[0]; f.hy = h[1];
-      });
-      flights = flights.filter(function (f) { return !f.gone; });
-    }
-
-    function updateHud() {
-      if (hoverBtn) {
-        hudCoord.textContent = hoverBtn.getAttribute('data-coord');
-        hudInfo.textContent = 'K' + hoverBtn.getAttribute('data-code') + ' · ' + hoverBtn.getAttribute('data-place');
-        return;
+      function fade() {
+        if (g.animate) g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1000, easing: 'ease-in', fill: 'forwards' }).onfinish = done;
+        else done();
       }
-      if (!tracked || tracked.landed) {
-        var up = airborne();
-        tracked = up.length ? up[up.length - 1] : null;
+      function done() {
+        g.remove();
+        active = active.filter(function (r) { return r !== rec; });
       }
-      if (tracked && tracked.hx != null) {
-        var r = routes[tracked.r];
-        hudCoord.textContent = coordText(tracked.hx, tracked.hy);
-        hudInfo.textContent = (tracked.rev ? r.b + ' → ' + r.a : r.a + ' → ' + r.b) + ' · FL' + tracked.fl + ' · M' + tracked.mach.slice(1);
-      } else {
-        hudCoord.textContent = defaultCoord;
-        hudInfo.textContent = defaultInfo;
-      }
+      raf(step);
     }
 
-    function frame(now) {
+    function pick(not) {
+      var c;
+      do { c = codes[Math.floor(Math.random() * codes.length)]; } while (c === not);
+      return c;
+    }
+    function spawn() {
       if (!running) return;
-      if (airborne().length < maxFlights() && now - lastSpawn > gap) {
-        spawn(now);
-        lastSpawn = now;
-        gap = 900 + Math.random() * 1700;
-      }
-      draw(now);
-      if (now - lastHud > 140) { updateHud(); lastHud = now; }
-      raf(frame);
+      var max = frame.getBoundingClientRect().width < 600 ? 2 : 3;
+      if (active.length < max) { var a = pick(); route(a, pick(a)); }
+      timer = setTimeout(spawn, 1100 + Math.random() * 1300);
     }
-    var seeded = false;
-    function start() {
-      if (running) return;
-      var now = performance.now();
-      if (!seeded) {
-        seeded = true;
-        for (var i = 0; i < maxFlights() - 1; i++) spawn(now, { midway: true });
-        lastSpawn = now; gap = 1200;
-      } else if (stoppedAt) {
-        var paused = now - stoppedAt;
-        flights.forEach(function (f) { f.t0 += paused; });
-        pings.forEach(function (p) { p.t += paused; });
-        lastSpawn += paused;
-      }
-      running = true;
-      raf(frame);
-    }
-    function stop() {
-      if (!running) return;
-      running = false;
-      stoppedAt = performance.now();
-    }
+    function start() { if (running) return; running = true; spawn(); }
+    function stop() { running = false; clearTimeout(timer); }
 
-    // Airports: hover, focus or tap shows the name, lights its routes and sends a plane out.
-    var lastLaunch = 0;
-    function setHover(btn) {
-      if (!btn) btn = ports.filter(function (p) { return p.classList.contains('is-on'); })[0] || null;
-      hoverBtn = btn;
-      var code = btn && btn.getAttribute('data-code');
-      routeEls.forEach(function (el) {
-        el.classList.toggle('is-lit', !!code && (el.getAttribute('data-a') === code || el.getAttribute('data-b') === code));
-      });
-      if (btn && running && performance.now() - lastLaunch > 1500) {
-        lastLaunch = performance.now();
-        spawn(lastLaunch, { from: code });
-      }
-      updateHud();
+    // Airports: hover, focus or tap shows the name and sends a route out from that airport.
+    var lastOut = 0;
+    function sendFrom(btn) {
+      if (reduceMotion || performance.now() - lastOut < 500) return;
+      lastOut = performance.now();
+      var a = btn.getAttribute('data-code');
+      route(a, pick(a));
     }
     ports.forEach(function (btn) {
-      btn.addEventListener('mouseenter', function () { setHover(btn); });
-      btn.addEventListener('mouseleave', function () { setHover(null); });
-      btn.addEventListener('focus', function () { setHover(btn); });
-      btn.addEventListener('blur', function () { setHover(null); });
+      btn.addEventListener('mouseenter', function () { sendFrom(btn); });
+      btn.addEventListener('focus', function () { sendFrom(btn); });
       btn.addEventListener('click', function () {
         var on = !btn.classList.contains('is-on');
         ports.forEach(function (o) { o.classList.remove('is-on'); });
         btn.classList.toggle('is-on', on);
-        setHover(on ? btn : null);
+        if (on) sendFrom(btn);
       });
     });
+    function clearTips() { ports.forEach(function (o) { o.classList.remove('is-on'); }); }
     document.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('.port')) return;
-      if (ports.some(function (p) { return p.classList.contains('is-on'); })) {
-        ports.forEach(function (o) { o.classList.remove('is-on'); });
-        setHover(null);
-      }
+      if (!(e.target.closest && e.target.closest('.port'))) clearTips();
     });
-    root.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { ports.forEach(function (o) { o.classList.remove('is-on'); }); setHover(null); }
-    });
+    root.addEventListener('keydown', function (e) { if (e.key === 'Escape') clearTips(); });
 
-    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(map);
-    else window.addEventListener('resize', resize);
-    resize();
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(frame);
+    else window.addEventListener('resize', measure);
 
     if (reduceMotion) {
-      // One still frame: a few planes caught mid-flight.
-      var now0 = performance.now(), still = 1e12;
-      [3, 13, 30].forEach(function (i) {
-        var idx = i % routes.length;
-        flights.push({ r: idx, rev: false, dur: still, t0: now0 - 0.6 * still, fl: flightLevel(routes[idx], false), mach: '0.78' });
-      });
-      draw(now0);
-      tracked = flights[0];
-      updateHud();
+      route('SEA', 'ATL', true);
+      route('LAX', 'JFK', true);
+      route('ORD', 'MIA', true);
       return;
     }
     if ('IntersectionObserver' in window) {
@@ -480,7 +326,7 @@
       new IntersectionObserver(function (entries) {
         inView = entries[0].isIntersecting;
         if (inView && !document.hidden) start(); else stop();
-      }, { threshold: 0.05 }).observe(root);
+      }, { threshold: 0.15 }).observe(frame);
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) stop(); else if (inView) start();
       });
