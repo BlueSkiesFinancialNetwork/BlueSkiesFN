@@ -25,10 +25,53 @@
     header.classList.toggle('is-solid', !heroEl || limit <= 0);
   }
 
+  /* ---------- Main menu dropdowns ---------- */
+  // On a computer a group opens on hover; its arrow (or the About label) opens it by click, tap or keyboard.
+  // On a phone the arrow opens the list underneath, accordion style.
+  var menus = Array.prototype.slice.call(document.querySelectorAll('[data-menu]'));
+  var phoneMenu = window.matchMedia('(max-width: 900px)');
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  function setMenu(li, open) {
+    li.classList.toggle('is-open', open);
+    var t = li.querySelector('[data-menu-toggle]');
+    if (t) t.setAttribute('aria-expanded', String(open));
+  }
+  function closeMenus(except) { menus.forEach(function (m) { if (m !== except) setMenu(m, false); }); }
+  menus.forEach(function (li) {
+    var t = li.querySelector('[data-menu-toggle]');
+    var timer = null;
+    function hoverable() { return !phoneMenu.matches && canHover.matches; }
+    t.addEventListener('click', function () {
+      var open = !li.classList.contains('is-open');
+      if (!open && hoverable() && li.matches(':hover')) return; // already open under the pointer
+      if (!phoneMenu.matches) closeMenus(li);
+      setMenu(li, open);
+    });
+    li.addEventListener('mouseenter', function () {
+      if (!hoverable()) return;
+      clearTimeout(timer); closeMenus(li); setMenu(li, true);
+    });
+    li.addEventListener('mouseleave', function () {
+      if (!hoverable()) return;
+      timer = setTimeout(function () { setMenu(li, false); }, 220);
+    });
+    li.addEventListener('focusout', function (e) {
+      if (!phoneMenu.matches && !li.contains(e.relatedTarget)) setMenu(li, false);
+    });
+    li.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && li.classList.contains('is-open')) { e.stopPropagation(); setMenu(li, false); t.focus(); }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!phoneMenu.matches && !(e.target.closest && e.target.closest('[data-menu]'))) closeMenus();
+  });
+  phoneMenu.addEventListener && phoneMenu.addEventListener('change', function () { closeMenus(); });
+
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector('[data-nav-toggle]');
   function setNav(open) {
     if (!header || !toggle) return;
+    if (!open) closeMenus();
     header.classList.toggle('nav-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';

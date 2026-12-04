@@ -25,12 +25,11 @@
         <span class="bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="../who-we-serve/">Who We Serve</a></li>
-          <li><a href="../services/">Our Services</a></li>
-          <li><a href="../#approach">Our Approach</a></li>
-          <li><a href="../#why">Why Blue Skies</a></li>
-          <li><a href="../#faq">FAQ</a></li>
+        <ul class="nav-list">
+          <li class="nav-item has-menu" data-menu><a class="nav-link" href="../who-we-serve/">Who We Serve</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="nav-menu-wws" data-menu-toggle><span class="sr-only">Who We Serve pages</span><svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-menu" id="nav-menu-wws"><ul><li class="nav-ov"><a href="../who-we-serve/">Overview</a></li><li><a href="../cadet/">Cadets</a></li><li><a href="../first-officer/">First Officers</a></li><li><a href="../captain/">Captains</a></li><li><a href="../who-we-serve/#airlines">Find your airline</a></li></ul></div></li>
+          <li class="nav-item has-menu is-current" data-menu><a class="nav-link" href="../services/">Services</a><button class="nav-caret" type="button" aria-expanded="false" aria-controls="nav-menu-services" data-menu-toggle><span class="sr-only">Services pages</span><svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-menu" id="nav-menu-services"><ul><li class="nav-ov"><a href="../services/">Overview</a></li><li><a href="../services/#planning">Financial Planning</a></li><li><a href="../services/#investing">Investment Management</a></li><li><a href="../business-owners/" aria-current="page">Business Owners &amp; Retirement Plans</a></li></ul></div></li>
+          <li class="nav-item"><a class="nav-link" href="../pricing/">Pricing</a></li>
+          <li class="nav-item has-menu" data-menu><button class="nav-link nav-btn" type="button" aria-expanded="false" aria-controls="nav-menu-about" data-menu-toggle>About<svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-menu" id="nav-menu-about"><ul><li><a href="../#why">Why Blue Skies</a></li><li><a href="../#approach">Our Approach</a></li><li><a href="../#case-stories">Case Stories</a></li><li><a href="../#faq">FAQ</a></li></ul></div></li>
         </ul>
         <a class="btn btn-small" href="../#book" data-book>See if you're a fit.</a>
       </nav>
@@ -64,17 +63,14 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-top">
-        <img class="footer-logo" src="../assets/brand/logo-white.svg" alt="Blue Skies Financial Network" width="200" height="46" loading="lazy">
+        <div class="footer-brand">
+          <img class="footer-logo" src="../assets/brand/logo-white.svg" alt="Blue Skies Financial Network" width="200" height="46" loading="lazy">
+          <a class="btn btn-light btn-small" href="../#book" data-book>See if you're a fit. <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
         <nav class="footer-nav" aria-label="Footer">
-          <ul>
-            <li><a href="../who-we-serve/">Who We Serve</a></li>
-            <li><a href="../services/">Our Services</a></li>
-            <li><a href="../business-owners/">Business Owners</a></li>
-            <li><a href="../#approach">Our Approach</a></li>
-            <li><a href="../#why">Why Blue Skies</a></li>
-            <li><a href="../#faq">FAQ</a></li>
-            <li><a href="../#book" data-book>See if you're a fit.</a></li>
-          </ul>
+          <div class="footer-col"><p class="footer-head">Who We Serve</p><ul><li><a href="../who-we-serve/">Overview</a></li><li><a href="../cadet/">Cadets</a></li><li><a href="../first-officer/">First Officers</a></li><li><a href="../captain/">Captains</a></li><li><a href="../who-we-serve/#airlines">Find your airline</a></li></ul></div>
+          <div class="footer-col"><p class="footer-head">Services</p><ul><li><a href="../services/">Overview</a></li><li><a href="../services/#planning">Financial Planning</a></li><li><a href="../services/#investing">Investment Management</a></li><li><a href="../business-owners/">Business Owners &amp; Retirement Plans</a></li><li><a href="../pricing/">Pricing</a></li></ul></div>
+          <div class="footer-col"><p class="footer-head">About</p><ul><li><a href="../#why">Why Blue Skies</a></li><li><a href="../#approach">Our Approach</a></li><li><a href="../#case-stories">Case Stories</a></li><li><a href="../#faq">FAQ</a></li></ul></div>
         </nav>
       </div>
       <div class="footer-legal">
