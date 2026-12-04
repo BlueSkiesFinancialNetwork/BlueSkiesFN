@@ -231,7 +231,7 @@
       var ey = u * u * p[1] + 2 * u * t * c[1] + t * t * q[1];
       return { d: 'M' + p[0] + ' ' + p[1] + 'Q' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1), x: ex, y: ey };
     }
-    function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function ease(t) { return 0.5 - Math.cos(Math.PI * t) / 2; } // gentle start and finish
 
     // One flight: a line from sky blue at the start to navy at the end, led by a navy dot.
     function route(a, b, still) {
@@ -249,7 +249,7 @@
       active.push(rec);
       if (still) return;
       var plane = make('circle', { 'class': 'map-plane', r: (3.6 * unit).toFixed(2), cx: r.p[0], cy: r.p[1] }, g);
-      var dur = 800 + r.len * 2.6, t0 = performance.now();
+      var dur = 1100 + r.len * 3.4, t0 = performance.now();
       function step(now) {
         var t = Math.min(1, (now - t0) / dur), seg = partial(r, Math.max(0.001, ease(t)));
         line.setAttribute('d', seg.d);
@@ -260,15 +260,15 @@
       function arrive() {
         var ring = make('circle', { 'class': 'map-ping', cx: r.q[0], cy: r.q[1], r: (5 * unit).toFixed(2) }, g);
         if (ring.animate) {
-          ring.animate([{ transform: 'scale(1)', opacity: 0.9 }, { transform: 'scale(4)', opacity: 0 }], { duration: 1200, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
-          plane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+          ring.animate([{ transform: 'scale(1)', opacity: 0.75 }, { transform: 'scale(3.6)', opacity: 0 }], { duration: 1600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+          plane.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-out', fill: 'forwards' });
         } else {
           ring.remove(); plane.remove();
         }
-        setTimeout(fade, 1300);
+        setTimeout(fade, 1000);
       }
       function fade() {
-        if (g.animate) g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-in', fill: 'forwards' }).onfinish = done;
+        if (g.animate) g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1400, easing: 'ease-in-out', fill: 'forwards' }).onfinish = done;
         else done();
       }
       function done() {
@@ -288,9 +288,9 @@
     }
     function spawn() {
       if (!running) return;
-      var max = stage.getBoundingClientRect().width < 600 ? 4 : 6;
+      var max = stage.getBoundingClientRect().width < 600 ? 4 : 5;
       if (active.length < max) { var a = pick(); route(a, pick(a)); }
-      timer = setTimeout(spawn, 750 + Math.random() * 500);
+      timer = setTimeout(spawn, 850 + Math.random() * 500);
     }
     function start() { if (running) return; running = true; spawn(); }
     function stop() { running = false; clearTimeout(timer); }
