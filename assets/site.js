@@ -638,7 +638,7 @@
       slider.setAttribute('aria-valuetext', money(v));
       out.assets.textContent = money(v);
       out.kicker.textContent = 'Starting at ' + money(v) + ', over ' + YEARS + ' years';
-      // Usually less; the Captain tier against a 0.75% advisor at the low end of the slider costs more, and the page says so.
+      // Usually less; the Captain tier against a 0.80% advisor at the low end of the slider costs more, and the page says so.
       var save = adv - bs; save = (save < 0 ? -1 : 1) * r100(Math.abs(save)); // round the amount, not toward +infinity
       out.big.innerHTML = save === 0 ? 'You’d pay about the same'
         : 'You’d pay about <strong>' + money(Math.abs(save)) + '</strong> ' + (save > 0 ? 'less' : 'more');
