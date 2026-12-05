@@ -587,11 +587,11 @@
     }
   }
 
-  /* ---------- Pricing: fee calculator (20 years, 5% yearly growth, an advisor charging 1.25%) ---------- */
+  /* ---------- Pricing: fee calculator (yearly growth, compared with an advisor charging a percentage of assets) ---------- */
   function initCalc(calc, root) {
     var tiers = JSON.parse(calc.getAttribute('data-tiers'));
     var bands = JSON.parse(calc.getAttribute('data-bands'));
-    var RATE = Number(calc.getAttribute('data-rate')), YEARS = Number(calc.getAttribute('data-years')), GROWTH = Number(calc.getAttribute('data-growth'));
+    var YEARS = Number(calc.getAttribute('data-years')), GROWTH = Number(calc.getAttribute('data-growth'));
     // Round amounts the slider steps through: [from, to (exclusive), step] for each stretch.
     var values = [];
     JSON.parse(calc.getAttribute('data-steps')).forEach(function (r) { for (var v = r[0]; v < r[1]; v += r[2]) values.push(v); });
@@ -600,7 +600,12 @@
     calc.querySelectorAll('[data-out]').forEach(function (el) { out[el.getAttribute('data-out')] = el; });
     var barAdv = calc.querySelector('[data-bar="adv"]'), barBs = calc.querySelector('[data-bar="bs"]');
     var breakBtn = calc.querySelector('[data-break-toggle]'), breakList = calc.querySelector('#calc-break');
-    var state = { tier: 'fo' };
+    // Start from the chips the page marks as chosen.
+    var state = {};
+    calc.querySelectorAll('[data-chips]').forEach(function (g) {
+      var on = g.querySelector('[aria-checked="true"]');
+      state[g.getAttribute('data-chips')] = on && on.getAttribute('data-v');
+    });
     var liveTimer = null;
 
     function aum(v, disc) {
@@ -615,13 +620,14 @@
     }
     function r100(n) { return Math.round(n / 100) * 100; }
     function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    function pct(r) { return (r * 100).toFixed(2) + '%'; }
 
     function update() {
       var plan = root.getAttribute('data-plan');
       if (plan === 'planning') return;
       var both = plan === 'both';
       var pos = Math.max(0, Math.min(values.length - 1, Number(slider.value)));
-      var v = values[pos], t = tiers[state.tier];
+      var v = values[pos], t = tiers[state.tier], RATE = Number(state.rate);
       var inv = 0, adv = 0, bal = v;
       for (var y = 0; y < YEARS; y++) { inv += aum(bal, both); adv += bal * RATE; bal *= 1 + GROWTH; }
       inv = r100(inv); adv = r100(adv);
@@ -634,8 +640,10 @@
       out.kicker.textContent = 'Starting at ' + money(v) + ', over ' + YEARS + ' years';
       out.big.innerHTML = 'You’d pay about <strong>' + money(r100(adv - bs)) + '</strong> less';
       out.adv.textContent = money(adv);
-      out.bs.textContent = money(bs);
+      out.bs.textContent = out['bs-solo'].textContent = money(bs);
       out.tier.textContent = t.name;
+      out.base.textContent = money(t.base);
+      out.rate.textContent = out.rate2.textContent = out['n-rate'].textContent = pct(RATE);
       out.plan.textContent = money(planFee);
       out.inv.textContent = money(inv);
       out.init.textContent = money(init);
