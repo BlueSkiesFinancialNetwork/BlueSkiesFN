@@ -462,6 +462,17 @@
         <div class="footer-brand">
           <img class="footer-logo" src="assets/brand/logo-white.svg" alt="Blue Skies Financial Network" width="200" height="46" loading="lazy">
           <a class="btn btn-light btn-small" href="#book" data-book>See if you're a fit. <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <div class="nl">
+            <p class="footer-head" id="nl-title">The Blue Skies Approach</p>
+            <p class="nl-text">Our weekly email for pilots. Anyone can subscribe.</p>
+            <!-- NEEDS TREVOR: email service. Point this form at the service's signup and drop the "not open yet" message in site.js. -->
+            <form class="nl-form" action="#" method="post" aria-labelledby="nl-title" data-newsletter novalidate>
+              <label class="sr-only" for="nl-email">Email address</label>
+              <input id="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+              <button class="btn btn-light btn-small" type="submit">Subscribe</button>
+            </form>
+            <p class="nl-status" role="status"></p>
+          </div>
         </div>
         <nav class="footer-nav" aria-label="Footer">
           <div class="footer-col"><p class="footer-head">Who We Serve</p><ul><li><a href="who-we-serve/">Overview</a></li><li><a href="cadet/">Cadets</a></li><li><a href="first-officer/">First Officers</a></li><li><a href="captain/">Captains</a></li><li><a href="who-we-serve/#airlines">Find your airline</a></li></ul></div>

@@ -694,6 +694,25 @@
     return update;
   }
 
+  /* ---------- Newsletter signup (footer) ---------- */
+  // Not connected to an email service yet: check the address, then say signups aren't open. Nothing is sent.
+  document.querySelectorAll('[data-newsletter]').forEach(function (form) {
+    var input = form.querySelector('input[type="email"]');
+    var status = form.parentNode.querySelector('.nl-status');
+    input.addEventListener('input', function () { input.removeAttribute('aria-invalid'); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!input.value.trim() || !input.checkValidity()) {
+        input.setAttribute('aria-invalid', 'true');
+        status.textContent = 'Please enter a valid email address.';
+        input.focus();
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      status.textContent = 'Signups aren’t open yet. Check back soon.';
+    });
+  });
+
   /* ---------- Scroll loop ---------- */
   var ticking = false;
   function onScroll() {

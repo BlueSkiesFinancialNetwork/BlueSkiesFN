@@ -440,6 +440,25 @@ button { font: inherit; color: inherit; }
 .footer-nav ul { display: grid; gap: 11px; }
 .footer-nav a { color: #fff; text-decoration: none; font-family: var(--font-head); font-weight: 500; font-size: 0.93rem; line-height: 1.35; }
 .footer-nav a:hover { color: var(--sky); }
+/* Newsletter signup (The Blue Skies Approach) */
+.nl { width: 100%; max-width: 360px; margin-top: 12px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.nl .footer-head { margin-bottom: 8px; }
+.nl-text { margin: 0 0 16px; line-height: 1.5; }
+.nl-form { display: flex; gap: 8px; }
+.no-js .nl-form { display: none; }
+.nl-form input {
+  flex: 1 1 auto; min-width: 0; padding: 0.7em 1.1em; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07); color: #fff; font: inherit; font-size: 0.92rem;
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.nl-form input::placeholder { color: rgba(255, 255, 255, 0.5); }
+.nl-form input:hover { border-color: rgba(255, 255, 255, 0.4); }
+.nl-form input:focus { outline: none; border-color: var(--sky); background: rgba(255, 255, 255, 0.11); }
+.nl-form input:focus-visible { box-shadow: 0 0 0 3px rgba(130, 202, 255, 0.35); }
+.nl-form input[aria-invalid="true"] { border-color: #ffb4a8; }
+.nl-form .btn { flex: none; }
+.nl-status { margin: 10px 0 0; min-height: 1.4em; font-size: 0.85rem; color: var(--sky); }
+.nl-status:empty { margin: 0; min-height: 0; }
 .footer-legal { padding-top: 28px; display: grid; gap: 10px; font-size: 0.85rem; }
 .footer-legal .pending { color: rgba(255, 255, 255, 0.5); font-style: italic; }
 
