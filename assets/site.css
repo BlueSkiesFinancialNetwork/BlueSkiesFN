@@ -843,6 +843,26 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .pr-table tbody td { text-align: center; vertical-align: middle; border-bottom: 1px solid var(--line); }
 .pr-table tbody td .pr-yes, .pr-table tbody td .pr-no { width: 26px; height: 26px; }
 .pr-table tbody td svg { width: 13px; height: 13px; }
+.pr-txt { display: inline-block; padding: 0 4px; font-family: var(--font-head); font-weight: 500; font-size: 0.82rem; line-height: 1.3; color: var(--navy); }
+.pr-more { margin-left: 6px; font-family: var(--font-head); font-weight: 500; font-size: 0.82rem; white-space: nowrap; text-decoration: none; }
+.pr-more::before { content: "\00B7"; margin-right: 8px; color: rgba(11, 42, 74, 0.4); }
+.pr-more:hover { text-decoration: underline; }
+.pr-fn { margin-left: 2px; color: inherit; text-decoration: none; }
+.pr-fn:hover { color: var(--steel); }
+/* Alternative investments: set apart on a soft blue band, Captain's checks in navy. */
+.pr-group.is-feature th[scope="row"], .pr-group.is-feature td { background: rgba(220, 240, 255, 0.6); border-bottom-color: rgba(0, 75, 141, 0.1); }
+.pr-group.is-feature th[scope="row"] { padding-left: 16px; }
+.pr-group.is-feature tr:nth-child(2) > * { border-top: 1px solid rgba(0, 75, 141, 0.18); }
+.pr-group.is-feature tr:nth-child(2) > :first-child { border-top-left-radius: 14px; }
+.pr-group.is-feature tr:nth-child(2) > :last-child { border-top-right-radius: 14px; }
+.pr-group.is-feature tr:last-child > * { border-bottom: 0; }
+.pr-group.is-feature tr:last-child > :first-child { border-bottom-left-radius: 14px; }
+.pr-group.is-feature tr:last-child > :last-child { border-bottom-right-radius: 14px; }
+.pr-group.is-feature td:last-child .pr-yes { background: var(--navy); }
+.pr-group.is-feature .pr-group-head th { border-bottom: 0; }
+.pr-table-notes { display: grid; gap: 8px; max-width: 760px; margin-top: 28px; font-size: 0.86rem; line-height: 1.55; color: rgba(11, 42, 74, 0.68); }
+.pr-table-notes p { margin: 0; }
+.pr-fn-note { margin-top: 10px; }
 
 /* Investment management fees */
 .aum-sec { padding: var(--section) 0; background: linear-gradient(to bottom, var(--bg), #eef6fd 25%, #eef6fd 75%, var(--bg)); }
@@ -961,9 +981,15 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
   .pr-opt .md { display: none; }
   .pr-opt .sm { display: inline; }
   .pr-table thead th, .pr-table thead td { top: calc(var(--header-h) + 72px); padding: 10px 2px 12px; }
-  .pr-col-label { width: 49%; }
+  /* Sized so every row label fits on one line from 375px up (see below for narrower phones). */
+  .pr-col-label { width: 51%; }
+  .pr-th-name { font-size: 0.8rem; }
   .pr-th-price { display: none; }
-  .pr-table tbody th[scope="row"] { padding: 13px 10px 13px 0; font-size: 0.92rem; }
+  .pr-table tbody th[scope="row"] { padding: 13px 6px 13px 0; font-size: 0.85rem; }
+  .pr-group.is-feature th[scope="row"] { padding-left: 10px; }
+  .pr-txt { padding: 0; font-family: var(--font-body); font-weight: 700; font-size: 0.74rem; }
+  .pr-more { display: inline-block; margin-left: 0; }
+  .pr-more::before { content: none; }
   .pr-table tbody td .pr-yes, .pr-table tbody td .pr-no { width: 24px; height: 24px; }
   .pr-group-head th { padding-top: 34px; }
   .pr-g-icon { width: 30px; height: 30px; margin-right: 10px; }
@@ -1004,4 +1030,11 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
   .js .inv-noise, .js .inv-plan { stroke-dashoffset: 0; }
   .js .inv-dot { opacity: 1; transform: none; }
   .calc-bar { transition: none; }
+}
+/* Tier table on narrow phones (360px): use part of the right margin, with slightly smaller type. */
+@media (max-width: 374px) {
+  .pr-table { width: calc(100% + 12px); }
+  .pr-th-name { font-size: 0.76rem; }
+  .pr-table tbody th[scope="row"] { font-size: 0.84rem; }
+  .pr-txt { font-size: 0.72rem; }
 }
