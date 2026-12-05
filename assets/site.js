@@ -587,102 +587,85 @@
     }
   }
 
-  /* ---------- Pricing: fee calculator (no growth assumed: the balance stays where the slider puts it) ---------- */
+  /* ---------- Pricing: fee calculator (20 years, 5% yearly growth, an advisor charging 1.25%) ---------- */
   function initCalc(calc, root) {
     var tiers = JSON.parse(calc.getAttribute('data-tiers'));
     var bands = JSON.parse(calc.getAttribute('data-bands'));
+    var RATE = Number(calc.getAttribute('data-rate')), YEARS = Number(calc.getAttribute('data-years')), GROWTH = Number(calc.getAttribute('data-growth'));
     // Round amounts the slider steps through: [from, to (exclusive), step] for each stretch.
     var values = [];
     JSON.parse(calc.getAttribute('data-steps')).forEach(function (r) { for (var v = r[0]; v < r[1]; v += r[2]) values.push(v); });
     var slider = calc.querySelector('.calc-range');
     var out = {};
     calc.querySelectorAll('[data-out]').forEach(function (el) { out[el.getAttribute('data-out')] = el; });
-    var bars = {};
-    calc.querySelectorAll('[data-bar]').forEach(function (el) { bars[el.getAttribute('data-bar')] = el; });
-    var bsTrack = calc.querySelector('[data-track="bs"]');
-    var rateBtns = calc.querySelectorAll('[data-rate]');
-    var state = { bp: 125, years: 10, tier: 'fo' };
+    var barAdv = calc.querySelector('[data-bar="adv"]'), barBs = calc.querySelector('[data-bar="bs"]');
+    var breakBtn = calc.querySelector('[data-break-toggle]'), breakList = calc.querySelector('#calc-break');
+    var state = { tier: 'fo' };
     var liveTimer = null;
 
-    function valueAt(pos) { return values[Math.max(0, Math.min(values.length - 1, pos))]; }
     function aum(v, disc) {
-      var fee = 0, left = v;
+      var fee = 0, left = v, last = bands[bands.length - 1];
       for (var i = 0; i < bands.length && left > 0; i++) {
         var part = Math.min(left, bands[i][0]);
         fee += part * (disc ? bands[i][2] : bands[i][1]);
         left -= part;
       }
-      return Math.round(fee * 100) / 100;
+      if (left > 0) fee += left * (disc ? last[2] : last[1]); // above $10M: the lowest rate
+      return fee;
     }
+    function r100(n) { return Math.round(n / 100) * 100; }
     function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
-    function about(n) { return money(Math.round(n / 100) * 100); }
-    function span(a, b, f) { f = f || money; return f(a) === f(b) ? f(a) : f(a) + '–' + f(b); }
-    function pct(r) { return (r * 100).toFixed(2) + '%'; }
-    function yearsText(y) { return y + (y === 1 ? ' year' : ' years'); }
 
     function update() {
       var plan = root.getAttribute('data-plan');
       if (plan === 'planning') return;
       var both = plan === 'both';
-      var pos = Number(slider.value);
-      var v = valueAt(pos), y = state.years, rate = state.bp / 10000, t = tiers[state.tier];
-      var inv = aum(v, both);
-      var planLo = both ? t.base : 0, planHi = both ? t.cap : 0, init = both ? t.init : 0;
-      var bsLo = (inv + planLo) * y + init, bsHi = (inv + planHi) * y + init;
-      var adv = v * rate * y;
-      var saveMin = adv - bsHi, saveMax = adv - bsLo;
-      var rateS = pct(rate), big;
-      if (saveMin >= 0) big = 'You’d pay about <strong>' + span(saveMin, saveMax, about) + '</strong> less';
-      else if (saveMax <= 0) big = 'You’d pay about <strong>' + span(-saveMax, -saveMin, about) + '</strong> more';
-      else big = 'Anywhere from about <strong>' + about(-saveMin) + ' more</strong> to <strong>' + about(saveMax) + ' less</strong>';
+      var pos = Math.max(0, Math.min(values.length - 1, Number(slider.value)));
+      var v = values[pos], t = tiers[state.tier];
+      var inv = 0, adv = 0, bal = v;
+      for (var y = 0; y < YEARS; y++) { inv += aum(bal, both); adv += bal * RATE; bal *= 1 + GROWTH; }
+      inv = r100(inv); adv = r100(adv);
+      var planFee = both ? t.base * YEARS : 0, init = both ? t.init : 0;
+      var bs = planFee + inv + init;
 
       slider.style.setProperty('--f', String(pos / (values.length - 1)));
       slider.setAttribute('aria-valuetext', money(v));
       out.assets.textContent = money(v);
-      out['rate-ctl'].textContent = rateS;
-      out.rate.textContent = rateS;
-      out.rate2.textContent = rateS;
-      out.kicker.textContent = 'At ' + money(v) + ', over ' + yearsText(y);
-      out.big.innerHTML = big;
-      out.sub.textContent = 'in total fees than with an advisor who charges ' + rateS + ' a year.';
-      out.years.textContent = yearsText(y);
+      out.kicker.textContent = 'Starting at ' + money(v) + ', over ' + YEARS + ' years';
+      out.big.innerHTML = 'You’d pay about <strong>' + money(r100(adv - bs)) + '</strong> less';
       out.adv.textContent = money(adv);
-      out.bs.textContent = span(bsLo, bsHi);
-      out['adv-yr'].textContent = money(v * rate);
+      out.bs.textContent = money(bs);
       out.tier.textContent = t.name;
-      out.plan.textContent = span(planLo, planHi);
-      out.blend.textContent = pct(inv / v);
+      out.plan.textContent = money(planFee);
       out.inv.textContent = money(inv);
       out.init.textContent = money(init);
-
-      var top = Math.max(adv, bsHi) || 1;
-      bars.adv.style.width = (100 * adv / top).toFixed(2) + '%';
-      bars.bs.style.width = (100 * bsLo / top).toFixed(2) + '%';
-      bars.rng.style.width = (100 * (bsHi - bsLo) / top).toFixed(2) + '%';
-      bsTrack.classList.toggle('no-range', bsHi - bsLo < 0.5);
-      rateBtns[0].disabled = state.bp <= 25;
-      rateBtns[1].disabled = state.bp >= 200;
+      out['n-start'].textContent = money(v);
+      out['n-tier'].textContent = t.name;
+      out['n-base'].textContent = money(t.base);
+      out['n-init'].textContent = money(t.init);
+      var top = Math.max(adv, bs) || 1;
+      barAdv.style.width = (100 * adv / top).toFixed(2) + '%';
+      barBs.style.width = (100 * bs / top).toFixed(2) + '%';
 
       clearTimeout(liveTimer);
       liveTimer = setTimeout(function () {
-        out.live.textContent = out.kicker.textContent + ': ' + out.big.textContent + ' ' + out.sub.textContent;
+        out.live.textContent = out.kicker.textContent + ': ' + out.big.textContent + ', ' + money(bs) + ' compared with ' + money(adv) + '.';
       }, 700);
     }
 
     slider.addEventListener('input', update);
-    rateBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        state.bp = Math.min(200, Math.max(25, state.bp + Number(b.getAttribute('data-rate'))));
-        update();
-      });
+    breakBtn.addEventListener('click', function () {
+      var open = breakBtn.getAttribute('aria-expanded') !== 'true';
+      breakBtn.setAttribute('aria-expanded', String(open));
+      breakList.hidden = !open;
+      if (open && !reduceMotion && breakList.animate) breakList.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
     });
     calc.querySelectorAll('[data-chips]').forEach(function (group) {
       var key = group.getAttribute('data-chips');
       var chips = Array.prototype.slice.call(group.querySelectorAll('[role="radio"]'));
       function pick(chip, focus) {
         chips.forEach(function (c) { var on = c === chip; c.setAttribute('aria-checked', String(on)); c.tabIndex = on ? 0 : -1; });
-        var v = chip.getAttribute('data-v');
-        state[key] = key === 'years' ? Number(v) : v;
+        state[key] = chip.getAttribute('data-v');
         if (focus) chip.focus();
         update();
       }
