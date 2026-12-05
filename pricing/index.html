@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pricing | Blue Skies Financial Network</title>
-  <meta name="description" content="Pricing for fee-only financial planning and investment management at Blue Skies Financial Network.">
+  <meta name="description" content="Fee-only pricing for pilots: financial planning tiers from $150 a month, and investment management fees that drop as your balance grows.">
   <meta name="theme-color" content="#004B8D">
   <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,14 +37,253 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="page-title">
+    <!-- 1. Landing -->
+    <section class="page-hero svc-hero pr-hero" aria-labelledby="page-title">
       <div class="wrap">
-        <h1 id="page-title" class="hero-static">Pricing</h1>
-        <p class="hero-cta">The full page is on the way.</p>
-        <div class="hero-cta">
-          <a class="btn btn-light btn-lg" href="../#book" data-book>See if you're a fit. <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <p class="eyebrow">Pricing</p>
+        <h1 id="page-title">Choose your flight plan.</h1>
+        <p class="svc-intro">Financial planning, investment management, or both. We&rsquo;re fee-only, so you pay us directly and we never earn commissions.</p>
+      </div>
+    </section>
+    <div class="pr-body" data-pricing data-plan="both">
+
+    <!-- 2. Service selector -->
+    <div class="svc-bar pr-switch" data-pr-switch>
+      <div class="svc-bar-inner" role="radiogroup" aria-label="Choose a service"><button class="svc-link pr-opt is-active" type="button" role="radio" aria-checked="true" tabindex="0" data-plan-btn="both" aria-label="Financial Planning + Investment Management"><span class="lg">Financial Planning + Investment Management</span><span class="md">Planning + Investing</span><span class="sm">Plan + Invest</span></button><button class="svc-link pr-opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-plan-btn="planning" aria-label="Financial Planning Only"><span class="lg">Financial Planning Only</span><span class="md">Planning Only</span><span class="sm">Planning</span></button><button class="svc-link pr-opt" type="button" role="radio" aria-checked="false" tabindex="-1" data-plan-btn="investing" aria-label="Investment Management Only"><span class="lg">Investment Management Only</span><span class="md">Investing Only</span><span class="sm">Investing</span></button></div>
+    </div>
+
+    <!-- 3. Financial planning tiers -->
+    <section class="pr-sec pr-tiers" id="plans" data-plans="both planning" aria-labelledby="tiers-title">
+      <div class="wrap">
+        <header class="section-head center reveal">
+          <svg class="wingmark" viewBox="158 265 342 130" aria-hidden="true" focusable="false"><path d="M158 265 H407 Q429 265 437 292 H202 Q166 292 158 265 Z"/><path d="M226 299 H430 Q452 299 460 326 H268 Q234 326 226 299 Z"/><path d="M293 333 H448 Q470 333 478 360 H335 Q301 360 293 333 Z"/><path d="M360 367 H470 Q492 367 500 395 H402 Q368 395 360 367 Z"/></svg>
+          <p class="eyebrow">Financial planning</p>
+          <h2 id="tiers-title">Three tiers, built around your career.</h2>
+          <p class="pr-lede">Each tier has a starting price and a top price. Where you land depends on how much your plan needs to cover.</p>
+        </header>
+        <div class="pr-cards">
+          <article class="pr-card reveal" style="--d:0.00s" aria-labelledby="tier-cadet">
+            <svg class="wingmark tier-wing" viewBox="158 265 342 130" aria-hidden="true" focusable="false"><path class="on" d="M158 265 H407 Q429 265 437 292 H202 Q166 292 158 265 Z"/><path class="on" d="M226 299 H430 Q452 299 460 326 H268 Q234 326 226 299 Z"/><path class="off" d="M293 333 H448 Q470 333 478 360 H335 Q301 360 293 333 Z"/><path class="off" d="M360 367 H470 Q492 367 500 395 H402 Q368 395 360 367 Z"/></svg>
+            <h3 id="tier-cadet">Cadet</h3>
+            <p class="pr-for">Training costs, savings on a starting salary, and the road to the right seat.</p>
+            <p class="pr-price"><span class="pr-from">from</span><span class="pr-amt">$150</span><span class="pr-per">/mo</span></p>
+            <p class="pr-annual">$1,800&ndash;$2,800 a year</p>
+            <p class="pr-init">+ $450 one-time initial planning fee</p>
+            <p class="pr-plus" data-plans="both">+ Investment management at 0.40% or less</p>
+            <a class="btn" href="../#book" data-book>See if you're a fit. <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <p class="pr-feat-head">Includes:</p>
+            <ul class="pr-feat"><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Spending and savings plan</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Debt payoff order</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Multi-state and commuting questions</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>401(k) contributions, including your airline’s</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Open enrollment choices</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Beneficiaries on every account</span></li></ul>
+            <a class="pr-all" href="#compare">See everything in Cadet <span aria-hidden="true">&darr;</span></a>
+          </article>
+          <article class="pr-card reveal" style="--d:0.08s" aria-labelledby="tier-fo">
+            <svg class="wingmark tier-wing" viewBox="158 265 342 130" aria-hidden="true" focusable="false"><path class="on" d="M158 265 H407 Q429 265 437 292 H202 Q166 292 158 265 Z"/><path class="on" d="M226 299 H430 Q452 299 460 326 H268 Q234 326 226 299 Z"/><path class="on" d="M293 333 H448 Q470 333 478 360 H335 Q301 360 293 333 Z"/><path class="off" d="M360 367 H470 Q492 367 500 395 H402 Q368 395 360 367 Z"/></svg>
+            <h3 id="tier-fo">First Officer</h3>
+            <p class="pr-for">Fast-rising pay, bigger tax bills and commuting costs, turned into a plan.</p>
+            <p class="pr-price"><span class="pr-from">from</span><span class="pr-amt">$292</span><span class="pr-per">/mo</span></p>
+            <p class="pr-annual">$3,500&ndash;$5,000 a year</p>
+            <p class="pr-init">+ $875 one-time initial planning fee</p>
+            <p class="pr-plus" data-plans="both">+ Investment management at 0.40% or less</p>
+            <a class="btn" href="../#book" data-book>See if you're a fit. <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <p class="pr-feat-head">Everything in Cadet, plus:</p>
+            <ul class="pr-feat"><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Planning for raises, upgrades and profit-sharing checks</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Home, auto and umbrella coverage gaps</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Timing for bonuses, profit sharing and big purchases</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Pension and cash balance plans</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Employee stock purchase plans</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Wills, trusts and guardians</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Powers of attorney and healthcare directives</span></li></ul>
+            <a class="pr-all" href="#compare">See everything in First Officer <span aria-hidden="true">&darr;</span></a>
+          </article>
+          <article class="pr-card reveal" style="--d:0.16s" aria-labelledby="tier-captain">
+            <svg class="wingmark tier-wing" viewBox="158 265 342 130" aria-hidden="true" focusable="false"><path class="on" d="M158 265 H407 Q429 265 437 292 H202 Q166 292 158 265 Z"/><path class="on" d="M226 299 H430 Q452 299 460 326 H268 Q234 326 226 299 Z"/><path class="on" d="M293 333 H448 Q470 333 478 360 H335 Q301 360 293 333 Z"/><path class="on" d="M360 367 H470 Q492 367 500 395 H402 Q368 395 360 367 Z"/></svg>
+            <h3 id="tier-captain">Captain</h3>
+            <p class="pr-for">Tax strategy, retirement timing and protecting your income at peak earnings.</p>
+            <p class="pr-price"><span class="pr-from">from</span><span class="pr-amt">$417</span><span class="pr-per">/mo</span></p>
+            <p class="pr-annual">$5,000&ndash;$9,000 a year</p>
+            <p class="pr-init">+ $1,250 one-time initial planning fee</p>
+            <p class="pr-plus" data-plans="both">+ Investment management at 0.40% or less</p>
+            <a class="btn" href="../#book" data-book>See if you're a fit. <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <p class="pr-feat-head">Everything in First Officer, plus:</p>
+            <ul class="pr-feat"><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Working with your tax preparer</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Early retirement and bridge income</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Social Security timing and drawing down savings</span></li><li><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span><span>Giving to family and charities</span></li></ul>
+            <a class="pr-all" href="#compare">See everything in Captain <span aria-hidden="true">&darr;</span></a>
+          </article>
         </div>
-        <a class="back hero-cta" href="../services/">Back to Our Services</a>
+        <div class="pr-fine">
+          <p>Billed monthly or quarterly. Monthly prices are the starting yearly fee divided by 12, rounded to the nearest dollar. The initial planning fee is charged once, on top of your first year.</p>
+          <!-- NEEDS TREVOR: fee disclosures (wording from compliance; link to Form ADV Part 2A). -->
+          <p class="pr-legal">Fee disclosures will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. What each tier covers -->
+    <section class="pr-sec pr-compare" id="compare" data-plans="both planning" aria-labelledby="compare-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Compare tiers</p>
+          <h2 id="compare-title">What each tier covers.</h2>
+          <p class="pr-lede">Every tier works through all six planning checkpoints. Higher tiers go deeper.</p>
+        </header>
+        <table class="pr-table">
+          <caption class="sr-only">What each financial planning tier includes</caption>
+          <colgroup><col class="pr-col-label"><col><col><col></colgroup>
+          <thead><tr><td class="pr-corner"></td><th scope="col"><span class="pr-th-name">Cadet</span><span class="pr-th-price">from $150/mo</span></th><th scope="col"><span class="pr-th-name">First Officer</span><span class="pr-th-price">from $292/mo</span></th><th scope="col"><span class="pr-th-name">Captain</span><span class="pr-th-price">from $417/mo</span></th></tr></thead>
+            <tbody class="pr-group">
+              <tr class="pr-group-head"><th scope="colgroup" colspan="4"><span class="pr-g-icon" style="--c:#82CAFF"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 8V6.8A2.3 2.3 0 0 1 6.8 4.5H16v3.5"/><rect x="4.5" y="8" width="15" height="11.5" rx="2.4"/><path d="M19.5 11.5h-3.2a2.2 2.2 0 0 0 0 4.4h3.2"/></svg></span>Cash Flow &amp; Income</th></tr>
+              <tr><th scope="row">Spending and savings plan</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Emergency fund</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Commuting, crash pad and training costs</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Planning for raises, upgrades and profit-sharing checks</th><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr>
+            </tbody>
+            <tbody class="pr-group">
+              <tr class="pr-group-head"><th scope="colgroup" colspan="4"><span class="pr-g-icon" style="--c:#68B1E8"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.6l7 2.6v5.1c0 4.4-3 7.9-7 9.2-4-1.3-7-4.8-7-9.2V6.2z"/><path d="M8.9 12.1l2.2 2.2 4.1-4.2"/></svg></span>Debt &amp; Protection</th></tr>
+              <tr><th scope="row">Debt payoff order</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Loss-of-license and disability coverage</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Life insurance needs</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Home, auto and umbrella coverage gaps</th><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr>
+            </tbody>
+            <tbody class="pr-group">
+              <tr class="pr-group-head"><th scope="colgroup" colspan="4"><span class="pr-g-icon" style="--c:#4E97D1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3.6H7.6a2 2 0 0 0-2 2v12.8a2 2 0 0 0 2 2h8.8a2 2 0 0 0 2-2V8z"/><path d="M14 3.6V8h4.4"/><path d="M9.6 16.4l4.8-4.8"/><circle cx="10" cy="12" r="0.6"/><circle cx="14" cy="16" r="0.6"/></svg></span>Tax Planning</th></tr>
+              <tr><th scope="row">Multi-state and commuting questions</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Pre-tax, Roth and after-tax choices</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Timing for bonuses, profit sharing and big purchases</th><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Working with your tax preparer</th><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr>
+            </tbody>
+            <tbody class="pr-group">
+              <tr class="pr-group-head"><th scope="colgroup" colspan="4"><span class="pr-g-icon" style="--c:#347EBB"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 17h17"/><path d="M7 17a5 5 0 0 1 10 0"/><path d="M12 6.4v2.3M5.4 9.4l1.6 1.6M18.6 9.4L17 11"/><path d="M7.5 20.2h9"/></svg></span>Retirement Planning</th></tr>
+              <tr><th scope="row">401(k) contributions, including your airline’s</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Pension and cash balance plans</th><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Early retirement and bridge income</th><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Social Security timing and drawing down savings</th><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr>
+            </tbody>
+            <tbody class="pr-group">
+              <tr class="pr-group-head"><th scope="colgroup" colspan="4"><span class="pr-g-icon" style="--c:#1A64A4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9.2" r="5.3"/><circle cx="12" cy="9.2" r="2.1"/><path d="M9 13.6l-1.2 6.8 4.2-2.3 4.2 2.3-1.2-6.8"/></svg></span>Benefits Planning</th></tr>
+              <tr><th scope="row">Open enrollment choices</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Health savings and flexible spending accounts</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Upgrades, base changes and switching airlines</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Employee stock purchase plans</th><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr>
+            </tbody>
+            <tbody class="pr-group">
+              <tr class="pr-group-head"><th scope="colgroup" colspan="4"><span class="pr-g-icon" style="--c:#004B8D"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.6L12 4.2l8 6.4"/><path d="M6.2 9v10.6h11.6V9"/><path d="M12 17.2s-2.9-1.7-2.9-3.6a1.5 1.5 0 0 1 2.9-.7 1.5 1.5 0 0 1 2.9.7c0 1.9-2.9 3.6-2.9 3.6z"/></svg></span>Estate &amp; Legacy</th></tr>
+              <tr><th scope="row">Beneficiaries on every account</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Wills, trusts and guardians</th><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Powers of attorney and healthcare directives</th><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Giving to family and charities</th><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-no"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6"/></svg><span class="sr-only">Not included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr>
+            </tbody>
+            <tbody class="pr-group" data-plans="both">
+              <tr class="pr-group-head"><th scope="colgroup" colspan="4"><span class="pr-g-icon" style="--c:#2B75B3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17.5l5-5 3.5 3L20 8"/><path d="M15.5 8H20v4.5"/></svg></span>Investment Management</th></tr>
+              <tr><th scope="row">Portfolio built and managed around your plan</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Rebalancing, so your mix stays on course</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Accounts in your name at an independent custodian</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr><tr><th scope="row">Our discounted investment management rate</th><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td><td><span class="pr-yes"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.6 6.3l2.2 2.2 4.6-4.9"/></svg><span class="sr-only">Included</span></span></td></tr>
+            </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Investment management fees -->
+    <section class="pr-sec aum-sec" id="investment-fees" data-plans="both investing" aria-labelledby="aum-title">
+      <div class="wrap aum-grid">
+        <div class="aum-text reveal">
+          <svg class="wingmark" viewBox="158 265 342 130" aria-hidden="true" focusable="false"><path d="M158 265 H407 Q429 265 437 292 H202 Q166 292 158 265 Z"/><path d="M226 299 H430 Q452 299 460 326 H268 Q234 326 226 299 Z"/><path d="M293 333 H448 Q470 333 478 360 H335 Q301 360 293 333 Z"/><path d="M360 367 H470 Q492 367 500 395 H402 Q368 395 360 367 Z"/></svg>
+          <p class="eyebrow">Investment management</p>
+          <h2 id="aum-title"><span data-plans="both">Add planning, and your investment fee drops 60%.</span><span data-plans="investing">A lower rate as your balance grows.</span></h2>
+          <p class="aum-lede" data-plans="both">Pair investment management with any planning tier and you get our discounted AUM fee. AUM, short for assets under management, is a yearly percentage of the investments we manage for you.</p>
+          <p class="aum-lede" data-plans="investing">Investment management on its own is a yearly percentage of the investments we manage for you, also called an AUM (assets under management) fee. The rate drops as your balance grows.</p>
+          <div class="aum-callout" data-plans="both">
+            <p class="aum-callout-tag">Discounted AUM fee</p>
+            <p class="aum-callout-num">0.40%<span> a year or less</span></p>
+          </div>
+          <div class="aum-upsell" data-plans="investing">
+            <p>Add financial planning and every rate drops by 60%.</p>
+            <button class="btn btn-small btn-outline" type="button" data-plan-go="both">See Planning + Investment Management</button>
+          </div>
+        </div>
+        <div class="aum-card reveal" style="--d:0.1s">
+          <table class="aum-table">
+            <caption class="sr-only">Yearly investment management fee by balance</caption>
+            <thead><tr>
+              <th scope="col">Your investments</th>
+              <th scope="col" class="aum-solo"><span class="lg">Investment Management Only</span><span class="sm">Investing only</span></th>
+              <th scope="col" class="aum-disc"><span class="aum-badge" data-plans="both">Discounted</span><span class="lg">With Financial Planning</span><span class="sm">With planning</span></th>
+            </tr></thead>
+            <tbody><tr><th scope="row"><span class="aum-band">First $500,000</span><span class="aum-range">$0&ndash;$500,000</span></th><td class="aum-solo">1.00%</td><td class="aum-disc">0.40%</td></tr><tr><th scope="row"><span class="aum-band">Next $500,000</span><span class="aum-range">$500,001&ndash;$1,000,000</span></th><td class="aum-solo">0.80%</td><td class="aum-disc">0.32%</td></tr><tr><th scope="row"><span class="aum-band">Next $1,000,000</span><span class="aum-range">$1,000,001&ndash;$2,000,000</span></th><td class="aum-solo">0.60%</td><td class="aum-disc">0.24%</td></tr><tr><th scope="row"><span class="aum-band">Next $3,000,000</span><span class="aum-range">$2,000,001&ndash;$5,000,000</span></th><td class="aum-solo">0.40%</td><td class="aum-disc">0.16%</td></tr><tr><th scope="row"><span class="aum-band">Next $5,000,000</span><span class="aum-range">$5,000,001&ndash;$10,000,000</span></th><td class="aum-solo">0.20%</td><td class="aum-disc">0.08%</td></tr><tr class="aum-talk"><th scope="row"><span class="aum-band">Over $10,000,000</span></th><td colspan="2">Let&rsquo;s talk</td></tr></tbody>
+          </table>
+          <div class="aum-notes">
+            <p>Each rate applies only to the part of your balance in its band.</p>
+            <p data-plans="investing">For example, on $750,000 you&rsquo;d pay 1.00% on the first $500,000 and 0.80% on the next $250,000: $7,000 a year, or 0.93% overall.</p>
+            <p data-plans="both">For example, on $750,000 you&rsquo;d pay 0.40% on the first $500,000 and 0.32% on the next $250,000: $2,800 a year, or 0.37% overall, plus your planning fee.</p>
+            <p>Billed monthly or quarterly.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <!-- NEEDS TREVOR: fee disclosures (wording from compliance; link to Form ADV Part 2A). -->
+          <p class="pr-legal">Fee disclosures will appear here.</p>
+      </div>
+    </section>
+
+    <!-- 6. Fee calculator -->
+    <section class="pr-sec calc-sec" id="calculator" data-plans="both investing" aria-labelledby="calc-title">
+      <div class="wrap">
+        <header class="section-head center reveal">
+          <svg class="wingmark" viewBox="158 265 342 130" aria-hidden="true" focusable="false"><path d="M158 265 H407 Q429 265 437 292 H202 Q166 292 158 265 Z"/><path d="M226 299 H430 Q452 299 460 326 H268 Q234 326 226 299 Z"/><path d="M293 333 H448 Q470 333 478 360 H335 Q301 360 293 333 Z"/><path d="M360 367 H470 Q492 367 500 395 H402 Q368 395 360 367 Z"/></svg>
+          <p class="eyebrow">Compare</p>
+          <h2 id="calc-title">A small percentage adds up.</h2>
+          <p class="pr-lede">Slide to your balance and see what you&rsquo;d pay us, compared with an advisor who charges a percentage of everything you invest.</p>
+        </header>
+        <div class="calc reveal" data-calc data-tiers="{&quot;cadet&quot;: {&quot;name&quot;: &quot;Cadet&quot;, &quot;base&quot;: 1800, &quot;cap&quot;: 2800, &quot;init&quot;: 450}, &quot;fo&quot;: {&quot;name&quot;: &quot;First Officer&quot;, &quot;base&quot;: 3500, &quot;cap&quot;: 5000, &quot;init&quot;: 875}, &quot;captain&quot;: {&quot;name&quot;: &quot;Captain&quot;, &quot;base&quot;: 5000, &quot;cap&quot;: 9000, &quot;init&quot;: 1250}}" data-bands="[[500000, 0.01, 0.004], [500000, 0.008, 0.0032], [1000000, 0.006, 0.0024], [3000000, 0.004, 0.0016], [5000000, 0.002, 0.0008]]" data-steps="[[250000, 1000000, 10000], [1000000, 5000000, 50000], [5000000, 10000001, 100000]]">
+          <div class="calc-controls">
+            <div class="calc-amount">
+              <label class="calc-amount-label" for="calc-assets">Your investments</label>
+              <output class="calc-amount-val" for="calc-assets" data-out="assets">$1,000,000</output>
+              <input class="calc-range" type="range" id="calc-assets" min="0" max="205" step="1" value="75" aria-valuetext="$1,000,000" style="--f:0.3659">
+              <div class="calc-scale" aria-hidden="true"><span>$250K</span><span style="left:calc(14px + (100% - 28px) * 0.3659)">$1M</span><span>$10M</span></div>
+            </div>
+            <div class="calc-opts">
+              <div class="calc-opt">
+                <span class="calc-label" id="calc-rate-label">Other advisor charges</span>
+                <div class="calc-step" role="group" aria-labelledby="calc-rate-label">
+                  <button type="button" data-rate="-5"><span aria-hidden="true">&minus;</span><span class="sr-only">Lower the other advisor&rsquo;s fee</span></button>
+                  <output data-out="rate-ctl" aria-live="polite">1.25%</output>
+                  <button type="button" data-rate="5"><span aria-hidden="true">+</span><span class="sr-only">Raise the other advisor&rsquo;s fee</span></button>
+                </div>
+              </div>
+              <div class="calc-opt">
+                <span class="calc-label" id="calc-years-label">Years</span>
+                <div class="calc-chips" role="radiogroup" aria-labelledby="calc-years-label" data-chips="years"><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="1">1<span class="sr-only"> year</span></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="5">5<span class="sr-only"> years</span></button><button type="button" role="radio" aria-checked="true" tabindex="0" data-v="10">10<span class="sr-only"> years</span></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="20">20<span class="sr-only"> years</span></button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="30">30<span class="sr-only"> years</span></button></div>
+              </div>
+              <div class="calc-opt" data-plans="both">
+                <span class="calc-label" id="calc-tier-label">Planning tier</span>
+                <div class="calc-chips" role="radiogroup" aria-labelledby="calc-tier-label" data-chips="tier"><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="cadet">Cadet</button><button type="button" role="radio" aria-checked="true" tabindex="0" data-v="fo">First Officer</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="captain">Captain</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="calc-out">
+            <div class="calc-result">
+              <p class="calc-kicker" data-out="kicker">At $1,000,000, over 10 years</p>
+              <p class="calc-big" data-out="big">You&rsquo;d pay about <strong>$38,100&ndash;$53,100</strong> less</p>
+              <p class="calc-sub" data-out="sub">in total fees than with an advisor who charges 1.25% a year.</p>
+            </div>
+            <div class="calc-chart">
+              <p class="calc-chart-title">Total fees over <span data-out="years">10 years</span></p>
+              <div class="calc-row">
+                <p class="calc-row-top"><span>Advisor charging <span data-out="rate">1.25%</span></span><span class="calc-val" data-out="adv">$125,000</span></p>
+                <div class="calc-track"><span class="calc-bar calc-bar-adv" data-bar="adv" style="width:100.00%"></span></div>
+              </div>
+              <div class="calc-row">
+                <p class="calc-row-top"><span>Blue Skies</span><span class="calc-val" data-out="bs">$71,875&ndash;$86,875</span></p>
+                <div class="calc-track" data-track="bs"><span class="calc-bar calc-bar-bs" data-bar="bs" style="width:57.50%"></span><span class="calc-bar calc-bar-rng" data-bar="rng" style="width:12.00%"></span></div>
+              </div>
+              <p class="calc-key" data-plans="both"><span class="calc-key-sw" aria-hidden="true"></span>Lighter part: the range, depending on where your planning fee lands.</p>
+              <dl class="calc-break">
+                <div><dt>Advisor charging <span data-out="rate2">1.25%</span>, per year</dt><dd data-out="adv-yr">$12,500</dd></div>
+                <div data-plans="both"><dt>Blue Skies financial planning (<span data-out="tier">First Officer</span>), per year</dt><dd data-out="plan">$3,500&ndash;$5,000</dd></div>
+                <div><dt>Blue Skies investment management (<span data-out="blend">0.36%</span>), per year</dt><dd data-out="inv">$3,600</dd></div>
+                <div data-plans="both"><dt>One-time initial planning fee</dt><dd data-out="init">$875</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="sr-only" aria-live="polite" data-out="live"></p>
+          <p class="calc-note">Illustration only. It assumes your balance stays at the amount you choose for the whole period, with no growth, losses, deposits or withdrawals, so real fees will differ as your balance changes. The other advisor&rsquo;s fee is an example you can change. It is not an industry average, and many advisors charge a lower rate on larger balances. Blue Skies figures use the fees on this page<span data-plans="both"> and include the one-time initial planning fee</span>.</p>
+          <!-- NEEDS TREVOR: fee disclosures (wording from compliance; link to Form ADV Part 2A). -->
+          <p class="pr-legal">Fee disclosures will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Good to know -->
+    <section class="pr-sec pr-notes" aria-labelledby="notes-title">
+      <div class="wrap">
+        <h2 id="notes-title" class="pr-notes-title reveal">Good to know</h2>
+        <ul class="pr-notes-list"><li class="reveal" style="--d:0.00s"><strong>Fee-only.</strong><span>You pay us directly. We don’t earn commissions or sell products.</span></li><li class="reveal" style="--d:0.06s"><strong>Billed monthly or quarterly.</strong><span>For financial planning and investment management alike.</span></li><li class="reveal" style="--d:0.12s" data-plans="both planning"><strong>One-time initial planning fee.</strong><span>$450, $875 or $1,250 by tier, charged once on top of your first year.</span></li><li class="reveal" style="--d:0.18s" data-plans="both investing"><strong>Over $10,000,000?</strong><span>Let’s talk about investment management pricing for larger portfolios.</span></li></ul>
+      </div>
+    </section>
+    </div>
+
+    <!-- 4. Call to action -->
+    <section class="cta" id="book" aria-labelledby="cta-title">
+      <div class="cta-clouds" aria-hidden="true"><span></span><span></span></div>
+      <div class="wrap">
+        <div class="reveal">
+          <img class="cta-logo" src="../assets/brand/logo-white.svg" alt="Blue Skies Financial Network" width="260" height="60" loading="lazy">
+          <h2 id="cta-title">Let's plan your next leg.</h2>
+          <p>Tell me where you are in your career and where you want to go. If we're a fit, we'll build the plan together.</p>
+          <a class="btn btn-light btn-lg" href="#book" data-book>See if you're a fit. <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
     </section>
   </main>

@@ -514,6 +514,192 @@
     window.addEventListener('resize', function () { if (open >= 0) place(open); });
   }
 
+  /* ---------- Pricing: service selector (shows the sections for the chosen service) ---------- */
+  var pricing = document.querySelector('[data-pricing]');
+  if (pricing) initPricing(pricing);
+
+  function initPricing(root) {
+    var bar = root.querySelector('[data-pr-switch]');
+    var opts = Array.prototype.slice.call(root.querySelectorAll('[data-plan-btn]'));
+    var calc = root.querySelector('[data-calc]');
+    var calcUpdate = calc ? initCalc(calc, root) : function () {};
+
+    function setPlan(plan, focus) {
+      if (root.getAttribute('data-plan') === plan) { if (focus) focusOpt(plan); return; }
+      // If the reader is down the page, start them at the top of the new view, just under the selector.
+      var barTop = bar ? bar.getBoundingClientRect().top : 0;
+      var stuck = bar && barTop <= headerOffset() + 13 && root.getBoundingClientRect().top < headerOffset();
+      root.setAttribute('data-plan', plan);
+      opts.forEach(function (b) {
+        var on = b.getAttribute('data-plan-btn') === plan;
+        b.setAttribute('aria-checked', String(on));
+        b.tabIndex = on ? 0 : -1;
+        b.classList.toggle('is-active', on);
+      });
+      if (focus) focusOpt(plan);
+      calcUpdate();
+      if (stuck) {
+        var first = null, secs = root.querySelectorAll('.pr-sec');
+        for (var i = 0; i < secs.length && !first; i++) { if (secs[i].offsetParent !== null) first = secs[i]; }
+        if (first) window.scrollTo({ top: window.pageYOffset + first.getBoundingClientRect().top - (headerOffset() + bar.offsetHeight + 12), behavior: 'auto' });
+      }
+      if (!reduceMotion) {
+        root.querySelectorAll('.pr-sec').forEach(function (s) {
+          if (s.offsetParent !== null && s.animate) s.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        });
+      }
+      onScroll();
+    }
+    function focusOpt(plan) {
+      opts.forEach(function (b) { if (b.getAttribute('data-plan-btn') === plan) b.focus(); });
+    }
+    opts.forEach(function (b, i) {
+      b.addEventListener('click', function () { setPlan(b.getAttribute('data-plan-btn'), false); });
+      b.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        setPlan(opts[(i + d + opts.length) % opts.length].getAttribute('data-plan-btn'), true);
+      });
+    });
+    root.querySelectorAll('[data-plan-go]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        setPlan(b.getAttribute('data-plan-go'), false);
+        var sec = document.getElementById('investment-fees');
+        if (sec) window.scrollTo({ top: window.pageYOffset + sec.getBoundingClientRect().top - headerOffset() - (bar ? bar.offsetHeight : 0) - 12, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+    if (bar) {
+      var stuckTick = false;
+      var table = root.querySelector('.pr-table'), headCell = table && table.querySelector('thead th');
+      var checkStuck = function () {
+        stuckTick = false;
+        bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= headerOffset() + 12.5);
+        // While the tier names are pinned, cover the strip above them so rows don't show around the selector.
+        if (headCell) {
+          var pin = parseFloat(getComputedStyle(headCell).top) || 0;
+          table.classList.toggle('is-stuck', table.getBoundingClientRect().top < pin - 1 && headCell.getBoundingClientRect().top <= pin + 1);
+        }
+      };
+      window.addEventListener('resize', checkStuck);
+      window.addEventListener('scroll', function () { if (!stuckTick) { stuckTick = true; raf(checkStuck); } }, { passive: true });
+      checkStuck();
+    }
+  }
+
+  /* ---------- Pricing: fee calculator (no growth assumed: the balance stays where the slider puts it) ---------- */
+  function initCalc(calc, root) {
+    var tiers = JSON.parse(calc.getAttribute('data-tiers'));
+    var bands = JSON.parse(calc.getAttribute('data-bands'));
+    // Round amounts the slider steps through: [from, to (exclusive), step] for each stretch.
+    var values = [];
+    JSON.parse(calc.getAttribute('data-steps')).forEach(function (r) { for (var v = r[0]; v < r[1]; v += r[2]) values.push(v); });
+    var slider = calc.querySelector('.calc-range');
+    var out = {};
+    calc.querySelectorAll('[data-out]').forEach(function (el) { out[el.getAttribute('data-out')] = el; });
+    var bars = {};
+    calc.querySelectorAll('[data-bar]').forEach(function (el) { bars[el.getAttribute('data-bar')] = el; });
+    var bsTrack = calc.querySelector('[data-track="bs"]');
+    var rateBtns = calc.querySelectorAll('[data-rate]');
+    var state = { bp: 125, years: 10, tier: 'fo' };
+    var liveTimer = null;
+
+    function valueAt(pos) { return values[Math.max(0, Math.min(values.length - 1, pos))]; }
+    function aum(v, disc) {
+      var fee = 0, left = v;
+      for (var i = 0; i < bands.length && left > 0; i++) {
+        var part = Math.min(left, bands[i][0]);
+        fee += part * (disc ? bands[i][2] : bands[i][1]);
+        left -= part;
+      }
+      return Math.round(fee * 100) / 100;
+    }
+    function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    function about(n) { return money(Math.round(n / 100) * 100); }
+    function span(a, b, f) { f = f || money; return f(a) === f(b) ? f(a) : f(a) + '–' + f(b); }
+    function pct(r) { return (r * 100).toFixed(2) + '%'; }
+    function yearsText(y) { return y + (y === 1 ? ' year' : ' years'); }
+
+    function update() {
+      var plan = root.getAttribute('data-plan');
+      if (plan === 'planning') return;
+      var both = plan === 'both';
+      var pos = Number(slider.value);
+      var v = valueAt(pos), y = state.years, rate = state.bp / 10000, t = tiers[state.tier];
+      var inv = aum(v, both);
+      var planLo = both ? t.base : 0, planHi = both ? t.cap : 0, init = both ? t.init : 0;
+      var bsLo = (inv + planLo) * y + init, bsHi = (inv + planHi) * y + init;
+      var adv = v * rate * y;
+      var saveMin = adv - bsHi, saveMax = adv - bsLo;
+      var rateS = pct(rate), big;
+      if (saveMin >= 0) big = 'You’d pay about <strong>' + span(saveMin, saveMax, about) + '</strong> less';
+      else if (saveMax <= 0) big = 'You’d pay about <strong>' + span(-saveMax, -saveMin, about) + '</strong> more';
+      else big = 'Anywhere from about <strong>' + about(-saveMin) + ' more</strong> to <strong>' + about(saveMax) + ' less</strong>';
+
+      slider.style.setProperty('--f', String(pos / (values.length - 1)));
+      slider.setAttribute('aria-valuetext', money(v));
+      out.assets.textContent = money(v);
+      out['rate-ctl'].textContent = rateS;
+      out.rate.textContent = rateS;
+      out.rate2.textContent = rateS;
+      out.kicker.textContent = 'At ' + money(v) + ', over ' + yearsText(y);
+      out.big.innerHTML = big;
+      out.sub.textContent = 'in total fees than with an advisor who charges ' + rateS + ' a year.';
+      out.years.textContent = yearsText(y);
+      out.adv.textContent = money(adv);
+      out.bs.textContent = span(bsLo, bsHi);
+      out['adv-yr'].textContent = money(v * rate);
+      out.tier.textContent = t.name;
+      out.plan.textContent = span(planLo, planHi);
+      out.blend.textContent = pct(inv / v);
+      out.inv.textContent = money(inv);
+      out.init.textContent = money(init);
+
+      var top = Math.max(adv, bsHi) || 1;
+      bars.adv.style.width = (100 * adv / top).toFixed(2) + '%';
+      bars.bs.style.width = (100 * bsLo / top).toFixed(2) + '%';
+      bars.rng.style.width = (100 * (bsHi - bsLo) / top).toFixed(2) + '%';
+      bsTrack.classList.toggle('no-range', bsHi - bsLo < 0.5);
+      rateBtns[0].disabled = state.bp <= 25;
+      rateBtns[1].disabled = state.bp >= 200;
+
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(function () {
+        out.live.textContent = out.kicker.textContent + ': ' + out.big.textContent + ' ' + out.sub.textContent;
+      }, 700);
+    }
+
+    slider.addEventListener('input', update);
+    rateBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.bp = Math.min(200, Math.max(25, state.bp + Number(b.getAttribute('data-rate'))));
+        update();
+      });
+    });
+    calc.querySelectorAll('[data-chips]').forEach(function (group) {
+      var key = group.getAttribute('data-chips');
+      var chips = Array.prototype.slice.call(group.querySelectorAll('[role="radio"]'));
+      function pick(chip, focus) {
+        chips.forEach(function (c) { var on = c === chip; c.setAttribute('aria-checked', String(on)); c.tabIndex = on ? 0 : -1; });
+        var v = chip.getAttribute('data-v');
+        state[key] = key === 'years' ? Number(v) : v;
+        if (focus) chip.focus();
+        update();
+      }
+      chips.forEach(function (c, i) {
+        c.addEventListener('click', function () { pick(c, false); });
+        c.addEventListener('keydown', function (e) {
+          var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          pick(chips[(i + d + chips.length) % chips.length], true);
+        });
+      });
+    });
+    update();
+    return update;
+  }
+
   /* ---------- Scroll loop ---------- */
   var ticking = false;
   function onScroll() {
