@@ -247,16 +247,18 @@ button { font: inherit; color: inherit; }
 .airlines .section-head { margin-bottom: clamp(30px, 4vw, 48px); }
 .marquee {
   position: relative; overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
   /* Just a moving strip: taps, clicks and hovers do nothing and never pause it. */
   pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
-.marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+/* Soft fade at both edges. Plain overlays rather than a mask: Safari can drop parts of a moving strip under a mask. */
+.marquee::before, .marquee::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 1; width: 9%; pointer-events: none; }
+.marquee::before { left: 0; background: linear-gradient(to right, var(--bg), rgba(247, 250, 253, 0)); }
+.marquee::after { right: 0; background: linear-gradient(to left, var(--bg), rgba(247, 250, 253, 0)); }
 .marquee-list { display: flex; align-items: center; gap: clamp(44px, 5vw, 72px); padding-right: clamp(44px, 5vw, 72px); }
 .marquee-list li { flex: none; display: grid; place-items: center; height: 64px; }
 .marquee-list img { height: var(--h, 34px); width: auto; opacity: 0.72; -webkit-user-drag: none; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 .disclaimer { margin-top: clamp(26px, 3vw, 36px); font-size: 0.86rem; font-style: italic; color: rgba(11, 42, 74, 0.62); padding: 0 var(--gutter); }
 
 /* ---------- Who we serve: flip tiles ---------- */
@@ -1015,7 +1017,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
   .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .marquee-list[aria-hidden="true"] { display: none; }
   .marquee-list { flex-wrap: wrap; justify-content: center; padding: 0 var(--gutter); row-gap: 20px; }
-  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee::before, .marquee::after { display: none; }
   .hero-media video { display: none; }
   .wing-bar, .wingmark path { clip-path: none; }
   .wing-label { opacity: 1; }
