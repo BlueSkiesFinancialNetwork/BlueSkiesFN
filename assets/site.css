@@ -386,6 +386,8 @@ button { font: inherit; color: inherit; }
 .trevor-photo img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); box-shadow: var(--shadow); }
 .trevor-copy h2 { margin-bottom: 20px; }
 .trevor-copy p { font-size: 1.12rem; max-width: 32em; }
+.trevor-copy p + p { margin-top: 1em; }
+.trevor-welcome { font-family: var(--font-head); font-weight: 500; color: var(--navy); }
 .trevor-copy .btn { margin-top: 32px; }
 @media (max-width: 900px) {
   .why-grid { grid-template-columns: 1fr; }
@@ -397,8 +399,7 @@ button { font: inherit; color: inherit; }
 .faq { padding: var(--section) 0; }
 .faq-grid { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(36px, 6vw, 90px); align-items: start; }
 .faq-grid .section-head { position: sticky; top: calc(var(--header-h) + 40px); }
-.faq-group + .faq-group { margin-top: clamp(34px, 4vw, 48px); }
-.faq-tier { font-family: var(--font-mono); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); margin-bottom: 10px; }
+.faq-item:first-child { border-top: 1px solid var(--line); }
 .faq-item { border-bottom: 1px solid var(--line); }
 .faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 22px 0; font-family: var(--font-head); font-weight: 500; font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.15rem); color: var(--navy); transition: color 0.3s; }
 .faq-item summary::-webkit-details-marker { display: none; }
@@ -413,7 +414,7 @@ button { font: inherit; color: inherit; }
 .faq-answer p { padding: 0 52px 24px 0; color: var(--night); }
 @media (max-width: 900px) {
   .faq-grid { grid-template-columns: 1fr; }
-  .faq-grid .section-head { position: static; }
+  .faq-grid .section-head { position: static; margin-bottom: 0; }
   .faq-answer p { padding-right: 0; }
 }
 
