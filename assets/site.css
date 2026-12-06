@@ -1015,7 +1015,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
   .calc-opt { min-width: 0; }
   .calc-label { margin-bottom: 6px; font-size: 0.6rem; letter-spacing: 0.08em; white-space: nowrap; }
   .calc-chips { padding: 2px; gap: 0; }
-  .calc-chips button { min-height: 30px; min-width: 0; padding: 0 8px; font-size: 0.76rem; white-space: nowrap; }
+  .calc-chips button { min-height: 30px; min-width: 0; padding: 0 7px; font-size: 0.7rem; white-space: nowrap; }
   .calc-out { gap: 10px; margin-top: 10px; }
   .calc-result { padding: 16px 18px 18px; }
   .calc-kicker { font-size: 0.82rem; }
@@ -1034,11 +1034,18 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
   .cc-full { display: none; }
   .cc-short { display: inline; }
 }
+/* Smaller steps so "First Officer" and both button groups still share one line */
+@media (max-width: 413px) {
+  .calc-chips button { padding: 0 5px; font-size: 0.66rem; }
+}
 @media (max-width: 374px) {
   .calc-controls { padding-left: 12px; padding-right: 12px; }
   .calc-opts { gap: 6px; }
   .calc-label { letter-spacing: 0.04em; }
-  .calc-chips button { padding: 0 6px; font-size: 0.72rem; }
+  .calc-chips button { padding: 0 4px; font-size: 0.62rem; }
+}
+@media (max-width: 340px) {
+  .calc-opts { flex-wrap: wrap; }
 }
 
 /* ---------- Reduced motion ---------- */
