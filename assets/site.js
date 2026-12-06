@@ -110,7 +110,7 @@
 
   /* ---------- Gold pen strokes: drawn in once, when they come into view ---------- */
   /* One marked data-draw-on-word (the home hero button) also waits for the rotating heading to reach that word,
-     so it comes in between "Captains" and "First Officers" instead of pulling the eye from the first words.
+     so it comes in just after "Captains" appears (the 0.3 s wait is in site.css).
      If the button is off screen at that moment, it draws when the visitor comes back to it. */
   var scribbles = document.querySelectorAll('.scribble');
   if (scribbles.length && !reduceMotion && 'IntersectionObserver' in window) {
