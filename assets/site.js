@@ -98,7 +98,7 @@
   if (video && !reduceMotion) {
     var saveData = navigator.connection && navigator.connection.saveData;
     if (!saveData) {
-      var portrait = window.innerWidth / window.innerHeight < 0.8;
+      var portrait = window.innerWidth / window.innerHeight <= 0.65; // tall phone screens; small phones and tablets take the wide file
       var big = window.innerWidth * (window.devicePixelRatio || 1) > 2300;
       var src = video.getAttribute(portrait ? 'data-src-portrait' : big ? 'data-src-1440' : 'data-src-1080');
       video.src = src;
