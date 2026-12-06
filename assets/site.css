@@ -876,6 +876,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .aum-callout-num { font-family: var(--font-head); font-weight: 600; font-size: clamp(2rem, 1.6rem + 1.4vw, 2.6rem); line-height: 1.1; }
 .aum-callout-num span { font-size: 1rem; font-weight: 500; color: rgba(255, 255, 255, 0.85); }
 .aum-callout-note { font-size: 0.86rem; color: rgba(255, 255, 255, 0.78); }
+.aum-callout-vs { font-weight: 600; color: #fff; }
 .aum-upsell { margin-top: 28px; }
 .aum-upsell p { margin-bottom: 14px; font-family: var(--font-head); font-weight: 500; font-size: 1.08rem; color: var(--navy); }
 .aum-card { background: #fff; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); box-shadow: 0 30px 70px -44px rgba(11, 42, 74, 0.5); overflow: hidden; }
@@ -1007,10 +1008,10 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
   .calc-controls { padding: 20px 16px; }
   .calc-amount { grid-template-columns: 1fr; }
   .calc-amount-val { margin-top: 4px; }
-  .calc-chips button { flex: 1 1 auto; padding: 0 6px; white-space: nowrap; }
+  .calc-chips { padding: 3px; gap: 2px; }
+  .calc-chips button { min-height: 34px; padding: 0 12px; font-size: 0.86rem; white-space: nowrap; }
   .calc-opts { gap: 18px; }
   .calc-opt { width: 100%; }
-  .calc-chips { display: flex; width: 100%; }
   .calc-break > div { font-size: 0.84rem; }
 }
 
