@@ -109,16 +109,39 @@
   }
 
   /* ---------- Gold pen strokes: drawn in once, when they come into view ---------- */
+  /* One marked data-wait-for-visitor (the home hero button) also waits until the visitor first scrolls,
+     touches, clicks or presses a key, so it doesn't pull the eye from the rotating words before then.
+     It never draws before the button has risen in. */
   var scribbles = document.querySelectorAll('.scribble');
   if (scribbles.length && !reduceMotion && 'IntersectionObserver' in window) {
+    var engaged = false;
+    var earliest = Date.now() + 1000;
+    var drawScribble = function (el) {
+      scribbleIO.unobserve(el);
+      if (!el.hasAttribute('data-wait-for-visitor')) { el.classList.add('is-drawn'); return; }
+      setTimeout(function () { el.classList.add('is-drawn'); }, Math.max(0, earliest - Date.now()));
+    };
     var scribbleIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('is-drawn');
-        scribbleIO.unobserve(en.target);
+        if (en.isIntersecting && (engaged || !en.target.hasAttribute('data-wait-for-visitor'))) drawScribble(en.target);
       });
     }, { rootMargin: '0px 0px -10% 0px' });
     scribbles.forEach(function (el) { el.classList.add('is-waiting'); scribbleIO.observe(el); });
+
+    var waiting = document.querySelectorAll('.scribble[data-wait-for-visitor]');
+    if (waiting.length) {
+      var engageEvents = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
+      var onEngage = function () {
+        if (engaged) return;
+        engaged = true;
+        engageEvents.forEach(function (t) { window.removeEventListener(t, onEngage, { passive: true }); });
+        waiting.forEach(function (el) { // on screen right now? (a page opened partway down waits until the visitor comes back up)
+          var r = el.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < window.innerHeight * 0.9) drawScribble(el);
+        });
+      };
+      engageEvents.forEach(function (t) { window.addEventListener(t, onEngage, { passive: true }); });
+    }
   }
 
   /* ---------- Hero video: right file for the screen, never blocks the page ---------- */
