@@ -93,6 +93,21 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
   }
 
+  /* ---------- Logo: on the home page, glide back to the top instead of reloading ---------- */
+  // From any other page the logo is a plain link home, which opens at the top.
+  var brand = document.querySelector('[data-header] .brand');
+  if (brand) {
+    brand.addEventListener('click', function (e) {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // new tab or window: leave it alone
+      function page(p) { return p.replace(/index\.html$/, ''); }
+      if (page(brand.pathname) !== page(location.pathname)) return;
+      e.preventDefault();
+      setNav(false);
+      if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
   /* ---------- Hero video: right file for the screen, never blocks the page ---------- */
   var video = document.querySelector('.hero-media video');
   if (video && !reduceMotion) {
