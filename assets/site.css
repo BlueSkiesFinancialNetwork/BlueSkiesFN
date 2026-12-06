@@ -370,6 +370,7 @@ button { font: inherit; color: inherit; }
 .case-body { padding: clamp(24px, 2.6vw, 32px); }
 .case-label { display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; padding: 5px 10px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px; margin-bottom: 14px; }
 .case-card h3 { color: #fff; font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.7rem); margin-bottom: 20px; }
+.case-seat { display: block; } /* the seat name sits on its own line under "Case Story n" */
 .case-card .btn::after { content: ""; position: absolute; inset: 0; }
 @media (max-width: 900px) { .case-grid { grid-template-columns: 1fr; } .case-card { min-height: 360px; } }
 
