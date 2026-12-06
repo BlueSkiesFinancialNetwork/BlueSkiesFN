@@ -69,9 +69,18 @@
 
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector('[data-nav-toggle]');
+  var closingTimer;
   function setNav(open) {
     if (!header || !toggle) return;
     if (!open) closeMenus();
+    // keep the header blur off until the menu has faded out (see .nav-closing in site.css)
+    clearTimeout(closingTimer);
+    if (!open && header.classList.contains('nav-open')) {
+      header.classList.add('nav-closing');
+      closingTimer = setTimeout(function () { header.classList.remove('nav-closing'); }, 450);
+    } else if (open) {
+      header.classList.remove('nav-closing');
+    }
     header.classList.toggle('nav-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';

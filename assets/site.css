@@ -193,6 +193,9 @@ button { font: inherit; color: inherit; }
   .nav-menu .nav-ov { margin: 0; padding: 0; border: 0; }
   .site-nav > .btn { align-self: center; }
   .site-header:not(.is-solid) .site-nav .btn { --btn-bg: var(--navy); --btn-fg: #fff; }
+  /* A blurred header becomes the frame for the full-screen menu inside it, which cuts the menu down to the
+     header bar once the page is scrolled. So the blur is off while the menu is open or closing. */
+  .site-header.nav-open, .site-header.nav-closing { -webkit-backdrop-filter: none; backdrop-filter: none; transition: none; }
   .nav-open .brand .logo-pri { opacity: 1; }
   .nav-open .brand .logo-rev { opacity: 0; }
   .brand { z-index: 2; }
@@ -246,13 +249,13 @@ button { font: inherit; color: inherit; }
   position: relative; overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  /* Just a moving strip: taps, clicks and hovers do nothing and never pause it. */
+  pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
 .marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
-.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 .marquee-list { display: flex; align-items: center; gap: clamp(44px, 5vw, 72px); padding-right: clamp(44px, 5vw, 72px); }
 .marquee-list li { flex: none; display: grid; place-items: center; height: 64px; }
-.marquee-list img { height: var(--h, 34px); width: auto; opacity: 0.72; transition: opacity 0.4s, transform 0.5s var(--ease); }
-.marquee-list li:hover img { opacity: 1; transform: translateY(-2px); }
+.marquee-list img { height: var(--h, 34px); width: auto; opacity: 0.72; -webkit-user-drag: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .disclaimer { margin-top: clamp(26px, 3vw, 36px); font-size: 0.86rem; font-style: italic; color: rgba(11, 42, 74, 0.62); padding: 0 var(--gutter); }
 
