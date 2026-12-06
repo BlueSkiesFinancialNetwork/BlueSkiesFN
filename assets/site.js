@@ -108,6 +108,19 @@
     });
   }
 
+  /* ---------- Gold pen strokes: drawn in once, when they come into view ---------- */
+  var scribbles = document.querySelectorAll('.scribble');
+  if (scribbles.length && !reduceMotion && 'IntersectionObserver' in window) {
+    var scribbleIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-drawn');
+        scribbleIO.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    scribbles.forEach(function (el) { el.classList.add('is-waiting'); scribbleIO.observe(el); });
+  }
+
   /* ---------- Hero video: right file for the screen, never blocks the page ---------- */
   var video = document.querySelector('.hero-media video');
   if (video && !reduceMotion) {
