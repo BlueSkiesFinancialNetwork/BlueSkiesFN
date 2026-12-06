@@ -129,9 +129,9 @@
           next.classList.add('is-current');
         });
       });
-      setTimeout(function () { leaving.remove(); }, 600);
+      setTimeout(function () { leaving.remove(); }, 800);
       current = next;
-    }, 1250);
+    }, 1875);
   }
 
   /* ---------- Reveal on scroll ---------- */

@@ -225,7 +225,7 @@ button { font: inherit; color: inherit; }
   mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
   animation: rise 1.2s 0.12s var(--ease) both;
 }
-.rotator-word { position: absolute; left: 0; right: 0; top: 0.14em; white-space: nowrap; transform: translateY(105%); opacity: 0; transition: transform 0.45s var(--ease), opacity 0.45s var(--ease); }
+.rotator-word { position: absolute; left: 0; right: 0; top: 0.14em; white-space: nowrap; transform: translateY(105%); opacity: 0; transition: transform 0.65s var(--ease), opacity 0.65s var(--ease); }
 .rotator-word.is-current { transform: none; opacity: 1; }
 .rotator-word.is-leaving { transform: translateY(-105%); opacity: 0; }
 .hero-cta { margin-top: clamp(30px, 4vw, 44px); animation: rise 1.2s 0.24s var(--ease) both; }
