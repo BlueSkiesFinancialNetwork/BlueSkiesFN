@@ -29,7 +29,7 @@
   // On a computer a group opens on hover; its arrow (or the About label) opens it by click, tap or keyboard.
   // On a phone the arrow opens the list underneath, accordion style.
   var menus = Array.prototype.slice.call(document.querySelectorAll('[data-menu]'));
-  var phoneMenu = window.matchMedia('(max-width: 900px)');
+  var phoneMenu = window.matchMedia('(max-width: 1000px)'); // same breakpoint as the phone menu in site.css
   var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
   function setMenu(li, open) {
     li.classList.toggle('is-open', open);

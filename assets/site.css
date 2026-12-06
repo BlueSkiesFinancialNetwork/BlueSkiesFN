@@ -178,8 +178,15 @@ button { font: inherit; color: inherit; }
 .nav-menu .nav-ov { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 .site-header:not(.is-solid) .site-nav .btn:not([data-book]) { --btn-bg: #fff; --btn-fg: var(--navy); }
 .nav-toggle { display: none; }
+/* Client login: the last item, set off by a thin rule */
+.nav-login { padding-left: clamp(16px, 2.2vw, 30px); border-left: 1px solid rgba(255, 255, 255, 0.35); }
+.is-solid .nav-login { border-left-color: var(--line); }
+.nav-person { width: 16px; height: 16px; flex: none; }
+.site-nav .nav-link, .site-nav > .btn { white-space: nowrap; }
+.ext-tail { white-space: nowrap; }
+.ext { display: inline-block; flex: none; width: 0.7em; height: 0.7em; margin-left: 0.35em; vertical-align: 0.04em; }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) { /* phone menu: also on narrow laptops, where the full menu no longer fits on one line */
   :root { --header-h: 66px; }
   .nav-toggle {
     display: grid; place-items: center; width: 46px; height: 46px; margin-right: -8px;
@@ -218,6 +225,9 @@ button { font: inherit; color: inherit; }
   .nav-menu ul { min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; }
   .nav-menu a { padding: 10px 12px; font-size: 1.05rem; white-space: normal; }
   .nav-menu .nav-ov { margin: 0; padding: 0; border: 0; }
+  .nav-login, .is-solid .nav-login { padding-left: 0; border-left: 0; }
+  .nav-login .nav-link { gap: 10px; }
+  .nav-person { width: 20px; height: 20px; }
   .site-nav > .btn { align-self: center; }
   .site-header:not(.is-solid) .site-nav .btn:not([data-book]) { --btn-bg: var(--navy); --btn-fg: #fff; }
   /* A blurred header becomes the frame for the full-screen menu inside it, which cuts the menu down to the
@@ -473,7 +483,7 @@ button { font: inherit; color: inherit; }
 .footer-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 40px clamp(32px, 5vw, 80px); padding-bottom: 44px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 .footer-brand { display: grid; align-content: start; justify-items: start; gap: 24px; }
 .footer-logo { width: 200px; }
-.footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 48px); }
+.footer-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 48px); }
 .footer-head { margin-bottom: 16px; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
 .footer-nav ul { display: grid; gap: 11px; }
 .footer-nav a { color: #fff; text-decoration: none; font-family: var(--font-head); font-weight: 500; font-size: 0.93rem; line-height: 1.35; }
@@ -1078,6 +1088,133 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 }
 @media (max-width: 340px) {
   .calc-opts { flex-wrap: wrap; }
+}
+
+/* ---------- The Blue Skies Copilot Money Program ---------- */
+.cm-hero { padding-bottom: clamp(190px, 17vw, 250px); } /* room for the example card that overlaps the bottom */
+.cm-hero-cta { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.page-hero .cm-hero-cta .btn { margin-top: 0; }
+.cm-hero-link { color: #fff; font-size: 0.98rem; text-decoration-color: rgba(255, 255, 255, 0.55); }
+.cm-hero-link:hover { color: #fff; text-decoration-color: #fff; }
+
+/* An example month, drawn in the site's own style */
+.cm-demo-wrap { position: relative; z-index: 2; margin-top: clamp(-170px, -13vw, -120px); }
+.cm-demo {
+  display: grid; grid-template-columns: 0.85fr 1.3fr 1fr; max-width: 980px; margin: 0 auto;
+  background: #fff; border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+  box-shadow: 0 44px 90px -44px rgba(11, 42, 74, 0.6);
+  animation: rise 1.2s 0.35s var(--ease) both;
+}
+.cm-demo-pane { padding: clamp(22px, 2.6vw, 32px); }
+.cm-demo-pane + .cm-demo-pane { border-left: 1px solid var(--line); }
+.cm-demo-label { margin-bottom: 14px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); }
+.cm-ring { position: relative; width: 148px; aspect-ratio: 1; margin: 6px auto 0; }
+.cm-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.cm-ring circle { fill: none; stroke-width: 11; }
+.cm-ring .track { stroke: var(--pale); }
+.cm-ring .arc { stroke: var(--gold); stroke-linecap: round; }
+.cm-ring p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.25; }
+.cm-ring strong, .cm-goal-num strong { font-family: var(--font-head); font-weight: 600; font-size: 1.45rem; color: var(--navy); }
+.cm-ring span, .cm-goal-num span { font-size: 0.78rem; color: rgba(11, 42, 74, 0.7); }
+.cm-cats { display: grid; gap: 13px; }
+.cm-cats li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 0.92rem; line-height: 1.3; }
+.cm-amt { font-family: var(--font-head); font-weight: 500; color: var(--navy); }
+.cm-bar { grid-column: 1 / -1; display: block; height: 7px; border-radius: 99px; background: var(--pale); overflow: hidden; }
+.cm-bar > span { display: block; width: var(--w); height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--light), var(--steel)); }
+.cm-goal-num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 10px; }
+.cm-bar-lg { height: 10px; }
+.cm-bar-lg > span { background: linear-gradient(90deg, #f8cf78, var(--gold)); }
+.cm-nw-label { margin: 26px 0 6px; }
+.cm-spark { width: 100%; height: 56px; overflow: visible; }
+.cm-spark .fill { fill: rgba(130, 202, 255, 0.24); }
+.cm-spark .line { fill: none; stroke: var(--steel); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+/* Sections */
+.cm-how, .cm-pilot, .cm-features, .cm-privacy, .cm-where, .cm-start { padding: var(--section) 0; }
+.cm-how { padding-top: clamp(80px, 9vw, 124px); background: var(--bg); }
+.cm-pilot, .cm-privacy { background: var(--cream); }
+.cm-features, .cm-where { background: #fff; }
+.cm-start { background: linear-gradient(180deg, #fff, #eef6fd); }
+.cm-where { padding-bottom: clamp(44px, 5vw, 72px); }
+.cm-start { padding-top: clamp(44px, 5vw, 72px); } /* same white as the section above, so the two share one gap */
+.cm-lede { margin-top: 16px; font-size: 1.12rem; color: rgba(11, 42, 74, 0.82); }
+.section-head.center .cm-lede { max-width: 36em; margin-left: auto; margin-right: auto; }
+.cm-step h3, .cm-pcard h3, .cm-feat h3, .cm-pv h3, .cm-sstep h3 { margin-bottom: 8px; }
+.cm-num {
+  display: inline-grid; place-items: center; min-width: 46px; height: 30px; padding: 0 10px; margin-bottom: 18px; border-radius: 999px;
+  background: var(--pale); color: var(--navy); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em;
+}
+.cm-ic { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--pale); color: var(--navy); }
+.cm-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* You track. We plan. */
+.cm-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 30px); }
+.cm-step { padding: clamp(26px, 3vw, 36px); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+.cm-step:last-child .cm-num { background: var(--gold); color: var(--gold-ink); } /* the step that's ours */
+
+/* Built for pilot life */
+.cm-pgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 2.4vw, 30px); }
+.cm-pcard { display: grid; grid-template-columns: auto 1fr; column-gap: 22px; align-content: start; padding: clamp(26px, 3vw, 36px); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+.cm-pcard .cm-ic { grid-row: span 2; }
+
+/* What it does */
+.cm-fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(36px, 4vw, 54px) clamp(24px, 3vw, 44px); }
+.cm-feat .cm-ic { margin-bottom: 18px; }
+.cm-platforms {
+  display: flex; align-items: center; gap: 14px; width: fit-content; max-width: 100%; margin: clamp(52px, 6vw, 76px) auto 0; padding: 10px 24px 10px 10px;
+  border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-family: var(--font-head); font-weight: 500; color: var(--navy); line-height: 1.35;
+}
+.cm-platforms .cm-ic { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 1px solid var(--line); }
+.cm-platforms .cm-ic svg { width: 24px; height: 24px; }
+
+/* Privacy and security */
+.cm-pv-layout { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(36px, 6vw, 90px); align-items: start; }
+.cm-pv-layout .section-head { position: sticky; top: calc(var(--header-h) + 40px); margin-bottom: 0; }
+.cm-pv-more { margin-top: 22px; font-family: var(--font-head); font-weight: 500; }
+.cm-pvgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2vw, 24px); }
+.cm-pv { padding: clamp(24px, 2.6vw, 32px); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+.cm-pv .cm-ic { margin-bottom: 16px; }
+.cm-pv:last-child { background: linear-gradient(160deg, var(--navy), var(--night)); border-color: transparent; color: rgba(255, 255, 255, 0.86); } /* our promise */
+.cm-pv:last-child h3 { color: #fff; }
+.cm-pv:last-child .cm-ic { background: rgba(255, 255, 255, 0.12); color: var(--gold); }
+
+/* Where your plan lives */
+.cm-apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 2.4vw, 30px); max-width: 980px; margin: 0 auto; }
+.cm-app { display: flex; flex-direction: column; padding: clamp(28px, 3.4vw, 44px); border-radius: calc(var(--radius) + 4px); background: var(--bg); border: 1px solid var(--line); }
+.cm-app h3 { margin-bottom: 12px; font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.85rem); }
+.cm-app-tag { margin-bottom: 12px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); }
+.cm-app-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: auto; padding-top: 30px; }
+.cm-app-link { font-family: var(--font-head); font-weight: 500; }
+.cm-app-portal { background: linear-gradient(160deg, var(--navy), var(--night)); border-color: transparent; color: rgba(255, 255, 255, 0.86); }
+.cm-app-portal h3 { color: #fff; }
+.cm-app-portal .cm-app-tag { color: var(--sky); }
+
+/* Getting started: three stops on a dashed flight path */
+.cm-sgrid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 40px); }
+.cm-sgrid::before { content: ""; position: absolute; top: 28px; left: 16.7%; right: 16.7%; border-top: 2px dashed rgba(43, 117, 179, 0.35); }
+.cm-sstep { position: relative; text-align: center; }
+.cm-sstep .cm-num { position: relative; width: 56px; height: 56px; min-width: 0; padding: 0; border-radius: 50%; background: #fff; border: 1.5px solid var(--light); font-size: 0.95rem; }
+.cm-sstep p { max-width: 22em; margin: 0 auto; }
+
+/* FAQ note */
+.cm-note { margin-top: 28px; font-size: 0.88rem; color: rgba(11, 42, 74, 0.7); }
+
+@media (max-width: 900px) {
+  .cm-demo { grid-template-columns: 0.8fr 1.2fr; }
+  .cm-demo-goal { display: none; }
+  .cm-steps, .cm-pgrid, .cm-apps, .cm-pv-layout { grid-template-columns: 1fr; }
+  .cm-fgrid { grid-template-columns: repeat(2, 1fr); }
+  .cm-pv-layout .section-head { position: static; }
+  .cm-sgrid { grid-template-columns: 1fr; gap: 36px; }
+  .cm-sgrid::before { display: none; }
+}
+@media (max-width: 600px) {
+  .cm-demo { grid-template-columns: 1fr; }
+  .cm-demo-pane + .cm-demo-pane { border-left: 0; border-top: 1px solid var(--line); }
+  .cm-fgrid, .cm-pvgrid { grid-template-columns: 1fr; }
+  .cm-pcard { grid-template-columns: 1fr; }
+  .cm-pcard .cm-ic { grid-row: auto; margin-bottom: 16px; }
+  .cm-platforms { border-radius: 22px; }
 }
 
 /* ---------- Reduced motion ---------- */
