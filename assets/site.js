@@ -767,6 +767,24 @@
     });
   });
 
+  /* ---------- Client login: until the portal link is in, say it's coming soon ---------- */
+  var loginLinks = document.querySelectorAll('[data-client-login]');
+  if (loginLinks.length) {
+    var toast = document.createElement('div'), toastTimer;
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+    loginLinks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        toast.textContent = 'Client login is coming soon.';
+        toast.classList.add('is-on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 3200);
+      });
+    });
+  }
+
   /* ---------- Scroll loop ---------- */
   var ticking = false;
   function onScroll() {
