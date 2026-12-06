@@ -317,6 +317,7 @@ button { font: inherit; color: inherit; }
 .c-row h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); display: flex; align-items: center; gap: 14px; }
 .c-row h3 .wingmark { margin: 0; width: 42px; }
 .c-row p { margin-top: 10px; font-size: 1.08rem; max-width: 34em; }
+.cs-lede { margin-top: 18px; max-width: 24em; font-size: 1.1rem; color: var(--steel); text-wrap: pretty; }
 @media (max-width: 900px) {
   .cs-grid { grid-template-columns: 1fr; }
   .cs-grid .section-head { position: static; }
