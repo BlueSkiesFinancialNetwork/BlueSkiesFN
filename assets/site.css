@@ -304,7 +304,7 @@ button { font: inherit; color: inherit; }
 .marquee-list li { flex: none; display: grid; place-items: center; height: 64px; }
 .marquee-list img { height: var(--h, 34px); width: auto; opacity: 0.72; -webkit-user-drag: none; }
 @keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
-.disclaimer { margin-top: clamp(26px, 3vw, 36px); font-size: 0.86rem; font-style: italic; color: rgba(11, 42, 74, 0.62); padding: 0 var(--gutter); }
+.disclaimer { margin-top: clamp(26px, 3vw, 36px); font-size: 0.86rem; font-style: italic; color: rgba(11, 42, 74, 0.68); padding: 0 var(--gutter); }
 
 /* ---------- Who we serve: flip tiles ---------- */
 .serve { padding: clamp(40px, 5vw, 80px) 0 var(--section); background: linear-gradient(to bottom, var(--cream), #eef6fd); }
@@ -791,7 +791,7 @@ html:has(.svc-bar) { scroll-padding-top: calc(var(--header-h) + 88px); }
 .inv-legend span { display: inline-flex; align-items: center; }
 .inv-legend .sw { display: inline-block; width: 24px; margin-right: 9px; border-top: 3.5px solid var(--navy); border-radius: 2px; }
 .inv-legend .sw-noise { border-top: 2px solid var(--sky); }
-.inv-caption { font-size: 0.8rem; color: rgba(11, 42, 74, 0.6); }
+.inv-caption { font-size: 0.8rem; color: rgba(11, 42, 74, 0.68); }
 
 /* Business owners and retirement plans */
 .biz-sec { padding: 0 0 var(--section); }
@@ -872,7 +872,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .no-js .pr-switch { display: none; }
 .pr-lede { margin-top: 18px; font-size: 1.1rem; color: var(--night); text-wrap: pretty; }
 .section-head.center .pr-lede { max-width: 36em; margin-left: auto; margin-right: auto; }
-.pr-legal { margin-top: 14px; font-size: 0.82rem; font-style: italic; color: rgba(11, 42, 74, 0.5); }
+.pr-legal { margin-top: 14px; font-size: 0.82rem; font-style: italic; color: rgba(11, 42, 74, 0.68); }
 
 /* Planning tier cards */
 .pr-tiers { padding: clamp(84px, 10vw, 130px) 0 clamp(64px, 8vw, 100px); background: var(--cream); }
@@ -962,14 +962,14 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .aum-table thead th.aum-solo, .aum-table thead th.aum-disc { text-align: right; }
 .aum-table tbody th { text-align: left; font-weight: 400; }
 .aum-band { display: block; font-family: var(--font-head); font-weight: 600; font-size: 0.98rem; color: var(--navy); }
-.aum-range { display: block; white-space: nowrap; font-size: 0.82rem; color: rgba(11, 42, 74, 0.62); font-variant-numeric: tabular-nums; }
+.aum-range { display: block; white-space: nowrap; font-size: 0.82rem; color: rgba(11, 42, 74, 0.68); font-variant-numeric: tabular-nums; }
 .aum-table td { text-align: right; font-family: var(--font-head); font-weight: 500; font-size: 1.08rem; color: var(--night); font-variant-numeric: tabular-nums; transition: background-color 0.4s, color 0.4s; }
 .aum-table .sm { display: none; }
 .aum-talk td { font-size: 0.98rem; color: var(--steel); }
 .aum-badge { display: block; width: max-content; margin: 0 0 6px auto; padding: 3px 9px; border-radius: 999px; background: var(--gold); color: var(--gold-ink); font-family: var(--font-mono); font-size: 0.66rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; }
 /* The rate column that applies to the chosen service stands out; the other steps back */
 .pr-body[data-plan="both"] .aum-disc, .pr-body[data-plan="investing"] .aum-solo { background: rgba(130, 202, 255, 0.16); color: var(--navy); font-weight: 600; }
-.pr-body[data-plan="both"] td.aum-solo, .pr-body[data-plan="investing"] td.aum-disc { color: rgba(11, 42, 74, 0.45); }
+.pr-body[data-plan="both"] td.aum-solo, .pr-body[data-plan="investing"] td.aum-disc { color: rgba(11, 42, 74, 0.66); }
 .aum-notes { display: grid; gap: 6px; padding: 18px clamp(14px, 2vw, 24px) 20px; font-size: 0.9rem; color: rgba(11, 42, 74, 0.75); }
 .aum-sec .pr-legal { margin-top: 18px; text-align: right; }
 
@@ -992,7 +992,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .calc-range:focus-visible { outline: none; }
 .calc-range:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--sky); outline-offset: 2px; }
 .calc-range:focus-visible::-moz-range-thumb { outline: 3px solid var(--sky); outline-offset: 2px; }
-.calc-scale { grid-column: 1 / -1; position: relative; height: 18px; font-size: 0.78rem; color: rgba(11, 42, 74, 0.55); font-variant-numeric: tabular-nums; }
+.calc-scale { grid-column: 1 / -1; position: relative; height: 18px; font-size: 0.78rem; color: rgba(11, 42, 74, 0.68); font-variant-numeric: tabular-nums; }
 .calc-scale span { position: absolute; top: 0; }
 .calc-scale span:nth-child(1) { left: 0; }
 .calc-scale span:nth-child(2) { transform: translateX(-50%); }
@@ -1026,7 +1026,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .calc-total:hover { background: #c9e6fd; }
 .calc-chev { width: 12px; height: 12px; flex: none; transition: transform 0.35s var(--ease); }
 .calc-total[aria-expanded="true"] .calc-chev { transform: rotate(180deg); }
-.calc-hint { margin-top: 18px; font-size: 0.82rem; color: rgba(11, 42, 74, 0.62); }
+.calc-hint { margin-top: 18px; font-size: 0.82rem; color: rgba(11, 42, 74, 0.68); }
 .calc-break { display: grid; margin: 14px 0 0; padding: 6px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
 .calc-break[hidden] { display: none; }
 .calc-break > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; font-size: 0.88rem; }
@@ -1291,7 +1291,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .sp-fcard .cm-ic { margin-bottom: 18px; }
 .sp-fcard h3 { margin-bottom: 8px; }
 .sp-fcard p { text-wrap: pretty; }
-.sp-fn { margin-left: 2px; text-decoration: none; }
+.sp-fn { margin-left: 2px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; } /* not color alone */
 .sp-also { margin-top: clamp(36px, 4vw, 56px); padding: clamp(26px, 3vw, 40px); border-radius: var(--radius); background: linear-gradient(120deg, #eef6fd, var(--pale)); text-align: center; }
 .sp-also-head { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); margin-bottom: 18px; }
 .sp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; margin: 0; padding: 0; }
@@ -1377,9 +1377,9 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .wb-ty th { padding-top: clamp(26px, 3vw, 36px); padding-bottom: clamp(18px, 2vw, 24px); }
 .wb-ty-word { display: block; font-family: var(--font-head); font-weight: 600; font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.8rem); line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; }
 .wb-ty-sub { display: block; margin-top: 10px; font-family: var(--font-mono); font-weight: 400; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; }
-.wb-ty .they { background: #fff; color: rgba(11, 42, 74, 0.62); }
-.wb-ty th.they .wb-ty-word { color: rgba(11, 42, 74, 0.28); }
-.wb-ty th.they .wb-ty-sub { color: rgba(11, 42, 74, 0.5); }
+.wb-ty .they { background: #fff; color: rgba(11, 42, 74, 0.68); }
+.wb-ty th.they .wb-ty-word { color: rgba(11, 42, 74, 0.52); }
+.wb-ty th.they .wb-ty-sub { color: rgba(11, 42, 74, 0.68); }
 .wb-ty .you { background: linear-gradient(160deg, var(--navy), #003a6e); color: #fff; }
 .wb-ty th.you .wb-ty-word { color: var(--gold); }
 .wb-ty th.you .wb-ty-sub { color: var(--sky); }
@@ -1424,7 +1424,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .wb-led-dots { flex: 1; min-width: 16px; border-bottom: 2px dotted rgba(0, 75, 141, 0.2); }
 .wb-led-what { display: inline-flex; align-items: center; gap: 8px; text-align: right; color: var(--night); }
 .wb-led-what .ck { color: var(--steel); }
-.wb-ledger li.no .wb-led-who, .wb-ledger li.no .wb-led-what { color: rgba(11, 42, 74, 0.55); }
+.wb-ledger li.no .wb-led-who, .wb-ledger li.no .wb-led-what { color: rgba(11, 42, 74, 0.68); }
 
 .wb-cs { background: var(--bg); }
 .wb-cgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 30px); list-style: none; margin: 0; padding: 0; }
@@ -1444,7 +1444,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .wb-list li svg { width: 22px; height: 22px; margin-top: 1px; padding: 4px; border-radius: 50%; }
 /* Like They / You: what's ruled out on the left, muted; what you get on the right, in navy with gold checks */
 .wb-dont { color: rgba(11, 42, 74, 0.72); }
-.wb-dont h3 { color: rgba(11, 42, 74, 0.55); }
+.wb-dont h3 { color: rgba(11, 42, 74, 0.68); }
 .wb-dont li svg { background: rgba(11, 42, 74, 0.06); color: rgba(11, 42, 74, 0.45); }
 .wb-do { background: linear-gradient(160deg, var(--navy), var(--night)); border-color: transparent; color: rgba(255, 255, 255, 0.9); box-shadow: var(--shadow); }
 .wb-do h3 { color: #fff; }
@@ -1492,7 +1492,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
   .wb-ty tbody td.they, .wb-ty tbody td.you { border-top: 0; padding: 16px 20px; }
   .wb-ty tbody tr:last-child td { padding-bottom: 16px; }
   .wb-ty td::before { display: block; margin-bottom: 8px; font-family: var(--font-mono); font-weight: 400; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
-  .wb-ty td.they::before { content: "They assume"; color: rgba(11, 42, 74, 0.5); }
+  .wb-ty td.they::before { content: "They assume"; color: rgba(11, 42, 74, 0.68); }
   .wb-ty td.you::before { content: "You live with"; color: var(--sky); }
 }
 
