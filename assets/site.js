@@ -316,7 +316,7 @@
     });
   });
 
-  /* ---------- Who We Serve: route map (blue routes draw on between random airports, about one a second) ---------- */
+  /* ---------- Who We Serve: route map (blue routes draw on between random airports, a little more than one a second) ---------- */
   var mapEl = document.querySelector('[data-map]');
   if (mapEl) initMap(mapEl);
 
@@ -440,9 +440,9 @@
     }
     function spawn() {
       if (!running) return;
-      var max = stage.getBoundingClientRect().width < 600 ? 4 : 5;
+      var max = stage.getBoundingClientRect().width < 600 ? 5 : 7;
       if (active.length < max) { var a = pickFrom(); route(a, pickTo(a)); }
-      timer = setTimeout(spawn, 850 + Math.random() * 500);
+      timer = setTimeout(spawn, 650 + Math.random() * 400);
     }
     function start() { if (running) return; running = true; spawn(); }
     function stop() { running = false; clearTimeout(timer); }
