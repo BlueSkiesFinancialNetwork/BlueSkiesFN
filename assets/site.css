@@ -1384,7 +1384,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .wb-ty-close strong { color: var(--navy); }
 .wb-ty-close .wb-ty-we { margin-top: 10px; font-family: var(--font-head); font-weight: 600; font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem); color: var(--navy); }
 /* The gold pen stroke under "we are." draws in when it scrolls into view, after the line has risen in */
-.wb-ty-we .scribble-line { height: 0.42em; margin-top: 0; }
+.wb-ty-we .scribble-line { height: 0.38em; margin-top: -0.4em; } /* tucked just under the letters */
 .wb-ty-we .scribble.is-drawn .scribble-line { animation-delay: 0.7s; }
 
 .wb-pillars { background: #fff; }
