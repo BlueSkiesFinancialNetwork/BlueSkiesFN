@@ -296,7 +296,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
   /* Just a moving strip: taps, clicks and hovers do nothing and never pause it. */
   pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
-.marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee 68s linear infinite; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* Soft fade at both edges. Plain overlays rather than a mask: Safari can drop parts of a moving strip under a mask. */
 .marquee::before, .marquee::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 1; width: 9%; pointer-events: none; }
 .marquee::before { left: 0; background: linear-gradient(to right, var(--bg), rgba(247, 250, 253, 0)); }
@@ -639,7 +639,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 
 /* Airline grid */
 .air-sec { padding: clamp(64px, 8vw, 110px) 0 clamp(64px, 8vw, 100px); }
-.air-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 20px); }
+.air-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 20px); max-width: 900px; margin: 0 auto; } /* nine: 3 x 3 */
 .air-card {
   display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
   padding: clamp(24px, 2.6vw, 34px) 18px clamp(20px, 2.2vw, 26px);
@@ -652,12 +652,14 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .air-logo img { height: calc(var(--h, 34px) * 1.08); width: auto; max-width: 88%; object-fit: contain; }
 .air-sec .disclaimer { text-align: center; }
 .air-card .btn { margin-top: 4px; }
-@media (max-width: 860px) { .air-grid { grid-template-columns: repeat(2, 1fr); max-width: 640px; margin: 0 auto; } } /* eight airlines: 4 x 2, then 2 x 4 */
 @media (max-width: 680px) {
-  .air-grid { grid-template-columns: repeat(2, 1fr); }
   .air-card { padding: 22px 10px 18px; gap: 10px; }
   .air-logo { height: 58px; }
   .air-logo img { height: calc(var(--h, 34px) * 0.8); }
+}
+@media (max-width: 560px) { /* phones: two across, the odd one out centred on the last row */
+  .air-grid { grid-template-columns: repeat(2, 1fr); }
+  .air-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - clamp(12px, 1.6vw, 20px)) / 2); }
 }
 
 /* ---------- Our Services ---------- */
