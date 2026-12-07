@@ -1413,15 +1413,15 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .wb-led-what .ck { color: var(--steel); }
 .wb-ledger li.no .wb-led-who, .wb-ledger li.no .wb-led-what { color: rgba(11, 42, 74, 0.55); }
 
-.wb-cs { background: #fff; }
+.wb-cs { background: var(--bg); }
 .wb-cgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 30px); list-style: none; margin: 0; padding: 0; }
-.wb-c { position: relative; overflow: hidden; padding: clamp(28px, 3vw, 40px); border-radius: var(--radius); background: linear-gradient(160deg, var(--bg), #fff); border: 1px solid var(--line); }
+.wb-c { position: relative; overflow: hidden; padding: clamp(28px, 3vw, 40px); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
 .wb-c-letter { position: absolute; right: 0.12em; bottom: -0.3em; font-family: var(--font-head); font-weight: 600; font-size: 8rem; line-height: 1; color: rgba(0, 75, 141, 0.06); }
 .wb-c h3, .wb-c p { position: relative; }
 .wb-c h3 { margin-bottom: 10px; font-size: 1.5rem; }
 .wb-c p { text-wrap: pretty; }
 
-.wb-scope { background: var(--bg); }
+.wb-scope { background: #fff; }
 .wb-scope h2 { text-wrap: balance; }
 .wb-scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 30px); max-width: 1020px; margin: 0 auto; }
 .wb-list { padding: clamp(28px, 3vw, 40px); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
