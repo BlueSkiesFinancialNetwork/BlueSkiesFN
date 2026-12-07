@@ -300,12 +300,13 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .marquee-track { display: flex; width: max-content; animation: marquee 68s linear infinite; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* Soft fade at both edges. Plain overlays rather than a mask: Safari can drop parts of a moving strip under a mask. */
 .marquee::before, .marquee::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 1; width: 9%; pointer-events: none; }
-.marquee::before { left: 0; background: linear-gradient(to right, var(--bg), rgba(247, 250, 253, 0)); }
-.marquee::after { right: 0; background: linear-gradient(to left, var(--bg), rgba(247, 250, 253, 0)); }
+.marquee::before { left: 0; background: linear-gradient(to right, var(--cream), rgba(251, 246, 238, 0)); } /* fades into the section's cream */
+.marquee::after { right: 0; background: linear-gradient(to left, var(--cream), rgba(251, 246, 238, 0)); }
 .marquee-list { display: flex; align-items: center; gap: clamp(44px, 5vw, 72px); padding-right: clamp(44px, 5vw, 72px); }
 .marquee-list li { flex: none; display: grid; place-items: center; height: 64px; }
 .marquee-list img { height: var(--h, 34px); width: auto; opacity: 0.72; -webkit-user-drag: none; }
 @keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+.marquee-2 { margin-top: clamp(4px, 0.8vw, 12px); } /* the second row, just below the first, moving the same way */
 .disclaimer { margin-top: clamp(26px, 3vw, 36px); font-size: 0.86rem; font-style: italic; color: rgba(11, 42, 74, 0.68); padding: 0 var(--gutter); }
 
 /* ---------- Who we serve: flip tiles ---------- */
@@ -640,7 +641,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
   .map-city { font-size: 0.8rem; }
   .map-name { font-size: 0.68rem; }
   /* Airports in the outer thirds open their names toward the middle, so they stay on screen */
-  .map-port.code-l-sm .map-code { left: auto; right: 22px; } /* New York and Boston, at the map's right edge */
+  .map-port.code-l-sm .map-code { left: auto; right: 22px; } /* Boston, at the map's right edge: otherwise clipped on phones */
   .map-port.tip-l-sm .map-tip { left: 2px; transform: translate(0, 6px); }
   .map-port.tip-r-sm .map-tip { left: auto; right: 2px; transform: translate(0, 6px); }
   .map-port.tip-l-sm:hover .map-tip, .map-port.tip-l-sm:focus-visible .map-tip, .map-port.tip-l-sm.is-on .map-tip,
@@ -1548,6 +1549,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
   .reveal, .step > * { opacity: 1 !important; transform: none !important; }
   .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .marquee-list[aria-hidden="true"], .marquee-list .marquee-dup { display: none; }
+  .marquee-2 { display: none; }
   .marquee-list { flex-wrap: wrap; justify-content: center; padding: 0 var(--gutter); row-gap: 20px; }
   .marquee::before, .marquee::after { display: none; }
   .hero-media video { display: none; }
@@ -1565,15 +1567,15 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
   .pr-table tbody th[scope="row"] { font-size: 0.84rem; }
   .pr-txt { font-size: 0.72rem; }
 }
-/* Phones: no text under 12px. (The calculator's own buttons are the one exception: they are sized so both groups share a line.) */
+/* Phones: no text under 12px. Kept at their own sizes, by Trevor's call: the calculator's buttons, the tier table's
+   cells, the investment fee table and the route map's labels. */
 @media (max-width: 640px) {
   .footer-head, .tile-close, .case-label, .sp-pass-facts dt, .cs-plan-soon, .cp-copilot-tag, .cm-demo-label, .cm-app-tag,
-  .aum-callout-tag, .aum-range, .aum-badge, .calc-label, .calc-hint, .pr-txt, .map-name, .map-code { font-size: 0.75rem; }
+  .aum-callout-tag, .calc-label, .calc-hint { font-size: 0.75rem; }
 }
-/* Narrow phones (320–374px): tighter cells and badge so the investment fee table fits its card */
-@media (max-width: 374px) {
+/* The narrowest phones (under 340px): tighter cells, same type, so the investment fee table fits its card */
+@media (max-width: 339px) {
   .aum-table th, .aum-table td { padding-left: 5px; padding-right: 5px; }
   .aum-table th:first-child { padding-left: 10px; }
   .aum-table td:last-child, .aum-table th:last-child { padding-right: 10px; }
-  .aum-badge { padding: 2px 6px; letter-spacing: 0.03em; }
 }
