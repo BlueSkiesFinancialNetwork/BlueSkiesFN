@@ -306,7 +306,8 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .marquee-list li { flex: none; display: grid; place-items: center; height: 64px; }
 .marquee-list img { height: var(--h, 34px); width: auto; opacity: 0.72; -webkit-user-drag: none; }
 @keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
-.marquee-2 { margin-top: clamp(4px, 0.8vw, 12px); } /* the second row, just below the first, moving the same way */
+.marquee-2 { margin-top: clamp(4px, 0.8vw, 12px); } /* the second row, just below the first */
+.marquee-2 .marquee-track { animation-direction: reverse; } /* moves the opposite way to the top row, at the same speed */
 .disclaimer { margin-top: clamp(26px, 3vw, 36px); font-size: 0.86rem; font-style: italic; color: rgba(11, 42, 74, 0.68); padding: 0 var(--gutter); }
 
 /* ---------- Who we serve: flip tiles ---------- */
