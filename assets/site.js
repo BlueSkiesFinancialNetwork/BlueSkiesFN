@@ -238,6 +238,58 @@
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  /* ---------- Airline logo rows (home): an airline is never on screen in both rows at once ----------
+     Row 2 holds row 1's nine logos in reverse order and moves the other way at the same speed, so the rows are
+     mirror images of each other about two fixed vertical lines, half a round of logos apart. An airline leaves one
+     row at one of those lines and comes back in the other row, like a belt running round. Put the lines a quarter
+     round either side of the strip's middle, and make one round more than twice the strip's width (plus the widest
+     logo): a logo has then left one row before its twin can show in the other. */
+  var mqRows = document.querySelectorAll('.marquee');
+  if (mqRows.length === 2 && !reduceMotion) {
+    var mqSec = mqRows[0].parentNode;
+    var mqTracks = [mqRows[0].querySelector('.marquee-track'), mqRows[1].querySelector('.marquee-track')];
+    var mqW = 0;
+    var mqLayout = function () {
+      var W = mqRows[0].clientWidth;
+      if (!W || W === mqW) return;  // phones fire resize when the address bar moves: only the width matters here
+      mqW = W;
+      mqSec.style.removeProperty('--mq-gap');
+      var list = mqTracks[0].querySelector('.marquee-list');
+      var items = list.children, n = items.length / 2;  // each list holds the nine logos twice
+      var base = parseFloat(getComputedStyle(list).columnGap) || 0;  // the spacing the CSS gives at this width
+      var sum = 0, widest = 0;
+      for (var i = 0; i < n; i++) {
+        var w = items[i].getBoundingClientRect().width;
+        sum += w; widest = Math.max(widest, w);
+      }
+      var fade = 0.09 * W;      // each end's fade (CSS: .marquee::before, ::after)
+      var half = W + widest + 16;  // half a round must be at least this: not even a sliver of a logo in both rows
+      var gap = Math.max(base, Math.ceil((2 * half - sum) / n));
+      var L = sum + n * gap;    // one round of all nine logos
+      mqSec.style.setProperty('--mq-gap', gap + 'px');
+      mqSec.style.setProperty('--mq-dur', (68 * L / (sum + n * base)).toFixed(2) + 's');  // same speed as before
+      // Row 1 starts with Delta, just clear of the left fade (one round back, so the track still covers the left end).
+      var m1 = Math.round(fade) - L;
+      // The two centres of one airline always add up to m1 + m2 + L - gap (mod L): set that to W + L/2 to put the
+      // mirror lines at W/2 +/- L/4. Row 2 keeps a shift between -L and 0 so its track always covers both ends.
+      var m2 = (((W + L / 2 + gap - m1) % L) + L) % L - L;
+      mqTracks[0].style.marginLeft = m1 + 'px';
+      mqTracks[1].style.marginLeft = m2 + 'px';
+    };
+    mqLayout();
+    var mqTimer;
+    window.addEventListener('resize', function () { clearTimeout(mqTimer); mqTimer = setTimeout(mqLayout, 150); });
+    // Hold both rows at the start until the strip is in view, so Delta leads when it's first seen. Both rows start
+    // in the same frame, which keeps them in step.
+    if ('IntersectionObserver' in window) {
+      mqSec.classList.add('mq-wait');
+      var mqIO = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { mqSec.classList.remove('mq-wait'); mqIO.disconnect(); }
+      }, { threshold: 0.5 });
+      mqIO.observe(mqRows[0]);
+    }
+  }
+
   /* ---------- Who we serve: flip tiles ---------- */
   var tiles = Array.prototype.slice.call(document.querySelectorAll('[data-tile]'));
   function flip(tile, on, moveFocus) {

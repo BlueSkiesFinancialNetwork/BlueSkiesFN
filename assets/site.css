@@ -297,17 +297,22 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
   /* Just a moving strip: taps, clicks and hovers do nothing and never pause it. */
   pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
-.marquee-track { display: flex; width: max-content; animation: marquee 68s linear infinite; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee var(--mq-dur, 68s) linear infinite; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* Soft fade at both edges. Plain overlays rather than a mask: Safari can drop parts of a moving strip under a mask. */
 .marquee::before, .marquee::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 1; width: 9%; pointer-events: none; }
 .marquee::before { left: 0; background: linear-gradient(to right, var(--cream), rgba(251, 246, 238, 0)); } /* fades into the section's cream */
 .marquee::after { right: 0; background: linear-gradient(to left, var(--cream), rgba(251, 246, 238, 0)); }
-.marquee-list { display: flex; align-items: center; gap: clamp(44px, 5vw, 72px); padding-right: clamp(44px, 5vw, 72px); }
+.marquee-list { display: flex; align-items: center; gap: var(--mq-gap, clamp(44px, 5vw, 72px)); padding-right: var(--mq-gap, clamp(44px, 5vw, 72px)); }
 .marquee-list li { flex: none; display: grid; place-items: center; height: 64px; }
 .marquee-list img { height: var(--h, 34px); width: auto; opacity: 0.72; -webkit-user-drag: none; }
 @keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 .marquee-2 { margin-top: clamp(4px, 0.8vw, 12px); } /* the second row, just below the first */
 .marquee-2 .marquee-track { animation-direction: reverse; } /* moves the opposite way to the top row, at the same speed */
+/* Two rows, each airline in only one at a time: site.js widens the spacing so one round of all nine logos is more than
+   twice the strip's width, and lines the rows up. On big screens the strip stops at 1440px (it fades out at its ends)
+   so the logos don't spread far apart. */
+.marquee { max-width: 1440px; margin-left: auto; margin-right: auto; }
+.mq-wait .marquee-track { animation-play-state: paused; } /* held at the start (Delta first) until the strip is in view */
 .disclaimer { margin-top: clamp(26px, 3vw, 36px); font-size: 0.86rem; font-style: italic; color: rgba(11, 42, 74, 0.68); padding: 0 var(--gutter); }
 
 /* ---------- Who we serve: flip tiles ---------- */
