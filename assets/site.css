@@ -863,6 +863,9 @@ html:has(.svc-bar) { scroll-padding-top: calc(var(--header-h) + 88px); }
 html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .pr-opt { border: 0; background: none; cursor: pointer; }
 .pr-opt .md, .pr-opt .sm { display: none; }
+/* Desktop: each full plan name sits on two lines so the selector stays compact. The bar is taller there,
+   so the offsets that sit below it (sticky tier names, scroll padding) move down to match. */
+.pr-opt .lg { display: flex; flex-direction: column; align-items: center; line-height: 1.2; text-align: center; }
 .js .pr-body[data-plan="both"] [data-plans]:not([data-plans~="both"]),
 .js .pr-body[data-plan="planning"] [data-plans]:not([data-plans~="planning"]),
 .js .pr-body[data-plan="investing"] [data-plans]:not([data-plans~="investing"]) { display: none; }
@@ -1042,6 +1045,14 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .pr-notes-list strong { font-family: var(--font-head); font-weight: 600; color: var(--navy); }
 .pr-notes-list span { font-size: 0.94rem; line-height: 1.5; color: rgba(11, 42, 74, 0.78); }
 
+/* Desktop plan switch is two lines tall (see .pr-opt .lg above); placed after the table rules so it wins. */
+@media (min-width: 1101px) {
+  html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 104px); }
+  .pr-switch { margin-top: -35px; }
+  .pr-switch .pr-opt { min-height: 56px; padding: 0 26px; }
+  .pr-table thead th, .pr-table thead td { top: calc(var(--header-h) + 92px); }
+  .pr-table.is-stuck thead th::before, .pr-table.is-stuck thead td::before { height: 104px; }
+}
 @media (max-width: 1100px) {
   .pr-opt .lg { display: none; }
   .pr-opt .md { display: inline; }
