@@ -97,6 +97,7 @@ button { font: inherit; color: inherit; }
 .btn-scribble { padding-bottom: 1.15em; }
 .btn-lg.btn-scribble { padding-bottom: 1.25em; }
 .btn-small.btn-scribble { padding-bottom: 0.95em; }
+.btn-small.btn-scribble .scribble-line { margin-top: -5px; } /* the footer button: lift the stroke clear of the button's rounded bottom */
 /* The gold pen stroke. site.js hides it, then draws it in once when it comes into view;
    without the script, or with reduced motion, it simply sits there. */
 .scribble { position: relative; display: inline-flex; align-items: center; gap: 0.55em; }
