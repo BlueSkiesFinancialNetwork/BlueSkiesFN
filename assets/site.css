@@ -488,7 +488,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .cta .btn { margin-top: 40px; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--deep); color: rgba(255, 255, 255, 0.72); padding: clamp(56px, 7vw, 84px) 0 36px; font-size: 0.94rem; }
+.site-footer { background: var(--deep); color: rgba(255, 255, 255, 0.72); padding: clamp(56px, 7vw, 84px) 0 0; font-size: 0.94rem; }
 .footer-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 40px clamp(32px, 5vw, 80px); padding-bottom: 44px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
 .footer-brand { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: 24px; }
 .footer-logo { width: 200px; }
@@ -524,6 +524,8 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .nl-status:empty { margin: 0; min-height: 0; }
 .footer-legal { padding-top: 28px; display: grid; gap: 10px; font-size: 0.85rem; }
 .footer-legal .pending { color: rgba(255, 255, 255, 0.5); font-style: italic; }
+/* The big "blue skies" wordmark across the bottom of every page, sitting right on the page's bottom edge */
+.footer-mark { display: block; width: 100%; height: auto; margin-top: clamp(44px, 7vw, 96px); }
 
 /* ---------- Placeholder pages ---------- */
 .page-hero { position: relative; min-height: 78vh; display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; isolation: isolate; background: #2a6db8 url("img/sky-still.jpg") center / cover no-repeat; padding: calc(var(--header-h) + 40px) 0 80px; }
