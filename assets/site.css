@@ -1352,8 +1352,39 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .sp-seatcard-link { font-family: var(--font-head); font-weight: 500; font-size: 0.95rem; color: var(--gold); }
 
 /* ---------- Why Blue Skies ---------- */
-.wb-pillars, .wb-fee, .wb-cs, .wb-scope, .wb-trevor { padding: var(--section) 0; }
-.wb-pillars { padding-top: clamp(40px, 5vw, 80px); background: var(--bg); }
+.wb-they, .wb-pillars, .wb-fee, .wb-cs, .wb-scope, .wb-trevor { padding: var(--section) 0; }
+
+/* They and you */
+.wb-they { padding-top: clamp(40px, 5vw, 80px); background: var(--bg); }
+.wb-they h2 { text-wrap: balance; }
+.wb-they .cm-lede { text-wrap: pretty; }
+.wb-ty-wrap { max-width: 1000px; margin: 0 auto; overflow: hidden; border-radius: calc(var(--radius) + 4px); box-shadow: var(--shadow); }
+.wb-ty { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.wb-ty th, .wb-ty td { width: 50%; padding: 18px clamp(20px, 3vw, 40px); text-align: left; vertical-align: top; }
+.wb-ty th { padding-top: clamp(26px, 3vw, 36px); padding-bottom: clamp(18px, 2vw, 24px); }
+.wb-ty-word { display: block; font-family: var(--font-head); font-weight: 600; font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.8rem); line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; }
+.wb-ty-sub { display: block; margin-top: 10px; font-family: var(--font-mono); font-weight: 400; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.wb-ty .they { background: #fff; color: rgba(11, 42, 74, 0.62); }
+.wb-ty th.they .wb-ty-word { color: rgba(11, 42, 74, 0.28); }
+.wb-ty th.they .wb-ty-sub { color: rgba(11, 42, 74, 0.5); }
+.wb-ty .you { background: linear-gradient(160deg, var(--navy), #003a6e); color: #fff; }
+.wb-ty th.you .wb-ty-word { color: var(--gold); }
+.wb-ty th.you .wb-ty-sub { color: var(--sky); }
+.wb-ty td { font-size: 1.05rem; line-height: 1.5; }
+.wb-ty td.you { font-family: var(--font-head); font-weight: 500; }
+.wb-ty td > svg { float: left; width: 22px; height: 22px; margin: 2px 12px 0 0; padding: 4px; border-radius: 50%; }
+.wb-ty td > span { display: block; overflow: hidden; text-wrap: pretty; }
+.wb-ty td.they > svg { background: rgba(11, 42, 74, 0.06); color: rgba(11, 42, 74, 0.45); }
+.wb-ty td.you > svg { background: rgba(255, 255, 255, 0.12); color: var(--gold); }
+.wb-ty tbody td.they { border-top: 1px solid var(--line); }
+.wb-ty tbody td.you { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.wb-ty tbody tr:last-child td { padding-bottom: clamp(26px, 3vw, 36px); }
+.wb-ty-close { margin-top: clamp(30px, 4vw, 48px); text-align: center; }
+.wb-ty-close p { max-width: 34em; margin: 0 auto; font-size: 1.15rem; text-wrap: balance; }
+.wb-ty-close strong { color: var(--navy); }
+.wb-ty-close .wb-ty-we { margin-top: 10px; font-family: var(--font-head); font-weight: 600; font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem); color: var(--navy); }
+
+.wb-pillars { background: #fff; }
 .wb-pillar { display: grid; grid-template-columns: 70px minmax(0, 4fr) minmax(0, 6fr); gap: clamp(20px, 3vw, 48px); align-items: start; padding: clamp(32px, 4vw, 52px) 0; }
 .wb-pillar + .wb-pillar { border-top: 1px solid var(--line); }
 .wb-num { padding-top: 12px; font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 0.08em; color: var(--steel); }
@@ -1402,6 +1433,8 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .wb-trevor { background: #fff; }
 .wb-trevor .trevor { margin-top: 0; }
 .wb-trevor .trevor-copy .eyebrow { font-size: 0.78rem; }
+.wb-facts { justify-content: flex-start; margin: 24px 0 28px; }
+.trevor-copy .wb-facts li { font-size: 0.92rem; background: var(--bg); }
 .wb-seats { background: var(--cream); }
 
 @media (max-width: 1100px) {
@@ -1429,6 +1462,16 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
   .wb-ledger li { flex-wrap: wrap; justify-content: space-between; row-gap: 4px; }
   .wb-led-dots { display: none; }
   .wb-led-what { margin-left: auto; }
+  .wb-ty-wrap { overflow: visible; border-radius: 0; box-shadow: none; }
+  .wb-ty, .wb-ty tbody, .wb-ty tr, .wb-ty td { display: block; width: auto; }
+  .wb-ty thead { display: none; }
+  .wb-ty tbody { display: grid; gap: 14px; }
+  .wb-ty tr { overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .wb-ty tbody td.they, .wb-ty tbody td.you { border-top: 0; padding: 16px 20px; }
+  .wb-ty tbody tr:last-child td { padding-bottom: 16px; }
+  .wb-ty td::before { display: block; margin-bottom: 8px; font-family: var(--font-mono); font-weight: 400; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .wb-ty td.they::before { content: "They assume"; color: rgba(11, 42, 74, 0.5); }
+  .wb-ty td.you::before { content: "You live with"; color: var(--sky); }
 }
 
 /* ---------- Reduced motion ---------- */
