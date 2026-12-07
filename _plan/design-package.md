@@ -70,7 +70,7 @@ Logo · Who We Serve · Our Approach · Why Blue Skies · FAQ · **[See if you'r
 
 ### Section 2: Airline logo strip
 - Heading: **Pilots we serve fly for.**
-- Logos (one row, tinted one brand blue, scrolls right to left, pauses on hover): Delta, United, American, Southwest, Alaska, JetBlue, FedEx, SkyWest, Republic, Breeze, plus Envoy, Endeavor, PSA, Piedmont, NetJets, Flexjet.
+- Logos (one row, tinted one brand blue, scrolls right to left, pauses on hover): Delta, United, Breeze, SkyWest, American, Southwest, Alaska, FedEx. (Cut from 16 to these eight at Trevor's request; the same eight, in this order, are on Who We Serve.)
   - **[NEEDS TREVOR]** "JetSuites": do you mean JetSuite, or JSX (the airline formerly called JetSuiteX)?
   - The regional and private carriers are my picks. Swap any of them.
 - Disclaimer: *Blue Skies Financial Network is not affiliated with or endorsed by any airline.*

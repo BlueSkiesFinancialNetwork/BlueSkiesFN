@@ -108,8 +108,10 @@
     });
   }
 
-  /* ---------- Gold pen strokes: drawn in once, when they come into view ---------- */
-  /* One marked data-draw-on-word (the home hero button) also waits for the rotating heading to reach that word,
+  /* ---------- Gold pen strokes: drawn in each time they come into view ---------- */
+  /* A stroke draws when it scrolls into view, is wiped once it is fully off screen, and draws again on the way back
+     (Trevor's call). Redraws use a short wait (.is-redraw in site.css); the first draw keeps its page-specific wait.
+     One marked data-draw-on-word (the home hero button) also waits for the rotating heading to reach that word,
      so it comes in just after "Captains" appears (the 0.3 s wait is in site.css).
      If the button is off screen at that moment, it draws when the visitor comes back to it. */
   var scribbles = document.querySelectorAll('.scribble');
@@ -121,14 +123,24 @@
       var w = el.getAttribute('data-draw-on-word');
       return !w || rotWords.indexOf(w) < 0 || wordsShown[w];
     };
-    var drawScribble = function (el) { el.classList.add('is-drawn'); scribbleIO.unobserve(el); };
-    var scribbleIO = new IntersectionObserver(function (entries) {
+    var drawScribble = function (el) { el.classList.add('is-drawn'); };
+    // Draw once the stroke is a little way up from the bottom edge...
+    var drawIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         en.target.inView = en.isIntersecting;
         if (en.isIntersecting && cueReached(en.target)) drawScribble(en.target);
       });
     }, { rootMargin: '0px 0px -10% 0px' });
-    scribbles.forEach(function (el) { el.classList.add('is-waiting'); scribbleIO.observe(el); });
+    // ...and wipe it only when it is completely off screen, so it never vanishes while someone can see it.
+    var wipeIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting && en.target.classList.contains('is-drawn')) {
+          en.target.classList.remove('is-drawn');
+          en.target.classList.add('is-redraw');
+        }
+      });
+    });
+    scribbles.forEach(function (el) { el.classList.add('is-waiting'); drawIO.observe(el); wipeIO.observe(el); });
     if (rotEl) rotEl.addEventListener('rotator:word', function (e) {
       wordsShown[e.detail] = true;
       scribbles.forEach(function (el) {
