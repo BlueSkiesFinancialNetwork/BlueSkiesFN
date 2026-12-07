@@ -525,6 +525,14 @@ button { font: inherit; color: inherit; }
 .page-hero p { margin: 18px auto 0; max-width: 32em; font-size: 1.15rem; color: rgba(255, 255, 255, 0.92); }
 .page-hero .btn { margin-top: 36px; }
 .page-hero .back { display: inline-block; margin-top: 22px; color: #fff; font-size: 0.95rem; }
+/* Page not found */
+.nf-hero { min-height: 82vh; }
+.nf-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 28px; margin-top: 36px; animation: rise 1.2s 0.3s var(--ease) both; }
+.page-hero .nf-links .btn { margin-top: 0; }
+.nf-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; }
+.nf-link { color: #fff; font-family: var(--font-head); font-weight: 500; text-decoration-color: rgba(255, 255, 255, 0.55); text-underline-offset: 4px; text-shadow: 0 1px 12px rgba(0, 30, 70, 0.5); }
+@media (max-width: 600px) { .nf-links { flex-direction: column; gap: 22px; } }
+.nf-link:hover { color: #fff; text-decoration-color: #fff; }
 
 /* ---------- Who We Serve page ---------- */
 .hub-hero { min-height: 0; padding: calc(var(--header-h) + clamp(70px, 9vw, 120px)) 0 clamp(190px, 18vw, 250px); }
@@ -684,8 +692,9 @@ html:has(.svc-bar) { scroll-padding-top: calc(var(--header-h) + 88px); }
 .cp-intro h2 { margin-bottom: 20px; }
 .cp-lede { font-size: 1.1rem; color: var(--night); max-width: 30em; }
 .cp-hint { margin-top: 18px; font-size: 0.98rem; font-style: italic; color: var(--steel); }
-/* Copilot Money callout under the checkpoint cards: text and button side by side when there is room */
-.cp-copilot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 18px; margin-top: clamp(12px, 1.4vw, 18px); padding: clamp(20px, 2.2vw, 26px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(120deg, #fff 55%, #eef6fd); }
+/* Copilot Money callout under the checkpoint cards: inset from the grid's edges so it doesn't read as a seventh checkpoint;
+   text and button side by side when there is room */
+.cp-copilot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 18px; margin: clamp(26px, 3vw, 40px) clamp(14px, 4vw, 48px) 0; padding: clamp(20px, 2.2vw, 26px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(120deg, #fff 55%, #eef6fd); }
 .cp-copilot-ic { align-self: start; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--pale); color: var(--steel); }
 .cp-copilot-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .cp-copilot-tag { margin: 0 0 4px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--steel); }

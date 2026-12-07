@@ -144,13 +144,15 @@
     if (!saveData) {
       var portrait = window.innerWidth / window.innerHeight <= 0.65; // tall phone screens; small phones and tablets take the wide file
       var big = window.innerWidth * (window.devicePixelRatio || 1) > 2300;
-      var src = video.getAttribute(portrait ? 'data-src-portrait' : big ? 'data-src-1440' : 'data-src-1080');
-      video.src = src;
+      var size = portrait ? 'portrait' : big ? '1440' : '1080';
+      var h264 = video.getAttribute('data-src-' + size);
       video.muted = true;
       video.addEventListener('playing', function () { video.classList.add('is-playing'); }, { once: true });
       var tryPlay = function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); };
       video.addEventListener('canplay', tryPlay, { once: true });
-      video.load();
+      // If a newer format won't load after all, fall back to the H.264 file every browser plays.
+      video.addEventListener('error', function () { if (video.getAttribute('src') !== h264) { video.src = h264; video.load(); } });
+      pickHeroFile(size, h264).then(function (src) { video.src = src; video.load(); });
       // Pause while the hero is off screen or the tab is hidden.
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
@@ -159,6 +161,29 @@
       }
       document.addEventListener('visibilitychange', function () { if (document.hidden) video.pause(); else tryPlay(); });
     }
+  }
+
+  // The smallest file this browser plays smoothly: AV1, then HEVC, then the H.264 file every browser plays.
+  // All three look the same; AV1 is about a third the size of H.264. On phones and tablets AV1 is used only
+  // when the device decodes it in hardware, so it doesn't cost battery.
+  function pickHeroFile(size, h264) {
+    var mc = navigator.mediaCapabilities;
+    if (!window.Promise || !mc || !mc.decodingInfo) return { then: function (cb) { cb(h264); } };
+    var d = { portrait: [720, 1344, '05', 'L93'], '1080': [1920, 1080, '08', 'L120'], '1440': [2560, 1440, '12', 'L150'] }[size];
+    var touch = window.matchMedia('(pointer: coarse)').matches;
+    var probe = document.createElement('video');
+    var options = [
+      { src: h264.replace(/\.mp4$/, '.av1.mp4'), type: 'video/mp4; codecs="av01.0.' + d[2] + 'M.08"', efficient: touch },
+      { src: h264.replace(/\.mp4$/, '.hevc.mp4'), type: 'video/mp4; codecs="hvc1.1.6.' + d[3] + '.90"', efficient: false }
+    ];
+    function plays(o) {
+      if (!probe.canPlayType(o.type)) return Promise.resolve(false);
+      return mc.decodingInfo({ type: 'file', video: { contentType: o.type, width: d[0], height: d[1], bitrate: 1500000, framerate: 24 } })
+        .then(function (r) { return r.supported && r.smooth && (!o.efficient || r.powerEfficient); }, function () { return false; });
+    }
+    return plays(options[0]).then(function (yes) {
+      return yes ? options[0].src : plays(options[1]).then(function (yes2) { return yes2 ? options[1].src : h264; });
+    });
   }
 
   /* ---------- Rotating word ---------- */
