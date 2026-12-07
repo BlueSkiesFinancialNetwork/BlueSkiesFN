@@ -312,6 +312,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
    twice the strip's width, and lines the rows up. On big screens the strip stops at 1440px (it fades out at its ends)
    so the logos don't spread far apart. */
 .marquee { max-width: 1440px; margin-left: auto; margin-right: auto; }
+@media (max-width: 639px) { .marquee-track { animation-duration: var(--mq-dur, 90.7s); } } /* phones: a quarter slower (site.js sets the exact time) */
 .mq-wait .marquee-track { animation-play-state: paused; } /* held at the start (Delta first) until the strip is in view */
 .disclaimer { margin-top: clamp(26px, 3vw, 36px); font-size: 0.86rem; font-style: italic; color: rgba(11, 42, 74, 0.68); padding: 0 var(--gutter); }
 

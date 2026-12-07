@@ -267,7 +267,9 @@
       var gap = Math.max(base, Math.ceil((2 * half - sum) / n));
       var L = sum + n * gap;    // one round of all nine logos
       mqSec.style.setProperty('--mq-gap', gap + 'px');
-      mqSec.style.setProperty('--mq-dur', (68 * L / (sum + n * base)).toFixed(2) + 's');  // same speed as before
+      // Same speed as before on bigger screens; a quarter slower on phones, where the logos cross the strip quickly.
+      var pace = W < 640 ? 0.75 : 1;
+      mqSec.style.setProperty('--mq-dur', (68 * L / (sum + n * base) / pace).toFixed(2) + 's');
       // Row 1 starts with Delta, just clear of the left fade (one round back, so the track still covers the left end).
       var m1 = Math.round(fade) - L;
       // The two centres of one airline always add up to m1 + m2 + L - gap (mod L): set that to W + L/2 to put the
