@@ -175,7 +175,6 @@ button { font: inherit; color: inherit; }
 .nav-menu a { display: block; padding: 10px 14px; border-radius: 10px; color: var(--navy); text-decoration: none; font-family: var(--font-head); font-weight: 500; font-size: 0.92rem; white-space: nowrap; transition: background-color 0.25s; }
 .nav-menu a:hover, .nav-menu a:focus-visible { background: var(--pale); }
 .nav-menu a[aria-current="page"] { background: var(--pale); }
-.nav-menu .nav-ov { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 .site-header:not(.is-solid) .site-nav .btn:not([data-book]) { --btn-bg: #fff; --btn-fg: var(--navy); }
 .nav-toggle { display: none; }
 /* Client login: the last item, set off by a thin rule */
@@ -232,7 +231,6 @@ button { font: inherit; color: inherit; }
   .has-menu.is-open .nav-menu { display: block; }
   .nav-menu ul { min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; }
   .nav-menu a { padding: 10px 12px; font-size: 1.05rem; white-space: normal; }
-  .nav-menu .nav-ov { margin: 0; padding: 0; border: 0; }
   .nav-login, .is-solid .nav-login { padding-left: 0; border-left: 0; }
   .nav-login .nav-link { gap: 10px; }
   .nav-person { width: 20px; height: 20px; }
@@ -496,6 +494,9 @@ button { font: inherit; color: inherit; }
 .footer-nav ul { display: grid; gap: 11px; }
 .footer-nav a { color: #fff; text-decoration: none; font-family: var(--font-head); font-weight: 500; font-size: 0.93rem; line-height: 1.35; }
 .footer-nav a:hover { color: var(--gold); }
+/* Who We Serve and Services headings link to their overview pages (the menus have no Overview row) */
+.footer-nav .footer-head a { font: inherit; letter-spacing: inherit; color: rgba(255, 255, 255, 0.78); }
+.footer-nav .footer-head a:hover { color: var(--gold); }
 /* Newsletter signup (The Blue Skies Approach) */
 .nl { width: 100%; max-width: 360px; margin-top: 12px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .nl .footer-head { margin-bottom: 8px; }
