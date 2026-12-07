@@ -907,7 +907,8 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .pr-fine p:not(.pr-legal) { font-size: 0.92rem; color: rgba(11, 42, 74, 0.72); }
 
 /* What each tier covers: checkmark table */
-.pr-compare { padding: 0 0 clamp(56px, 7vw, 96px); }
+/* Room above "Compare seats" so it doesn't sit on the edge of the cream tier section. */
+.pr-compare { padding: clamp(56px, 7vw, 96px) 0; scroll-margin-top: calc(-1 * clamp(56px, 7vw, 96px)); } /* "See everything in …" links still land on the heading */
 .pr-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
 .pr-col-label { width: 46%; }
 .pr-table thead th, .pr-table thead td {
