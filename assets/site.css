@@ -911,11 +911,6 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .pr-legal { margin-top: 14px; font-size: 0.82rem; font-style: italic; color: rgba(11, 42, 74, 0.68); }
 .pr-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .pr-legal a:hover { color: var(--navy); }
-/* Fee details: one short disclosure under the fees (Pricing: after "Good to know"; Business Owners: after plan pricing) */
-.pr-terms { max-width: 780px; margin-top: clamp(28px, 4vw, 44px); padding-top: 22px; border-top: 1px solid var(--line); }
-.pr-terms-title { margin-bottom: 10px; font-size: 1rem; }
-.pr-terms p { font-size: 0.88rem; line-height: 1.55; color: rgba(11, 42, 74, 0.74); }
-.pr-terms p + p { margin-top: 6px; }
 
 /* Planning tier cards */
 .pr-tiers { padding: clamp(84px, 10vw, 130px) 0 clamp(64px, 8vw, 100px); background: var(--cream); }
@@ -1351,6 +1346,20 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .sp-also-plus { margin-top: 16px; font-size: 0.95rem; color: rgba(11, 42, 74, 0.75); }
 .sp-also-link { display: inline-block; margin-top: 16px; font-family: var(--font-head); font-weight: 500; }
 .sp-note { margin-top: 22px; font-size: 0.88rem; color: rgba(11, 42, 74, 0.7); text-align: center; }
+/* Airline pages: four facts at a glance, under the hero */
+.al-glance { padding-top: clamp(36px, 5vw, 64px); background: var(--bg); }
+.al-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); list-style: none; margin: 0; padding: 0; }
+.al-facts li { padding: clamp(20px, 2.4vw, 28px); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+.al-num { display: block; font-family: var(--font-head); font-weight: 600; font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem); line-height: 1; letter-spacing: -0.02em; color: var(--navy); }
+.al-facts p { margin-top: 12px; font-size: 0.98rem; line-height: 1.45; color: rgba(11, 42, 74, 0.8); text-wrap: pretty; }
+@media (max-width: 960px) { .al-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) {
+  .al-facts { grid-template-columns: 1fr; gap: 10px; }
+  .al-facts li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; padding: 16px 18px; }
+  .al-num { font-size: 1.65rem; }
+  .al-facts p { margin-top: 0; font-size: 0.92rem; }
+}
+.al-note { max-width: 780px; margin-left: auto; margin-right: auto; }
 
 /* Your seat, drawn as a boarding pass */
 .sp-seat { background: var(--cream); }
