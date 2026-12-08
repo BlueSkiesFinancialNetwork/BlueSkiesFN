@@ -4,9 +4,10 @@
 Seat order: Cadet, First Officer, Captain, the way a career climbs (Trevor's call). The first is the Free Reviews
 page's open tab. Each review answers one question on one page; the plan covers the rest.
   name   the review's name everywhere (headings, booking tabs, the email subject)
-  short  one line for the seat page's box
+  short  one line for the seat page's box and the back of the home page's seat card
   btn    the seat page's button
-The home page shows each review under its seat card too (patch_hand_pages.py writes it into index.html).
+The home page's seat cards (index.html, by hand) show each review's name and short line; patch_hand_pages.py
+checks they still match.
 The captain's review is an Investment Analysis, not a retirement check (Trevor's call: what you own, what it costs
 and how it's set up).
 """
