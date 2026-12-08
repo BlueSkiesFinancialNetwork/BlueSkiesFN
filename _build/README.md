@@ -1,0 +1,57 @@
+# How the site is built
+
+Most pages are written by the small Python scripts in this folder. The words for each page are in plain text inside
+its script, so updating a page means editing its script, then rebuilding.
+
+**Don't edit a generated page's HTML directly.** The next rebuild writes over it. Change the script instead.
+
+## Which file holds what
+
+| Page or part | Edit this |
+|---|---|
+| Home page | `../index.html`, by hand. The build only refreshes its menu and airline logo strip (`patch_hand_pages.py`, `patch_marquee.py`). |
+| Styles and page behaviour | `../assets/site.css` and `../assets/site.js`, by hand |
+| Header, footer, menu, contact details, client login link | `common.py` |
+| Services, Pricing, Copilot, 404 | `gen_services.py`, with `pricing.py` (fees, tiers, calculator) and `copilot.py` |
+| Business Owners | `gen_biz.py` |
+| Cadet, First Officer, Captain, Why Blue Skies | `gen_seats.py`. Prices come from `pricing.py`, so they always match the Pricing page. |
+| Case stories | `gen_cases.py`, with the client profiles in `cases_data.py` |
+| Privacy | `gen_legal.py` |
+| Who We Serve | `gen_wws.py`. `silhouette.json` is the outline of the map. |
+| Each airline page | `gen_delta.py`, `gen_united.py`, `gen_alaska.py` and so on. `airline.py` is the layout they share. |
+| Site address, link previews, sitemap, robots.txt, visitor stats | `site_meta.py` |
+
+Notes starting with `NEEDS TREVOR` mark something still waiting on information or a decision. They show up as
+hidden comments in the pages too.
+
+## Rebuild and check
+
+```sh
+_build/build.sh   # rebuild every generated page
+_build/check.sh   # check every page
+```
+
+`build.sh` needs Python 3 only. Running it twice gives the same result.
+
+`check.sh` does four things:
+
+1. Confirms every page has the same menu and footer.
+2. Looks for broken links between pages.
+3. Opens each page at phone and desktop width. It flags anything wider than the screen, heading order problems,
+   images with no description, small tap targets, tiny text and script errors.
+4. Checks colour contrast. It prints nothing when every page passes.
+
+Steps 3 and 4 need Node with Playwright and its Chromium browser, plus `npm install` once in `_build/checks`.
+
+These flags from step 3 are expected, because their sizes were chosen on purpose:
+
+- Small text on Pricing: the compare table, the badge, the fee table and the compact phone calculator.
+- Small text on Business Owners: the fee table.
+- Small text on Who We Serve: the map labels.
+- Two small tap targets on Pricing: the "Learn more" link to the Copilot page and the asterisk that jumps to the
+  note on alternative investments.
+
+## Publishing
+
+Folders starting with `_` (`_build`, `_plan`, `_source`) are working files, not part of the website. Leave them out
+when uploading the site to a host.

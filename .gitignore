@@ -4,3 +4,4 @@ _review/
 *.zip
 node_modules/
 .DS_Store
+__pycache__/

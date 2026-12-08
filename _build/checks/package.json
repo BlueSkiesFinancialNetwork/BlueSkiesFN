@@ -1,0 +1,8 @@
+{
+  "name": "blueskies-site-checks",
+  "private": true,
+  "description": "Colour-contrast check for check.sh. Playwright and its Chromium must also be installed.",
+  "devDependencies": {
+    "axe-core": "4.14.1"
+  }
+}
