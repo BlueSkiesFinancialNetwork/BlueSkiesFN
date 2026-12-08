@@ -175,16 +175,45 @@
       var size = portrait ? 'portrait' : big ? '1440' : '1080';
       var h264 = video.getAttribute('data-src-' + size);
       video.muted = true;
-      video.addEventListener('playing', function () { video.classList.add('is-playing'); }, { once: true });
-      var tryPlay = function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); };
-      video.addEventListener('canplay', tryPlay, { once: true });
+      var heroBtn = document.querySelector('.hero-pause');
+      var heroReady = false, heroInView = true, userPaused = false, armed = false;
+      var showState = function () {
+        if (!heroBtn) return;
+        var paused = video.paused;
+        heroBtn.classList.toggle('is-paused', paused);
+        heroBtn.setAttribute('aria-label', paused ? 'Play the background video' : 'Pause the background video');
+      };
+      // Some browsers and in-app viewers won't start a video on their own (an iPhone in Low Power Mode, for one).
+      // Then the first tap, click or key press anywhere starts it, and so does the play button.
+      var gestures = ['pointerdown', 'touchend', 'click', 'keydown'];
+      var onGesture = function () { tryPlay(); };
+      var arm = function (on) {
+        if (armed === on) return;
+        armed = on;
+        gestures.forEach(function (t) { (on ? document.addEventListener : document.removeEventListener).call(document, t, onGesture, true); });
+      };
+      var tryPlay = function () {
+        if (!heroReady || userPaused || !heroInView || document.hidden) return;
+        var p = video.play();
+        if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') { arm(true); showState(); } });
+      };
+      video.addEventListener('playing', function () { video.classList.add('is-playing'); arm(false); showState(); });
+      video.addEventListener('pause', showState);
+      if (heroBtn) heroBtn.addEventListener('click', function () {
+        if (video.paused) { userPaused = false; tryPlay(); } else { userPaused = true; video.pause(); }
+      });
       // If a newer format won't load after all, fall back to the H.264 file every browser plays.
-      video.addEventListener('error', function () { if (video.getAttribute('src') !== h264) { video.src = h264; video.load(); } });
-      pickHeroFile(size, h264).then(function (src) { video.src = src; video.load(); });
+      video.addEventListener('error', function () { if (video.getAttribute('src') !== h264) { video.src = h264; video.load(); tryPlay(); } });
+      pickHeroFile(size, h264).then(function (src) {
+        video.src = src;
+        heroReady = true;
+        if (heroBtn) heroBtn.hidden = false;
+        tryPlay();
+      });
       // Pause while the hero is off screen or the tab is hidden.
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) { if (en.isIntersecting && !document.hidden) tryPlay(); else video.pause(); });
+          entries.forEach(function (en) { heroInView = en.isIntersecting; if (heroInView) tryPlay(); else video.pause(); });
         }, { threshold: 0.05 }).observe(video);
       }
       document.addEventListener('visibilitychange', function () { if (document.hidden) video.pause(); else tryPlay(); });
@@ -305,6 +334,16 @@
         if (entries[0].isIntersecting) { mqSec.classList.remove('mq-wait'); mqIO.disconnect(); }
       }, { threshold: 0.5 });
       mqIO.observe(mqRows[0]);
+    }
+    // The button under the strip pauses and restarts both rows together.
+    var mqBtn = mqSec.querySelector('.mq-pause');
+    if (mqBtn) {
+      mqBtn.hidden = false;
+      mqBtn.addEventListener('click', function () {
+        var paused = mqSec.classList.toggle('is-paused');
+        mqBtn.classList.toggle('is-paused', paused);
+        mqBtn.setAttribute('aria-label', paused ? 'Play the airline logos' : 'Pause the airline logos');
+      });
     }
   }
 

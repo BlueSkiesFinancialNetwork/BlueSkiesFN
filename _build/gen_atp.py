@@ -75,7 +75,8 @@ FOCUS = [('key', 'Before you borrow',
           'what coverage you have now, and what to add when you reach an airline.'),
          ('eye', 'Choosing your airline',
           'ATP&rsquo;s Career Tracks lead to dozens of airlines, and each one pays you differently once you&rsquo;re '
-          'there. We compare the 401(k), profit sharing and pay, so your choice fits your plan.'),
+          'there. We compare the 401(k), profit sharing and pay, so your choice fits your plan. '
+          '<a href="../../who-we-serve/#airlines">See the airlines we cover</a>.'),
          ('paycheck', 'Your first airline paycheck',
           'Your pay can roughly double when you reach an airline. We set up your 401(k), pay down the loan and keep '
           'your spending from jumping along with it.')]

@@ -173,8 +173,8 @@ def copilot_page(REL):
 
     return (
         head(REL, 'Copilot Money Program | Blue Skies',
-             'Every Blue Skies planning client gets Copilot Money, a budgeting app for iPhone, iPad, Mac and the web, '
-             'and Blue Skies covers the cost. Copilot keeps track of where your money goes. We help you plan where it goes next.')
+             'Every Blue Skies planning client gets Copilot Money, a budgeting app, at no cost. '
+             'Copilot tracks where your money goes. We plan where it goes next.')
         + header(REL, current='services', page='copilot/')
         + f'''
   <main id="main">

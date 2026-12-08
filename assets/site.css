@@ -173,8 +173,8 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .has-menu.is-open .nav-menu, .no-js .has-menu:hover .nav-menu, .no-js .has-menu:focus-within .nav-menu {
   opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 0.25s var(--ease), transform 0.4s var(--ease);
 }
-.nav-menu ul { display: grid; gap: 2px; min-width: 230px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 26px 60px -26px rgba(11, 42, 74, 0.5); }
-.nav-menu a { display: block; padding: 10px 14px; border-radius: 10px; color: var(--navy); text-decoration: none; font-family: var(--font-head); font-weight: 500; font-size: 0.92rem; white-space: nowrap; transition: background-color 0.25s; }
+.nav-menu ul { display: grid; gap: 4px; min-width: 260px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 26px 60px -26px rgba(11, 42, 74, 0.5); }
+.nav-menu a { display: block; padding: 13px 18px; border-radius: 11px; color: var(--navy); text-decoration: none; font-family: var(--font-head); font-weight: 500; font-size: 1rem; white-space: nowrap; transition: background-color 0.25s; }
 .nav-menu a:hover, .nav-menu a:focus-visible { background: var(--pale); }
 .nav-menu a[aria-current="page"] { background: var(--pale); }
 .site-header:not(.is-solid) .site-nav .btn:not([data-book]) { --btn-bg: #fff; --btn-fg: var(--navy); }
@@ -232,7 +232,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
   .nav-menu { display: none; }
   .has-menu.is-open .nav-menu { display: block; }
   .nav-menu ul { min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; }
-  .nav-menu a { padding: 10px 12px; font-size: 1.05rem; white-space: normal; }
+  .nav-menu a { padding: 13px 12px; font-size: 1.1rem; white-space: normal; }
   .nav-login, .is-solid .nav-login { padding-left: 0; border-left: 0; }
   .nav-login .nav-link { gap: 10px; }
   .nav-person { width: 20px; height: 20px; }
@@ -279,6 +279,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .rotator-word.is-current { transform: none; opacity: 1; }
 .rotator-word.is-leaving { transform: translateY(-105%); opacity: 0; }
 .hero-cta { margin-top: clamp(30px, 4vw, 44px); animation: rise 1.2s 0.24s var(--ease) both; }
+.hero-note { margin-top: 14px; font-size: 0.95rem; color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 14px rgba(0, 30, 70, 0.55); }
 .scroll-cue {
   position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
   width: 26px; height: 42px; border: 1.5px solid rgba(255, 255, 255, 0.75); border-radius: 14px;
@@ -286,6 +287,21 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 }
 .scroll-cue::after { content: ""; position: absolute; left: 50%; top: 9px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: cue 2.2s var(--ease-in-out) infinite; }
 .scroll-cue:hover { opacity: 1; }
+/* Pause / play buttons: the hero video and the airline logo strip (shown by site.js once there's something moving) */
+.pause-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border-radius: 50%;
+  background: transparent; border: 1.5px solid rgba(0, 75, 141, 0.35); color: var(--navy); cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+.pause-btn[hidden] { display: none; }
+.pause-btn:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pb-icon { width: 14px; height: 14px; fill: currentColor; }
+.pb-play, .pause-btn.is-paused .pb-pause { display: none; }
+.pause-btn.is-paused .pb-play { display: inline; }
+.pause-btn-light { border-color: rgba(255, 255, 255, 0.75); color: #fff; background: rgba(4, 30, 60, 0.18); }
+.pause-btn-light:hover { background: rgba(255, 255, 255, 0.95); border-color: #fff; color: var(--navy); }
+.pause-btn-light:focus-visible { outline-color: #fff; }
+.hero-pause { position: absolute; right: var(--gutter); bottom: 27px; }
 @keyframes cue { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 
@@ -294,7 +310,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .airlines .section-head { margin-bottom: clamp(30px, 4vw, 48px); }
 .marquee {
   position: relative; overflow: hidden;
-  /* Just a moving strip: taps, clicks and hovers do nothing and never pause it. */
+  /* Taps do nothing (phones scroll past it). With a mouse, hovering pauses both rows; the button under it pauses them anywhere. */
   pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
 .marquee-track { display: flex; width: max-content; animation: marquee var(--mq-dur, 68s) linear infinite; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
@@ -314,6 +330,13 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .marquee { max-width: 1440px; margin-left: auto; margin-right: auto; }
 @media (max-width: 639px) { .marquee-track { animation-duration: var(--mq-dur, 90.7s); } } /* phones: a quarter slower (site.js sets the exact time) */
 .mq-wait .marquee-track { animation-play-state: paused; } /* held at the start (Delta first) until the strip is in view */
+.airlines.is-paused .marquee-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .marquee { pointer-events: auto; }
+  .airlines:has(.marquee:hover) .marquee-track { animation-play-state: paused; }
+}
+.airlines-foot { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: clamp(26px, 3vw, 36px); }
+.airlines-foot + .disclaimer { margin-top: clamp(18px, 2vw, 24px); }
 .disclaimer { margin-top: clamp(26px, 3vw, 36px); font-size: 0.86rem; font-style: italic; color: rgba(11, 42, 74, 0.68); padding: 0 var(--gutter); }
 
 /* ---------- Who we serve: flip tiles ---------- */
@@ -493,6 +516,14 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .cta h2::after { content: ""; display: block; width: 56px; height: 3px; margin: 22px auto 0; border-radius: 2px; background: var(--gold); }
 .cta p { max-width: 34em; margin: 20px auto 0; font-size: 1.15rem; color: rgba(255, 255, 255, 0.86); }
 .cta .btn { margin-top: 40px; }
+/* What to expect: three short steps between the heading and the booking button */
+.cta .cta-steps-label { margin: 34px auto 0; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.cta-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); max-width: 960px; margin: 22px auto 0; padding: 0; list-style: none; text-align: left; counter-reset: none; }
+.cta-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); }
+.cta-n { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--font-head); font-weight: 600; font-size: 0.95rem; }
+.cta .cta-steps p { max-width: none; margin: 0; font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
+.cta-steps strong { display: block; margin-bottom: 4px; color: #fff; font-family: var(--font-head); font-weight: 600; font-size: 1.02rem; line-height: 1.35; }
+@media (max-width: 760px) { .cta-steps { grid-template-columns: 1fr; max-width: 30em; } }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--deep); color: rgba(255, 255, 255, 0.72); padding: clamp(56px, 7vw, 84px) 0 0; font-size: 0.94rem; }
@@ -1598,6 +1629,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
   .marquee-list { flex-wrap: wrap; justify-content: center; padding: 0 var(--gutter); row-gap: 20px; }
   .marquee::before, .marquee::after { display: none; }
   .hero-media video { display: none; }
+  .hero-pause, .mq-pause { display: none; }
   .wing-bar, .wingmark path { clip-path: none; }
   .wing-label { opacity: 1; }
   .cta-clouds span { animation: none; }

@@ -10,7 +10,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 python3 -I _build/checks/hf_consistency.py .
 python3 -I _build/checks/linkcheck.py . | grep -i broken
-pages=$(find . -name index.html -not -path './_*' -not -path './node_modules/*' | sed 's#^\./##; s#index\.html$##' | sort)
+pages=$(find . -name index.html -not -path './_*' -not -path './node_modules/*' | sed 's#^\./##; s#index\.html$##; s#^$#./#' | sort)  # the home page is ./
 python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
 server=$!
 trap 'kill $server' EXIT

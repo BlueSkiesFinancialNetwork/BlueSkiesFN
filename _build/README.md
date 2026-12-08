@@ -51,6 +51,11 @@ These flags from step 3 are expected, because their sizes were chosen on purpose
 - Two small tap targets on Pricing: the "Learn more" link to the Copilot page and the asterisk that jumps to the
   note on alternative investments.
 
+And this one from step 4:
+
+- Contrast on the home page: the big outlined numbers 01, 02 and 03 beside "The Blue Skies 3 C's". They are
+  decoration, hidden from screen readers; the list already numbers the three C's.
+
 ## Publishing
 
 Folders starting with `_` (`_build`, `_plan`, `_source`) are working files, not part of the website. Leave them out

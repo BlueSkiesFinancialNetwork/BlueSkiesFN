@@ -68,8 +68,9 @@ FOCUS = [('coins', 'Your 401(k)',
           'SkyWest first officers often upgrade in about a year and a half. A captain&rsquo;s raise is the time to '
           'lift your savings, before the bigger paycheck becomes the new normal.'),
          ('climb', 'Your next airline',
-          'SkyWest captains can get guaranteed interviews with Delta and Alaska after two years, and United has its '
-          'own program. If you move on, we plan the jump: your 401(k), vesting and the change in pay.'),
+          'SkyWest captains can get guaranteed interviews with <a href="../delta/">Delta</a> and '
+          '<a href="../alaska/">Alaska</a> after two years, and <a href="../united/">United</a> has its own program. '
+          'If you move on, we plan the jump: your 401(k), vesting and the change in pay.'),
          ('horizon', 'Retirement at 65',
           'Your last trip has a date. We plan back from it, wherever you fly by then: Roth conversions, Social '
           'Security and which account to draw from first.'),

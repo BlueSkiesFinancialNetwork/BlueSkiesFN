@@ -159,7 +159,7 @@ page = (
       <div class="wrap">
         <header class="section-head center reveal">
           {WING}
-          <p class="eyebrow">Find your airline</p>
+          <p class="eyebrow">Airlines &amp; flight schools</p>
           <h2 id="air-title">Pilots we serve fly for.</h2>
         </header>
         <ul class="air-grid">{airline_cards()}

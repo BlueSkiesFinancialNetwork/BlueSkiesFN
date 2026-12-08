@@ -51,7 +51,7 @@ NAV = [
         ('captain/', 'Captains'),
         ('first-officer/', 'First Officers'),
         ('cadet/', 'Cadets'),
-        ('who-we-serve/#airlines', 'Find your airline'),
+        ('who-we-serve/#airlines', 'Airlines &amp; Flight Schools'),
     ]),
     ('services', 'Services', 'services/', [
         ('services/#planning', 'Financial Planning'),
@@ -193,7 +193,12 @@ def cta(rel):
         <div class="reveal">
           <img class="cta-logo" src="{rel}assets/brand/logo-white.svg" alt="Blue Skies Financial Network" width="260" height="60" loading="lazy">
           <h2 id="cta-title">Let's plan your next leg.</h2>
-          <p>Tell me where you are in your career and where you want to go. If we're a fit, we'll build the plan together.</p>
+          <p class="cta-steps-label" id="cta-steps-label">What to expect</p>
+          <ol class="cta-steps" aria-labelledby="cta-steps-label">
+            <li><span class="cta-n" aria-hidden="true">1</span><p><strong>Book your free 15-minute consultation.</strong> Pick a time that fits around your trips.</p></li>
+            <li><span class="cta-n" aria-hidden="true">2</span><p><strong>Tell me where you are.</strong> Your seat, your airline and where you want to go next.</p></li>
+            <li><span class="cta-n" aria-hidden="true">3</span><p><strong>If we're a fit, we build your plan together.</strong> No pressure either way.</p></li>
+          </ol>
           <a class="btn btn-light btn-lg" href="#book" data-book>See if you're a fit. <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </div>
       </div>

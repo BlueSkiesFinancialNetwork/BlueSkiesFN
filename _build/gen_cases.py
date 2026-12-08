@@ -113,7 +113,7 @@ def more(c):
             {picture(o['photo'], '', 1400, 930, o['pos'])}
             <div class="case-body">
               <p class="case-label">Illustrative example</p>
-              <h3>Case Story {o['n']}: <span class="case-seat">{o['seat']}</span></h3>
+              <h3>{o['first']}&rsquo;s Story: <span class="case-seat">{o['seat']}</span></h3>
               <p class="cs-more-p">Meet {o['first']}. {o['intro']}</p>
               <a class="btn btn-light btn-small" href="{REL}{o['path']}">Read {o['first']}&rsquo;s story {ARROW}</a>
             </div>
@@ -135,7 +135,7 @@ def more(c):
 
 def page(c):
     t = TIER[c['key']]
-    title = f'Case Story {c["n"]}: {c["seat"]} | Blue Skies'
+    title = f'{c["first"]}’s Story: {c["seat"]} | Blue Skies'
     desc = f'Meet {c["first"]}. {c["intro"]} An illustrative example from Blue Skies Financial Network.'
     return (
         head(REL, title, desc.replace('&rsquo;', '’'))
@@ -145,7 +145,7 @@ def page(c):
     <!-- 1. Landing -->
     <section class="page-hero svc-hero sp-hero cs-hero" aria-labelledby="page-title">
       <div class="wrap">
-        <p class="eyebrow">Case story {c['n']}&nbsp;&middot; {c['seat'].replace(' ', '&nbsp;')}</p>
+        <p class="eyebrow">{c['first']}&#39;s Story: {c['seat'].replace(' ', '&nbsp;')}</p>
         <h1 id="page-title">Meet {c['first']}.</h1>
         <p class="svc-intro">{c['intro']}</p>
         <div class="cs-tag"><span class="case-label">Illustrative example</span></div>
