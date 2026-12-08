@@ -45,7 +45,8 @@
   }
 
   // Free Reviews page: a tab for each review, each with its own booking box. A review's "Book this review" button
-  // picks its tab on the way down. Without JS, all three boxes simply show, one after another.
+  // picks its tab on the way down; a seat page's button picks it on arrival. Without JS, all three boxes simply show,
+  // one after another.
   var rvTabs = [].slice.call(document.querySelectorAll('[data-rv-tab]'));
   function pickReview(key, focus) {
     rvTabs.forEach(function (t) {
@@ -60,7 +61,10 @@
     });
   }
   if (rvTabs.length) {
-    pickReview(rvTabs[0].getAttribute('data-rv-tab'));
+    // A seat page's "Book your free … review" button lands here as ?review=<key>#book: open that review's tab.
+    var keys = rvTabs.map(function (t) { return t.getAttribute('data-rv-tab'); });
+    var asked = (/[?&]review=([\w-]+)/.exec(location.search) || [])[1];
+    pickReview(keys.indexOf(asked) >= 0 ? asked : keys[0]);
     rvTabs.forEach(function (t, i) {
       t.addEventListener('click', function () { pickReview(t.getAttribute('data-rv-tab')); });
       t.addEventListener('keydown', function (e) {

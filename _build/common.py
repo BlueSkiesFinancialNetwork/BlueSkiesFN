@@ -31,7 +31,8 @@ CALENDLY = ''
 #   cadet    Your flight school or program; where you are in training; about how much you owe (ranges); interest rates,
 #            if you know them; when payments start
 #   fo       Your airline; your date of hire; how much of your pay goes into your 401(k); anything you'd like to check
-#   captain  Your airline; your age; about how much you've saved for retirement (ranges); what you'd like to check
+#   captain  Your airline; about how much you have invested, and where: 401(k), IRAs, other accounts (ranges); what
+#            you'd like to check
 REVIEW_CALENDLY = {'cadet': '', 'fo': '', 'captain': ''}
 COPILOT_DOWNLOAD = 'https://www.copilot.money/download'
 # Small arrow after a link that opens another company's site in a new tab

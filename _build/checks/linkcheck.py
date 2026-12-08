@@ -22,7 +22,7 @@ for f in sorted(glob.glob('**/index.html', recursive=True)):
             continue
         if href.startswith(('mailto:', '#', 'data:')):
             continue
-        path = href.split('#')[0]
+        path = href.split('#')[0].split('?')[0]  # a query (?review=) is read by site.js, not the server
         if not path:
             continue
         t = os.path.normpath(os.path.join(base, path))

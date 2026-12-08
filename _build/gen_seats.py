@@ -49,6 +49,7 @@ LABELS = {row[0]: P.cells_of(row) for g in P.GROUPS for row in g['rows']}
 TIER = {t['key']: t for t in P.TIERS}
 IDX = {'cadet': 0, 'fo': 1, 'captain': 2}
 from cases_data import CASES  # noqa: E402
+from reviews_data import REVIEWS  # noqa: E402
 CASE = {c['key']: c for c in CASES}
 
 
@@ -308,7 +309,7 @@ def approach_strip(s):
     steps = [('Preflight.', 'Understand where you want to go.', 'After the 30-minute mutual fit call, we start with you: your goals, your '
               'Financial Purpose Statement and the life you want around you.'),
              ('Flight Check.', 'Understand where you are.', 'Pay, debt, savings, benefits, insurance and your airline&rsquo;s retirement plans.'),
-             ('Flight Plan.', 'Determine how you&rsquo;ll get there.', 'Your One-Page Financial Flight Plan, with a reason behind every step.'),
+             ('Flight Plan.', 'Determine how you&rsquo;ll get there.', 'Your Blue Skies One-Page Financial Flight Plan, with a reason behind every step.'),
              ('In Flight.', 'Stay on course along the way.', f'{updates.split()[0]} proactive plan updates a year in the {s["name"]} seat, adjusted as life changes.')]
     lis = ''.join(f'<li class="sp-step reveal" style="--d:{k * 0.1:.1f}s"><span class="cm-num">0{k + 1}</span>'
                   f'<h3>{a}</h3><p class="sp-step-sub">{b}</p><p>{c}</p></li>' for k, (a, b, c) in enumerate(steps))
@@ -337,6 +338,9 @@ def seat_page(s):
     i = IDX[s['key']]
     plus = f'<p class="sp-also-plus">Plus everything in {P.TIERS[i - 1]["name"]}.</p>' if i else ''
     asks = ''.join(f'<li>&ldquo;{q}&rdquo;</li>' for q in s['asks'])
+    # The seat's free review (reviews_data.py), offered right under the questions it answers. The button opens
+    # that review's booking tab on the Free Reviews page (site.js reads ?review=).
+    rv = next(r for r in REVIEWS if r['key'] == s['key'])
     others = ''.join(seat_card(o, k) for k, o in enumerate(x for x in SEATS if x is not s))
     return (
         head(REL, f'{s["title"]} | Blue Skies',
@@ -366,9 +370,13 @@ def seat_page(s):
           <p class="eyebrow">Where you are</p>
           <h2 id="sp-where-title">{s['where_h']}</h2>
           {''.join(f'<p>{p}</p>' for p in s['where'])}
-          <div class="sp-asks">
+          <div class="sp-asks sp-review">
+            <p class="sp-rv-tag">Free review</p>
+            <h3 class="sp-rv-name">{rv['name']}</h3>
+            <p class="sp-rv-desc">{rv['short']}</p>
             <p class="sp-asks-head">Sound familiar?</p>
             <ul>{asks}</ul>
+            <a class="btn sp-rv-btn" href="{REL}free-reviews/?review={rv['key']}#book" data-book>{rv['btn']} {ARROW}</a>
           </div>
         </div>
       </div>

@@ -1406,6 +1406,13 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .sp-asks ul { list-style: none; margin: 0; padding: 0; }
 .sp-asks li { padding: 10px 0; font-family: var(--font-head); font-weight: 500; color: var(--navy); line-height: 1.4; }
 .sp-asks li + li { border-top: 1px dashed var(--line); }
+/* The seat's free review, in the same box: its name and one line, then the questions, then the button */
+.sp-rv-tag { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); }
+.sp-rv-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.sp-rv-name { margin-top: 6px; font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.45rem); line-height: 1.2; text-wrap: balance; }
+.sp-rv-desc { margin-top: 6px; color: var(--night); line-height: 1.5; text-wrap: pretty; }
+.sp-review .sp-asks-head { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.sp-rv-btn { margin-top: 16px; }
 
 .sp-focus { background: #fff; }
 .sp-fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.4vw, 30px); list-style: none; margin: 0; padding: 0; }
@@ -1616,6 +1623,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 @media (max-width: 600px) {
   .sp-fgrid, .sp-steps { grid-template-columns: 1fr; }
   .sp-asks { padding: 18px 20px; }
+  .sp-rv-btn { width: 100%; justify-content: center; padding-inline: 1em; text-align: center; text-wrap: balance; font-size: clamp(0.84rem, 0.6rem + 1.1vw, 0.95rem); }
   .sp-pass-facts { gap: 14px; }
   .wb-ledger li { flex-wrap: wrap; justify-content: space-between; row-gap: 4px; }
   .wb-led-dots { display: none; }
