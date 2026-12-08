@@ -346,7 +346,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 /* The back sits in the flow, so a card grows to fit its back's text; the cards in a row share the tallest height. */
 /* An even turn (edge-on about a third of the way in), not a fast-start one that snaps over in a tenth of a second and then drifts. will-change keeps the
    card on its own layer before the first click, so the turn does not stall while the browser sets that layer up. */
-.tile-inner { position: relative; display: grid; min-height: clamp(440px, 46vw, 560px); transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.4, 0.1, 0.2, 1); will-change: transform; }
+.tile-inner { position: relative; display: grid; min-height: clamp(540px, 50vw, 680px); transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.4, 0.1, 0.2, 1); will-change: transform; }
 .tile.is-flipped .tile-inner { transform: rotateY(180deg); }
 .tile-face {
   position: absolute; inset: 0; border-radius: var(--radius); overflow: hidden;
@@ -380,7 +380,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 /* The wing rides just above the seat name, so the two move together. A card with room to spare brings the name (and its
    wing) down: the spare room is shared between above the name and above the planning button (both auto margins), and
    the Photo button's bottom margin keeps the wing clear of it on a card with no room to spare. */
-.tile-back .tile-close { margin-bottom: 56px; }
+.tile-back .tile-close { margin-bottom: 72px; }
 .tile-back .tile-name::before { content: ""; position: absolute; right: calc(-70px - var(--tile-pad)); top: -92px; width: 300px; height: 130px; background: url("brand/wings.svg") center / contain no-repeat; opacity: 0.16; filter: brightness(3); pointer-events: none; }
 .tile-back .tile-name { margin-top: auto; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.8rem); }
 /* Back: the seat's planning, its free review, then the way to the seat's page (the whole back is that link) */
@@ -410,7 +410,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 }
 @media (max-width: 900px) {
   .tiles { grid-template-columns: 1fr; }
-  .tile-inner { min-height: 460px; }
+  .tile-inner { min-height: 500px; }
 }
 
 /* ---------- 3 C's ---------- */
@@ -664,13 +664,9 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .hub { position: relative; z-index: 2; margin-top: calc(clamp(130px, 13vw, 180px) * -1); padding-bottom: clamp(24px, 3vw, 40px); }
 .hub-wrap { max-width: calc(1320px + var(--gutter) * 2); }
 .hub-panel .tiles { gap: clamp(16px, 2vw, 28px); }
-/* Who We Serve: the same turning seat cards as the home page, taller, with bigger names */
-.hub-panel .tile-inner { min-height: clamp(540px, 50vw, 680px); }
+/* Who We Serve: the same turning seat cards as the home page (same height), with bigger names */
 .hub-panel .tile-front .tile-name { font-size: clamp(2.1rem, 1.5rem + 1.6vw, 2.9rem); }
 .hub-panel .tile-problem { font-size: 1.12rem; }
-@media (max-width: 900px) {
-  .hub-panel .tile-inner { min-height: 500px; }
-}
 
 /* Tiles sit on one soft blue panel */
 .hub-panel {
