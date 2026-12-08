@@ -342,17 +342,19 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 /* ---------- Who we serve: flip tiles ---------- */
 .serve { padding: clamp(40px, 5vw, 80px) 0 var(--section); background: linear-gradient(to bottom, var(--cream), #eef6fd); }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 26px); }
-.tile { display: grid; perspective: 1600px; }
+.tile { display: grid; perspective: 2000px; }
 /* The back sits in the flow, so a card grows to fit its back's text; the cards in a row share the tallest height. */
-.tile-inner { position: relative; display: grid; min-height: clamp(440px, 46vw, 560px); transform-style: preserve-3d; transition: transform 0.9s var(--ease); }
+/* An even turn (edge-on about a third of the way in), not a fast-start one that snaps over in a tenth of a second and then drifts. will-change keeps the
+   card on its own layer before the first click, so the turn does not stall while the browser sets that layer up. */
+.tile-inner { position: relative; display: grid; min-height: clamp(440px, 46vw, 560px); transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.4, 0.1, 0.2, 1); will-change: transform; }
 .tile.is-flipped .tile-inner { transform: rotateY(180deg); }
 .tile-face {
   position: absolute; inset: 0; border-radius: var(--radius); overflow: hidden;
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
-.tile-front { display: block; width: 100%; padding: 0; border: 0; cursor: pointer; text-align: left; background: var(--night); box-shadow: var(--shadow); }
+.tile-front { display: block; width: 100%; padding: 0; border: 0; cursor: pointer; text-align: left; background: var(--night); box-shadow: var(--shadow); transform: rotateY(0deg); } /* a 3D transform of its own, so Safari hides its back reliably */
 .tile-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.6s var(--ease); }
-.tile-front:hover img, .tile-front:focus-visible img { transform: scale(1.1); }
+.tile-front:hover img, .tile-front:focus-visible img, .tile.is-flipped .tile-front img { transform: scale(1.1); } /* held while turned, so the photo does not shrink back mid-turn */
 .tile-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(4, 24, 48, 0.92) 0%, rgba(4, 24, 48, 0.55) 45%, rgba(4, 24, 48, 0.18) 100%); transition: background-color 0.6s; }
 .tile-text { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(24px, 2.6vw, 34px); color: #fff; }
 .tile-num { display: block; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; color: var(--sky); margin-bottom: 10px; }
@@ -364,7 +366,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .tile-free-name { font-family: var(--font-head); font-weight: 600; font-size: 1.08rem; line-height: 1.3; color: #fff; }
 .tile-hint { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); }
 .tile-hint svg { width: 14px; height: 14px; transition: transform 0.6s var(--ease); }
-.tile-front:hover .tile-hint svg, .tile-front:focus-visible .tile-hint svg { transform: rotate(180deg); }
+.tile-front:hover .tile-hint svg, .tile-front:focus-visible .tile-hint svg, .tile.is-flipped .tile-hint svg { transform: rotate(180deg); }
 .hint-tap { display: none; }
 .tile-back {
   position: relative; inset: auto; transform: rotateY(180deg);
@@ -373,8 +375,9 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
   background: linear-gradient(160deg, var(--steel), var(--navy) 70%);
   color: #fff; box-shadow: var(--shadow);
 }
-.tile-back::before { content: ""; position: absolute; right: -70px; top: 9%; width: 300px; height: 130px; background: url("brand/wings.svg") center / contain no-repeat; opacity: 0.16; filter: brightness(3); pointer-events: none; }
-.tile-back .tile-name { font-size: clamp(2rem, 1.5rem + 1.4vw, 2.8rem); }
+/* The wing sits just under the Photo button; the words start below it (the name's top margin). */
+.tile-back::before { content: ""; position: absolute; right: -70px; top: clamp(26px, 3vw, 38px); width: 300px; height: 130px; background: url("brand/wings.svg") center / contain no-repeat; opacity: 0.16; filter: brightness(3); pointer-events: none; }
+.tile-back .tile-name { margin-top: 54px; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.8rem); }
 /* Back: the seat's planning, its free review, then the way to the seat's page (the whole back is that link) */
 .tile-back .tile-name, .tile-back-text, .tile-back-free { position: relative; }
 .tile-back-text { margin-top: 12px; color: rgba(255, 255, 255, 0.9); line-height: 1.55; text-wrap: pretty; }
