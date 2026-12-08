@@ -18,8 +18,9 @@ page = (
     + header(REL)
     + f'''
   <main id="main">
-    <!-- NEEDS TREVOR: the privacy policy text, from compliance. It should cover the website and newsletter signup as
-         well as the privacy notice the firm gives clients. Replace this placeholder with the full page. -->
+    <!-- NEEDS TREVOR: the privacy policy text, from compliance. It should cover the website, its visitor stats
+         (Plausible: no cookies, no personal data) and newsletter signup, as well as the privacy notice the firm gives
+         clients. Replace this placeholder with the full page. -->
     <section class="page-hero" aria-labelledby="page-title">
       <div class="wrap">
         <h1 id="page-title" class="hero-static">Privacy policy</h1>

@@ -16,6 +16,22 @@
     });
   }
 
+  /* ---------- Visitor stats: count the actions that matter ---------- */
+  // Only when the stats script is on the page (ANALYTICS in _build/site_meta.py). Plausible records the page each
+  // action happens on, so it can show which pages lead to a booking.
+  function track(name) {
+    if (typeof window.plausible === 'function') window.plausible(name);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a, button');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (a.hasAttribute('data-book')) track('Book a call');
+    else if (a.hasAttribute('data-client-login')) track('Client login');
+    else if (href.indexOf('mailto:') === 0) track('Email');
+    else if (href.indexOf('tel:') === 0) track('Phone');
+  });
+
   /* ---------- Header: reversed logo over the sky, primary on the page ---------- */
   var header = document.querySelector('[data-header]');
   var heroEl = document.querySelector('.hero, .page-hero');
@@ -734,6 +750,11 @@
 
   /* ---------- Pricing: fee calculator (yearly growth, compared with an advisor charging a percentage of assets) ---------- */
   function initCalc(calc, root) {
+    // Visitor stats: count the first time someone uses the calculator on each page view.
+    var used = false;
+    function countUse() { if (!used) { used = true; track('Fee calculator'); } }
+    calc.addEventListener('input', countUse);
+    calc.addEventListener('click', function (e) { if (e.target.closest('button')) countUse(); });
     var tiers = JSON.parse(calc.getAttribute('data-tiers'));
     var bands = JSON.parse(calc.getAttribute('data-bands'));
     var YEARS = Number(calc.getAttribute('data-years')), GROWTH = Number(calc.getAttribute('data-growth'));
@@ -854,6 +875,7 @@
         return;
       }
       input.removeAttribute('aria-invalid');
+      track('Newsletter signup');
       status.textContent = 'Signups aren’t open yet. Check back soon.';
     });
   });

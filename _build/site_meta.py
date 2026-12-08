@@ -1,4 +1,4 @@
-"""Head tags every page shares (icons, link previews, search basics), plus robots.txt, sitemap.xml and
+"""Head tags every page shares (icons, link previews, search basics, visitor stats), plus robots.txt, sitemap.xml and
 site.webmanifest. Safe to run again and again: it replaces its own block in each page's <head>.
 
 usage: python3 -I site_meta.py <site_root>   (gen_services.py and gen_wws.py also run it after writing pages)
@@ -14,6 +14,12 @@ from html import escape
 # previews get their picture and home-page link, and canonical tags, the sitemap and Google's business details
 # switch on.
 SITE_URL = ''
+
+# NEEDS TREVOR: visitor stats. Paste the script Plausible gives you for the site (Site settings, then Site
+# installation), between the triple quotes, then run _build/build.sh. Empty means no stats script on any page.
+# site.js then also counts these actions as Plausible custom events; add each as a goal in Plausible to see it:
+#   Book a call, Email, Phone, Client login, Newsletter signup, Fee calculator.
+ANALYTICS = """"""
 
 NAME = 'Blue Skies Financial Network'
 # Every page's link preview shows, and sends people to, the home page (Trevor's call).
@@ -59,6 +65,8 @@ def block(rel, url_path, indexable, home):
                    'url': f'{SITE_URL}/', 'logo': f'{SITE_URL}/assets/brand/icon-512.png',
                    'image': f'{SITE_URL}/{PREVIEW_IMAGE}', 'description': PREVIEW_DESC}
             t.append(f'<script type="application/ld+json">{json.dumps(org)}</script>')
+    if ANALYTICS.strip():
+        t.append(ANALYTICS.strip())
     return '\n  '.join([START] + t + [END])
 
 
