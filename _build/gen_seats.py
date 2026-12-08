@@ -214,7 +214,7 @@ SEATS = [
         focus=[
             ('tax', 'Taxes at peak pay.', 'Tax return analysis',
              'We review your tax return and project your taxes twice a year, looking at Roth conversions, '
-             'charitable giving and more.'),
+             'charitable giving and more, to help you keep more of your hard-earned pay.'),
             ('climb', 'Past the 401(k) limit.', 'Mega backdoor Roth',
              'Many captains hit the federal limit on retirement contributions. We look at your airline&rsquo;s '
              'plans, Roth options and taxable investing, and build a plan around all of it.'),
@@ -223,14 +223,14 @@ SEATS = [
              'to draw from first and how to keep taxes low.'),
             ('gem', 'Alternative investments.<a class="sp-fn" href="#fn-alt" aria-label="See the note on alternative investments">*</a>',
              'Real estate & REITs',
-             'Real estate, private equity, private credit and venture capital, when they fit your plan and you '
-             'qualify.'),
+             'Real estate, private equity, private credit and venture capital can add more ways for your money to '
+             'grow, beyond stocks and bonds. We look at them when they fit your plan and you qualify.'),
             ('tree', 'Trusts and legacy.', 'Trust setup & funding',
              'Trusts, powers of attorney and healthcare directives, planned with your estate attorney, who prepares '
-             'the documents.'),
+             'the documents, so your money goes where you want it to go.'),
             ('plane', 'Your own airplane.', 'Aircraft purchase',
              'Thinking about buying an aircraft? We fit it into your plan, from what you can afford to how you pay '
-             'for it.'),
+             'for it, so you can fly on your own terms.'),
         ],
         also=['Early retirement', 'Social Security timing', 'Medicare planning', 'RMD planning',
               'Long-term care insurance', 'Umbrella insurance', 'Powers of attorney', 'Healthcare directives'],

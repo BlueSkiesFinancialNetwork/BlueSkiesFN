@@ -377,12 +377,15 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
   background: linear-gradient(160deg, var(--steel), var(--navy) 70%);
   color: #fff; box-shadow: var(--shadow);
 }
-/* The wing rides just above the seat name, so the two move together. A card with room to spare brings the name (and its
-   wing) down: the spare room is shared between above the name and above the planning button (both auto margins), and
-   the Photo button's bottom margin keeps the wing clear of it on a card with no room to spare. */
-.tile-back .tile-close { margin-bottom: 72px; }
-.tile-back .tile-name::before { content: ""; position: absolute; right: calc(-70px - var(--tile-pad)); top: -92px; width: 300px; height: 130px; background: url("brand/wings.svg") center / contain no-repeat; opacity: 0.16; filter: brightness(3); pointer-events: none; }
-.tile-back .tile-name { margin-top: auto; font-size: clamp(2rem, 1.5rem + 1.4vw, 2.8rem); }
+/* Top to bottom: Photo button, wing, name, words, free review, planning button. The wing is a box of its own between the
+   Photo button and the name, with the wing drawn in its middle (and running off the card's right edge); a card with room
+   to spare shares it evenly between that box and a spacer above the planning button (::after), so the wing always sits
+   halfway between the Photo button and the name. */
+.tile-back .tile-close { order: -1; }
+.tile-back::before { content: ""; flex: 1 1 76px; margin-right: calc(var(--tile-pad) * -1); background: url("brand/wings.svg") right 15px center / 130px 130px no-repeat; opacity: 0.16; filter: brightness(3); pointer-events: none; }
+.tile-back::after { content: ""; order: 1; flex: 1 1 0px; pointer-events: none; }
+.tile-back .tile-link { order: 2; }
+.tile-back .tile-name { font-size: clamp(2rem, 1.5rem + 1.4vw, 2.8rem); }
 /* Back: the seat's planning, its free review, then the way to the seat's page (the whole back is that link) */
 .tile-back .tile-name, .tile-back-text, .tile-back-free { position: relative; }
 .tile-back-text { margin-top: 12px; color: rgba(255, 255, 255, 0.9); line-height: 1.55; text-wrap: pretty; }
@@ -394,7 +397,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 /* One line at every width: the longest label ("First Officer planning", arrow included) is about 11.9em wide, so the
    type shrinks a little on the narrowest three-across cards (to fit 11.9em + 2 x 0.8em), and the side padding grows
    back to 1.6em when there is room. */
-.tile-back .tile-link { margin-top: auto; white-space: nowrap; font-size: min(1em, 7.2cqi); padding-inline: clamp(0.8em, calc(50cqi - 6.1em), 1.6em); }
+.tile-back .tile-link { white-space: nowrap; font-size: min(1em, 7.2cqi); padding-inline: clamp(0.8em, calc(50cqi - 6.1em), 1.6em); }
 .tile-link { display: inline-flex; align-items: center; gap: 0.5em; align-self: flex-start; padding: 0.95em 1.6em; border-radius: 999px; background: #fff; color: var(--navy); font-family: var(--font-head); font-weight: 500; text-decoration: none; transition: background-color 0.3s, box-shadow 0.45s var(--ease); }
 /* The link covers the whole back. No transform on the link itself: that would shrink the cover to the button. */
 .tile-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
