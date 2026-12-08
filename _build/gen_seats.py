@@ -95,8 +95,8 @@ SEATS = [
         photo_alt='A student pilot at the controls of a small training airplane.',
         title='Financial Planning for Cadets',
         h1='Training debt and building hours.',
-        intro='You&rsquo;re investing in a career before it pays. We help you manage training costs, build savings '
-              'on a starting salary, and map the road to the right seat.',
+        intro='You&rsquo;re investing in a career before it pays. We help you manage training costs, build savings, '
+              'and map the road to the right seat.',
         where_h='The most expensive part of the climb comes first.',
         where=['Flight school, ratings and hour building all cost money before the airline paychecks start. The '
                'choices you make now, about how you borrow, what you save and how you build hours, follow you into '

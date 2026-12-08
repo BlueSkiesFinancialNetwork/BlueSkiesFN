@@ -453,6 +453,36 @@
     });
   });
 
+  /* ---------- Seat cards: titles line up (home page and Who We Serve) ---------- */
+  // Side by side, each part under a card's title (its one-line problem, its text, its button) takes the height of the
+  // tallest card's, so a line that wraps in one card never pushes its title out of line with the others. (A title
+  // that wraps itself just starts higher.) The home cards' text only counts where it always shows (touch screens);
+  // with a mouse it opens on hover, one card at a time.
+  var touchOnly = window.matchMedia('(hover: none)');
+  var evenSets = [['.serve .tile-front', [['.tile-problem'], ['.tile-blurb > span', true]]],
+                  ['.hub-tiles .hub-tile', [['.tile-problem'], ['.hub-blurb'], ['.hub-go']]]];
+  function evenCards() {
+    evenSets.forEach(function (set) {
+      var cards = [].slice.call(document.querySelectorAll(set[0]));
+      if (cards.length < 2) return;
+      var sideBySide = cards[1].getBoundingClientRect().left > cards[0].getBoundingClientRect().left + 10;
+      set[1].forEach(function (part) {
+        var els = cards.map(function (c) { return c.querySelector(part[0]); }).filter(Boolean);
+        els.forEach(function (el) { el.style.minHeight = ''; });
+        if (!sideBySide || (part[1] && !touchOnly.matches)) return;
+        var tallest = Math.max.apply(null, els.map(function (el) { return el.getBoundingClientRect().height; }));
+        els.forEach(function (el) { el.style.minHeight = tallest + 'px'; });
+      });
+    });
+  }
+  if (document.querySelector('.serve .tile-front, .hub-tiles')) {
+    evenCards();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(evenCards);
+    var evenTimer;
+    window.addEventListener('resize', function () { clearTimeout(evenTimer); evenTimer = setTimeout(evenCards, 120); });
+    if (touchOnly.addEventListener) touchOnly.addEventListener('change', evenCards);
+  }
+
   /* ---------- Approach: wing lines draw as each step reaches mid-screen ---------- */
   var steps = document.querySelector('[data-steps]');
   var stepEls = steps ? Array.prototype.slice.call(steps.querySelectorAll('.step')) : [];

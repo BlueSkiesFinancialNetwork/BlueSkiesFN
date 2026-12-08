@@ -28,7 +28,7 @@ AIRLINES = [
 
 TILES = [
     ('cadet', 'Cadet', 'tile-cadet', 'Training debt and building hours.',
-     "You're investing in a career before it pays. We help you manage training costs, build savings on a starting salary, and map the road to the right seat."),
+     "You're investing in a career before it pays. We help you manage training costs, build savings, and map the road to the right seat."),
     ('first-officer', 'First Officer', 'tile-fo', 'Your pay just jumped. Now what?',
      'Income climbs fast, and so do taxes, commuting costs, and lifestyle creep. We help you turn every raise and profit-sharing check into a plan.'),
     ('captain', 'Captain', 'tile-captain', 'Peak earnings, bigger decisions.',
