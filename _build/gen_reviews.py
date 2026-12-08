@@ -26,26 +26,8 @@ PAGE_IC = SVG.format('<path d="M14 3.6H7.6a2 2 0 0 0-2 2v12.8a2 2 0 0 0 2 2h8.8a
                      '<path d="M9 12.4h6M9 15.6h4"/>')
 BARS = {t['key']: t['bars'] for t in P.TIERS}
 
-# Seat order: Captain, First Officer, Cadet (Trevor's call, as in the menu and the booking questions).
+# Seat order: Cadet, First Officer, Captain, the way a career climbs (Trevor's call). The first is the open tab.
 REVIEWS = [
-    dict(key='captain', anchor='captain', seat='Captain', plural='Captains', path='captain/', photo='tile-captain',
-         name='Retirement at 65 Check', q='Am I on track to retire at 65?',
-         look=['Your 401(k), your airline&rsquo;s other retirement plans and your savings outside them',
-               'What you&rsquo;re on track to have at 65, next to what you&rsquo;ll need',
-               'How your investments are spread out, and what they cost you in fees',
-               'Taxes now, and which accounts to draw from first after 65'],
-         get='A one-page check of where you stand for 65, and the gaps to close.',
-         desc='I&rsquo;ll look at your savings, investments and taxes against your retirement date, put it on one '
-              'page and walk you through it.'),
-    dict(key='fo', anchor='first-officer', seat='First Officer', plural='First Officers', path='first-officer/',
-         photo='tile-fo', name='Benefits Review', q='Am I using everything my airline gives me?',
-         look=['Your 401(k): how much to put in, and Roth or pre-tax',
-               'What your airline adds, and where profit-sharing checks should go',
-               'Disability and loss-of-license coverage, in case you lose your medical',
-               'Your health plan, HSA and life insurance choices'],
-         get='A one-page summary of your benefits: what to keep, what to change and what&rsquo;s missing.',
-         desc='I&rsquo;ll look at your 401(k), your coverage and the rest of your benefits, put it on one page and '
-              'walk you through it.'),
     dict(key='cadet', anchor='cadet', seat='Cadet', plural='Cadets', path='cadet/', photo='tile-cadet',
          name='Flight Training Loan Review', q='How do I pay off my training loans and still save?',
          look=['Every loan: what you owe, the interest rate and when payments start',
@@ -55,6 +37,24 @@ REVIEWS = [
          get='A one-page payoff plan, with a target date for every loan.',
          desc='I&rsquo;ll look at every loan and the pay ahead of you, build a payoff plan on one page and walk you '
               'through it.'),
+    dict(key='fo', anchor='first-officer', seat='First Officer', plural='First Officers', path='first-officer/',
+         photo='tile-fo', name='Benefits Review', q='Am I using everything my airline gives me?',
+         look=['Your 401(k): how much to put in, and Roth or pre-tax',
+               'What your airline adds, and where profit-sharing checks should go',
+               'Disability and loss-of-license coverage, in case you lose your medical',
+               'Your health plan, HSA and life insurance choices'],
+         get='A one-page summary of your benefits: what to keep, what to change and what&rsquo;s missing.',
+         desc='I&rsquo;ll look at your 401(k), your coverage and the rest of your benefits, put it on one page and '
+              'walk you through it.'),
+    dict(key='captain', anchor='captain', seat='Captain', plural='Captains', path='captain/', photo='tile-captain',
+         name='Retirement at 65 Check', q='Am I on track to retire at 65?',
+         look=['Your 401(k), your airline&rsquo;s other retirement plans and your savings outside them',
+               'What you&rsquo;re on track to have at 65, next to what you&rsquo;ll need',
+               'How your investments are spread out, and what they cost you in fees',
+               'Taxes now, and which accounts to draw from first after 65'],
+         get='A one-page check of where you stand for 65, and the gaps to close.',
+         desc='I&rsquo;ll look at your savings, investments and taxes against your retirement date, put it on one '
+              'page and walk you through it.'),
 ]
 assert set(REVIEW_CALENDLY) == {r['key'] for r in REVIEWS}
 

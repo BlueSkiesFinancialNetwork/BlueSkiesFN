@@ -28,11 +28,11 @@ CALENDLY = ''
 # each. Calendly's free plan allows one event type, so these need the Standard plan. While a link is empty, that
 # review's booking box says "opens soon" and offers email instead. Suggested questions for each event, after name and
 # email (ask for ballpark figures only, never account numbers or statements):
-#   captain  Your airline; your age; about how much you've saved for retirement (ranges); what you'd like to check
-#   fo       Your airline; your date of hire; how much of your pay goes into your 401(k); anything you'd like to check
 #   cadet    Your flight school or program; where you are in training; about how much you owe (ranges); interest rates,
 #            if you know them; when payments start
-REVIEW_CALENDLY = {'captain': '', 'fo': '', 'cadet': ''}
+#   fo       Your airline; your date of hire; how much of your pay goes into your 401(k); anything you'd like to check
+#   captain  Your airline; your age; about how much you've saved for retirement (ranges); what you'd like to check
+REVIEW_CALENDLY = {'cadet': '', 'fo': '', 'captain': ''}
 COPILOT_DOWNLOAD = 'https://www.copilot.money/download'
 # Small arrow after a link that opens another company's site in a new tab
 EXT = ('<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false">'

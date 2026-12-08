@@ -147,8 +147,8 @@ SEATS = [
         photo_alt='A first officer at the controls of an airliner above the clouds.',
         title='Financial Planning for First Officers',
         h1='Your pay just jumped. Now what?',
-        intro='Income climbs fast, and so do taxes, commuting costs, and lifestyle creep. We help you turn the raise '
-              'into a plan.',
+        intro='Income climbs fast, and so do taxes, commuting costs, and lifestyle creep. We help you turn every raise '
+              'and profit-sharing check into a plan.',
         where_h='More money, more moving parts.',
         where=['As a first officer, a lot changes at once: bigger paychecks, profit-sharing checks, a new base, a '
                'commute, new benefits and a retirement plan worth understanding.',
