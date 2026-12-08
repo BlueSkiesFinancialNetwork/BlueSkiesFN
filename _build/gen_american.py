@@ -108,7 +108,7 @@ airline.build(ROOT, dict(
           'none); the cash balance plan is opt-in every three years (the current choice covers 2026-2028), invested'
           ' by a manager the plan picks, with a guarantee of at least what went in. The 2027 contract date is from '
           '360 Aviation Advisors; the A Fund freeze (2012) and the B Fund from Allworth.',
-    glance=GLANCE, photo='case-cadet',
-    alt='A flight bag, headset and logbook on a desk by a sunny window.',
+    glance=GLANCE, photo='walkaround',
+    alt='A pilot in a safety vest checking an airliner&rsquo;s nose gear on a wet ramp at dawn.',
     where_h2='Strong benefits.<br> A&nbsp;lot of moving&nbsp;parts.', where=WHERE,
     asks=ASKS, focus=FOCUS, faq=FAQ))

@@ -27,7 +27,10 @@ ICONS.update({  # the same drawings as the seat pages (gen_seats.py)
 
 # Photos the "where you are" block can use, with their real sizes (the slot crops them to 4:5).
 PHOTOS = {'case-fo': (1400, 930), 'case-captain': (1400, 930), 'case-cadet': (1400, 930),
-          'tile-cadet': (900, 1206), 'tile-fo': (900, 1206), 'tile-captain': (900, 1206)}
+          'tile-cadet': (900, 1206), 'tile-fo': (900, 1206), 'tile-captain': (900, 1206),
+          # one photo per airline page, cropped to 4:5 for this slot
+          'crew-walk': (1120, 1400), 'gate-dawn': (1120, 1400), 'walkaround': (1120, 1400),
+          'cockpit-night': (1120, 1400), 'takeoff-roll': (1120, 1400), 'approach-mountains': (1120, 1400)}
 
 # The seats a pilot moves through; text from the seat pages (gen_seats.py). Airline pages show fo and captain.
 SEATS = {'cadet': ('cadet/', 'tile-cadet', 'cadet', 'Cadets', 'Training debt and building hours.', 'Cadet'),

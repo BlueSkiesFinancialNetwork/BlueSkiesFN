@@ -125,7 +125,7 @@ airline.build(ROOT, dict(
           'documents, so the page mentions Roth but not the mega-backdoor Roth. The stock purchase plan exists '
           '(updated May 2026); its discount is unconfirmed. Performance-Based Pay, the spill, ALPA&rsquo;s '
           'Prudential plan and Harvey Watt are from ILS Financial.',
-    glance=GLANCE, photo='case-fo',
-    alt='A pilot in uniform walking through an airport terminal with a rolling bag, an airliner parked outside.',
+    glance=GLANCE, photo='takeoff-roll',
+    alt='A captain&rsquo;s hand on the throttles as the airliner rolls down a runway toward snowy mountains.',
     where_h2='A merger in motion.<br> A&nbsp;lot of moving&nbsp;parts.', where=WHERE,
     asks=ASKS, focus=FOCUS, faq=FAQ))

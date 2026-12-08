@@ -153,6 +153,7 @@ def checkpoints_block():
           <p class="eyebrow">Financial planning</p>
           <h2 id="cp-title">Financial Planning Checkpoints</h2>
           <p class="cp-lede">Six areas we work through together, like a preflight checklist for your money. We cover each one when we build your plan, then come back to them as your career moves.</p>
+          <figure class="cp-photo"><picture><source srcset="{REL}assets/img/planning-call.webp" type="image/webp"><img src="{REL}assets/img/planning-call.jpg" alt="A couple at their kitchen table on a video call with their financial planner, a pilot&rsquo;s jacket over the chair." width="1200" height="800" loading="lazy"></picture></figure>
           <p class="cp-hint">Choose a checkpoint to see what it covers.</p>
         </header>
         <div class="cp-main">
@@ -222,7 +223,9 @@ def investing_block():
           <p class="inv-note">We are not day traders or stock pickers. We don&rsquo;t chase headlines or try to time the market. We build a portfolio around your goals and stay the course.</p>
           <a class="btn" href="{REL}pricing/#investment-fees">See pricing <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </div>
-        <figure class="inv-chart reveal" style="--d:0.12s">
+        <div class="inv-side">
+        <figure class="inv-photo reveal" style="--d:0.12s"><picture><source srcset="{REL}assets/img/retired-fence.webp" type="image/webp"><img src="{REL}assets/img/retired-fence.jpg" alt="A retired pilot by the airport fence at sunset with a grandchild on their shoulders, watching a jet take off." width="1200" height="960" loading="lazy"></picture></figure>
+        <figure class="inv-chart reveal" style="--d:0.2s">
           <p class="inv-chart-title" aria-hidden="true">Short-term bumps, long-term plan.</p>
           <svg class="inv-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Illustration: a bumpy line of day-to-day market moves around a smooth, steadily climbing line for a long-term plan.">
             <path class="inv-gridlines" d="{grid}"/>
@@ -235,6 +238,7 @@ def investing_block():
             <span class="inv-caption">Illustration only, not actual or projected returns.</span>
           </figcaption>
         </figure>
+        </div>
       </div>
     </section>
 '''

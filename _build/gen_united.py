@@ -115,7 +115,7 @@ airline.build(ROOT, dict(
           'running yet: pilots chose by December 31, 2026 how spill splits between the HRA/RHA and the plan '
           '(default 50/50); it may start in 2027, not confirmed, and no IRS approval was found. Update the cash '
           'balance card when it starts. The 2027 contract date is from 360 Aviation Advisors.',
-    glance=GLANCE, photo='case-captain',
-    alt='A captain&rsquo;s hat and a coffee mug on a porch railing at sunset.',
+    glance=GLANCE, photo='gate-dawn',
+    alt='A pilot in uniform waiting at an airport gate at sunrise with a coffee and a rolling bag, an airliner outside the window.',
     where_h2='A generous plan.<br> A&nbsp;lot of moving&nbsp;parts.', where=WHERE,
     asks=ASKS, focus=FOCUS, faq=FAQ))

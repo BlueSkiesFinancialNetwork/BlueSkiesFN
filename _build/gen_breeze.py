@@ -114,7 +114,7 @@ airline.build(ROOT, dict(
           ' every benefit is company policy. The HSA match, disability, life and pet insurance are from Breeze job '
           'postings for all team members. The Provo crew base is from Breeze postings (2025) and '
           'AirlinePilotCentral.',
-    glance=GLANCE, photo='case-cadet',
-    alt='A flight bag, headset and logbook on a desk by a sunny window.',
+    glance=GLANCE, photo='approach-mountains',
+    alt='An airliner on approach with its landing gear down, above snow-capped mountains.',
     where_h2='A young airline.<br> A&nbsp;lot of moving&nbsp;parts.', where=WHERE,
     asks=ASKS, focus=FOCUS, faq=FAQ, changes='whenever Breeze updates them'))

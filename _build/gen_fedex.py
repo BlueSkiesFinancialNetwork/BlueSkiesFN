@@ -125,7 +125,7 @@ airline.build(ROOT, dict(
           'IRS limit ($18,000 then $15,000 a month at most); $800,000 company-paid life insurance (can be lowered '
           'to $300,000); no profit sharing; an ESPP with no discount (not on the page). The three tracks, the caps '
           'and the 9%/10% and 18%/19% figures are from Flightplan Financial and ILS Financial.',
-    glance=GLANCE, photo='case-captain',
-    alt='A captain&rsquo;s hat and a coffee mug on a porch railing at sunset.',
+    glance=GLANCE, photo='cockpit-night',
+    alt='A captain at the controls in a dark cockpit, flying over the ocean at night.',
     where_h2='A big choice ahead.<br> A&nbsp;lot of moving&nbsp;parts.', where=WHERE,
     asks=ASKS, focus=FOCUS, faq=FAQ))

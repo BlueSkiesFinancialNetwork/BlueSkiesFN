@@ -105,7 +105,7 @@ airline.build(ROOT, dict(
           'letter: 13 sections open, 4 agreed in principle, economics not yet worked, sessions booked through '
           'December; traditional Section 6 bargaining since August). Update the contract card when a tentative '
           'agreement is reached.',
-    glance=GLANCE, photo='case-fo',
-    alt='A pilot in uniform walking through an airport terminal with a rolling bag, an airliner parked outside.',
+    glance=GLANCE, photo='crew-walk',
+    alt='A captain and a first officer walking through an airport terminal with their rolling bags, a jet parked outside.',
     where_h2='Great benefits.<br> A&nbsp;lot of moving&nbsp;parts.', where=WHERE,
     asks=ASKS, focus=FOCUS, faq=FAQ))

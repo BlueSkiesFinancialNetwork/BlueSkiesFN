@@ -721,9 +721,13 @@ html:has(.svc-bar) { scroll-padding-top: calc(var(--header-h) + 88px); }
 .cp-sec { padding: clamp(84px, 10vw, 140px) 0 var(--section); background: var(--cream); }
 .cp-layout { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 .cp-intro { position: sticky; top: calc(var(--header-h) + 110px); }
+@media (max-height: 899px) { .cp-intro { position: static; } } /* with its photo, the column only fits pinned on taller screens */
 .cp-intro h2 { margin-bottom: 20px; }
 .cp-lede { font-size: 1.1rem; color: var(--night); max-width: 30em; }
 .cp-hint { margin-top: 18px; font-size: 0.98rem; font-style: italic; color: var(--steel); }
+.cp-photo { margin: clamp(22px, 2.6vw, 32px) 0 0; }
+.cp-photo img, .inv-photo img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+.cp-photo img { aspect-ratio: 3 / 2; }
 /* Copilot Money callout under the checkpoint cards: inset from the grid's edges so it doesn't read as a seventh checkpoint;
    text and button side by side when there is room */
 .cp-copilot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 18px; margin: clamp(26px, 3vw, 40px) clamp(14px, 4vw, 48px) 0; padding: clamp(20px, 2.2vw, 26px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(120deg, #fff 55%, #eef6fd); }
@@ -805,6 +809,9 @@ html:has(.svc-bar) { scroll-padding-top: calc(var(--header-h) + 88px); }
 .inv-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--c); color: #fff; }
 .inv-icon svg { width: 22px; height: 22px; }
 .inv-note { margin-bottom: 32px; font-family: var(--font-head); font-weight: 500; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); line-height: 1.5; color: var(--navy); }
+.inv-side { display: grid; gap: clamp(20px, 2.4vw, 28px); }
+.inv-photo { margin: 0; }
+.inv-photo img { aspect-ratio: 5 / 4; }
 .inv-chart { margin: 0; padding: clamp(22px, 2.8vw, 34px); background: #fff; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); box-shadow: 0 30px 70px -44px rgba(11, 42, 74, 0.5); }
 .inv-chart-title { margin-bottom: 6px; font-family: var(--font-head); font-weight: 600; font-size: 1.05rem; color: var(--navy); }
 .inv-svg { display: block; width: 100%; height: auto; overflow: visible; }
