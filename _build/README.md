@@ -16,6 +16,7 @@ its script, so updating a page means editing its script, then rebuilding.
 | Business Owners | `gen_biz.py` |
 | Cadet, First Officer, Captain, Why Blue Skies | `gen_seats.py`. Prices come from `pricing.py`, so they always match the Pricing page. |
 | Case stories | `gen_cases.py`, with the client profiles in `cases_data.py` |
+| Free Reviews | `gen_reviews.py`. The three reviews' booking links are `REVIEW_CALENDLY` in `common.py`. |
 | Privacy | `gen_legal.py` |
 | Who We Serve | `gen_wws.py`. `silhouette.json` is the outline of the map. |
 | Each airline page | `gen_delta.py`, `gen_united.py`, `gen_alaska.py` and so on. `airline.py` is the layout they share. |

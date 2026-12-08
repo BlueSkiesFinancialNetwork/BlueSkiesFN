@@ -1651,6 +1651,72 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 }
 
 /* ---------- Reduced motion ---------- */
+/* ---------- Free Reviews: one free review per seat, and a booking box with a tab for each ---------- */
+.rv-hero h1 { max-width: 12em; }
+.rv-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(28px, 3.4vw, 40px); animation: rise 1.2s 0.3s var(--ease) both; }
+.rv-jump-link {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: rgba(7, 29, 53, 0.22); color: #fff; font-family: var(--font-head); font-weight: 500; text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+.rv-jump-link:hover { background: #fff; color: var(--navy); }
+.rv-nw { white-space: nowrap; } /* break the heading between phrases, not inside one */
+.rv-reviews { padding: clamp(40px, 5vw, 80px) 0 var(--section); background: var(--bg); }
+.rv-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.2vw, 28px); }
+.rv-card { display: flex; flex-direction: column; overflow: hidden; border-radius: calc(var(--radius) + 4px); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); scroll-margin-top: calc(var(--header-h) + 16px); }
+.rv-photo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 30%; }
+.rv-body { display: flex; flex-direction: column; flex: 1; padding: clamp(24px, 2.6vw, 32px); }
+.rv-tag { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); }
+.rv-tag .wingmark { width: 36px; margin: 0; }
+.rv-card h3 { font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem); line-height: 1.2; text-wrap: balance; }
+.rv-q { margin-top: 14px; padding-left: 14px; border-left: 3px solid var(--gold); font-family: var(--font-head); font-weight: 500; line-height: 1.4; color: var(--navy); }
+.rv-label { margin: 22px 0 4px; font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); }
+.rv-list { list-style: none; margin: 0; padding: 0; }
+.rv-list li { display: flex; gap: 10px; padding: 9px 0; font-size: 0.98rem; line-height: 1.45; text-wrap: pretty; }
+.rv-list li + li { border-top: 1px dashed var(--line); }
+.rv-list .ck { margin-top: 4px; color: var(--steel); }
+.rv-get { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--pale); font-size: 0.98rem; line-height: 1.45; color: var(--night); text-wrap: pretty; }
+.rv-get strong { color: var(--navy); }
+.rv-get-ic { flex: none; width: 24px; height: 24px; }
+.rv-get-ic svg { display: block; width: 24px; height: 24px; fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.book-meta.rv-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: auto 0 0; padding-top: 22px; }
+.rv-btn { justify-content: center; margin-top: 18px; }
+.rv-more { align-self: center; margin-top: 12px; padding: 6px 4px; font-family: var(--font-head); font-weight: 500; font-size: 0.95rem; }
+.rv-steps { grid-template-columns: repeat(3, 1fr); max-width: 1000px; margin: 0 auto; }
+.rv-steps h3 { text-wrap: balance; }
+.rv-booking { max-width: 980px; margin: clamp(36px, 4.5vw, 52px) auto 0; }
+.rv-booking .book { margin: 0; }
+.rv-panel + .rv-panel { margin-top: 24px; } /* without JS, all three boxes show */
+.rv-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 18px; padding: 6px; border-radius: 22px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+.no-js .rv-tabs { display: none; }
+.rv-tab {
+  display: grid; gap: 3px; align-content: center; padding: 12px 14px; border: 0; border-radius: 16px; background: transparent; color: #fff;
+  font: inherit; text-align: center; cursor: pointer; transition: background-color 0.3s, color 0.3s;
+}
+.rv-tab:hover { background: rgba(255, 255, 255, 0.12); }
+.rv-tab[aria-selected="true"] { background: #fff; color: var(--navy); }
+.rv-tab:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.rv-tab-seat { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); }
+.rv-tab[aria-selected="true"] .rv-tab-seat { color: var(--steel); }
+.rv-tab-name { font-family: var(--font-head); font-weight: 600; font-size: 1rem; line-height: 1.25; }
+.cta .book .rv-desc-q { display: block; margin-bottom: 6px; font-family: var(--font-head); font-weight: 600; color: var(--navy); }
+.cta .rv-alt { margin-top: 30px; font-size: 1.05rem; }
+.rv-alt a { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+.rv-alt a:hover { color: var(--gold-hover); }
+@media (max-width: 1000px) {
+  .rv-cards { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto; }
+  .rv-photo { aspect-ratio: 2 / 1; }
+  .rv-steps { grid-template-columns: 1fr; max-width: 600px; }
+}
+@media (max-width: 760px) {
+  .rv-tabs { grid-template-columns: 1fr; }
+  .rv-tab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; text-align: left; padding: 13px 16px; }
+}
+@media (max-width: 480px) {
+  .rv-jump { gap: 8px; }
+  .rv-jump-link { padding: 0 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; transition-delay: 0s !important; }

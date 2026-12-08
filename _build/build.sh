@@ -10,6 +10,7 @@ python3 -I gen_services.py "$ROOT"            # Services, Pricing, Copilot, 404
 python3 -I gen_biz.py "$ROOT"                 # Business Owners
 python3 -I gen_seats.py "$ROOT"               # Cadet, First Officer, Captain, Why Blue Skies
 python3 -I gen_cases.py "$ROOT"               # the three case stories
+python3 -I gen_reviews.py "$ROOT"             # Free Reviews
 python3 -I gen_legal.py "$ROOT"               # Privacy
 python3 -I gen_wws.py silhouette.json "$ROOT" # Who We Serve
 for airline in delta united american southwest fedex alaska breeze skywest atp; do

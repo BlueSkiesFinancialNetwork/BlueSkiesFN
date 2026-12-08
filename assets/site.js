@@ -5,26 +5,32 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var raf = window.requestAnimationFrame.bind(window);
 
-  /* ---------- Booking box: Calendly's calendar for the free intro call (#book, at the bottom of each page) ---------- */
-  // Every "See if you're a fit" button jumps to the box. The link is set once, in CALENDLY in _build/common.py.
+  /* ---------- Booking boxes: Calendly's calendar for the free intro call (#book, at the bottom of each page) ---------- */
+  // Every "See if you're a fit" button jumps to the box. The intro call link is set once, in CALENDLY in
+  // _build/common.py. A box can carry its own link instead (data-calendly: the free reviews, REVIEW_CALENDLY).
   // Visitors pick a day and time first; Calendly then asks for their details, right in the box.
   var config = document.getElementById('config');
   var calendly = (config && config.getAttribute('data-calendly')) || '';
-  var bookSlot = document.querySelector('[data-book-slot]');
-  if (bookSlot && /^https:\/\/calendly\.com\/[^\s"'<>]+$/.test(calendly)) {
-    // Calendly's own inline embed, without its event details (the box's left side already shows them).
-    var frame = document.createElement('iframe');
-    frame.src = calendly + (calendly.indexOf('?') < 0 ? '?' : '&') + 'embed_type=Inline&embed_domain=' +
-      encodeURIComponent(location.hostname || 'localhost') + '&hide_event_type_details=1&hide_gdpr_banner=1&primary_color=004b8d';
-    frame.title = 'Book your free 15-minute intro call';
-    frame.loading = 'lazy';
-    frame.className = 'book-frame';
-    bookSlot.textContent = '';
-    bookSlot.appendChild(frame);
-    bookSlot.classList.add('is-live');
-  } else if (bookSlot) {
+  var calendlyOk = /^https:\/\/calendly\.com\/[^\s"'<>]+$/;
+  function fillSlot(slot) {
+    if (slot.hasAttribute('data-filled')) return;
+    slot.setAttribute('data-filled', '');
+    var link = slot.hasAttribute('data-calendly') ? slot.getAttribute('data-calendly') : calendly;
+    if (calendlyOk.test(link)) {
+      // Calendly's own inline embed, without its event details (the box's left side already shows them).
+      var frame = document.createElement('iframe');
+      frame.src = link + (link.indexOf('?') < 0 ? '?' : '&') + 'embed_type=Inline&embed_domain=' +
+        encodeURIComponent(location.hostname || 'localhost') + '&hide_event_type_details=1&hide_gdpr_banner=1&primary_color=004b8d';
+      frame.title = slot.getAttribute('data-book-title') || 'Book your free 15-minute intro call';
+      frame.loading = 'lazy';
+      frame.className = 'book-frame';
+      slot.textContent = '';
+      slot.appendChild(frame);
+      slot.classList.add('is-live');
+      return;
+    }
     // Not set yet: draw this month's calendar, faded, behind the "opens soon" note.
-    var cal = bookSlot.querySelector('.book-cal');
+    var cal = slot.querySelector('.book-cal');
     var now = new Date(), y = now.getFullYear(), mo = now.getMonth();
     var lead = new Date(y, mo, 1).getDay(), days = new Date(y, mo + 1, 0).getDate();
     var html = '<span class="book-cal-h">Select a day</span><span class="book-cal-m">' +
@@ -38,11 +44,45 @@
     if (cal) cal.innerHTML = html + '</div>';
   }
 
+  // Free Reviews page: a tab for each review, each with its own booking box. A review's "Book this review" button
+  // picks its tab on the way down. Without JS, all three boxes simply show, one after another.
+  var rvTabs = [].slice.call(document.querySelectorAll('[data-rv-tab]'));
+  function pickReview(key, focus) {
+    rvTabs.forEach(function (t) {
+      var on = t.getAttribute('data-rv-tab') === key;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (!panel) return;
+      panel.hidden = !on;
+      if (on) [].forEach.call(panel.querySelectorAll('[data-book-slot]'), fillSlot);
+    });
+  }
+  if (rvTabs.length) {
+    pickReview(rvTabs[0].getAttribute('data-rv-tab'));
+    rvTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pickReview(t.getAttribute('data-rv-tab')); });
+      t.addEventListener('keydown', function (e) {
+        var n = rvTabs.length, j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        pickReview(rvTabs[(j + n) % n].getAttribute('data-rv-tab'), true);
+      });
+    });
+    [].forEach.call(document.querySelectorAll('[data-review]'), function (a) {
+      a.addEventListener('click', function () { pickReview(a.getAttribute('data-review')); });
+    });
+  }
+  [].forEach.call(document.querySelectorAll('[data-book-slot]'), function (slot) {
+    if (!slot.closest('[hidden]')) fillSlot(slot); // a hidden tab's box is filled when it's picked
+  });
+
   /* ---------- Visitor stats: count the actions that matter ---------- */
   // Only when the stats script is on the page (ANALYTICS in _build/site_meta.py). Plausible records the page each
   // action happens on, so it can show which pages lead to a booking.
-  function track(name) {
-    if (typeof window.plausible === 'function') window.plausible(name);
+  function track(name, props) {
+    if (typeof window.plausible === 'function') window.plausible(name, props ? { props: props } : undefined);
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a, button');
@@ -53,14 +93,20 @@
     else if (href.indexOf('mailto:') === 0) track('Email');
     else if (href.indexOf('tel:') === 0) track('Phone');
   });
-  // Calendly tells the page when someone books (the embed posts a message).
+  // Calendly tells the page when someone books (the embed posts a message), and which review it was.
   // It also says how tall its page is, so the box grows to fit (its questions after you pick a time, for one).
   window.addEventListener('message', function (e) {
     if (e.origin !== 'https://calendly.com' || !e.data) return;
-    if (e.data.event === 'calendly.event_scheduled') track('Intro call booked');
+    var frame = [].filter.call(document.querySelectorAll('.book-frame'), function (f) { return f.contentWindow === e.source; })[0];
+    if (!frame) return;
+    var slot = frame.closest('[data-book-slot]');
+    if (e.data.event === 'calendly.event_scheduled') {
+      var review = slot && slot.getAttribute('data-book-review');
+      track((slot && slot.getAttribute('data-book-goal')) || 'Intro call booked', review ? { review: review } : null);
+    }
     if (e.data.event === 'calendly.page_height' && e.data.payload) {
-      var h = parseInt(e.data.payload.height, 10), f = document.querySelector('.book-frame');
-      if (f && h > 300 && h < 3000) f.style.height = h + 'px';
+      var h = parseInt(e.data.payload.height, 10);
+      if (h > 300 && h < 3000) frame.style.height = h + 'px';
     }
   });
 

@@ -24,6 +24,15 @@ CALENDLY = ''
 #     corporate or charter, military, something else)
 #   Phone number (optional)
 #   Anything I should know? (optional)
+# NEEDS TREVOR: a Calendly link for each free review on the Free Reviews page (free-reviews/), one 30-minute event
+# each. Calendly's free plan allows one event type, so these need the Standard plan. While a link is empty, that
+# review's booking box says "opens soon" and offers email instead. Suggested questions for each event, after name and
+# email (ask for ballpark figures only, never account numbers or statements):
+#   captain  Your airline; your age; about how much you've saved for retirement (ranges); what you'd like to check
+#   fo       Your airline; your date of hire; how much of your pay goes into your 401(k); anything you'd like to check
+#   cadet    Your flight school or program; where you are in training; about how much you owe (ranges); interest rates,
+#            if you know them; when payments start
+REVIEW_CALENDLY = {'captain': '', 'fo': '', 'cadet': ''}
 COPILOT_DOWNLOAD = 'https://www.copilot.money/download'
 # Small arrow after a link that opens another company's site in a new tab
 EXT = ('<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false">'
@@ -134,7 +143,7 @@ def footer_nav(rel):
             continue
         rows = list(links)
         if key == 'services':
-            rows.append(('pricing/', 'Pricing'))
+            rows += [('pricing/', 'Pricing'), ('free-reviews/', 'Free Reviews')]
         lis = ''.join(f'<li><a href="{rel}{path}">{text}</a></li>' for path, text in rows)
         head = f'<a href="{rel}{top}">{label} <span aria-hidden="true">&rarr;</span></a>' if top else label
         cols.append(f'          <div class="footer-col"><p class="footer-head">{head}</p><ul>{lis}</ul></div>')
