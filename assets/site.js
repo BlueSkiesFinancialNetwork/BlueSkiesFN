@@ -475,9 +475,11 @@
   // Side by side, each part under a card's title (its one-line problem, its text, its button) takes the height of the
   // tallest card's, so a line that wraps in one card never pushes its title out of line with the others. (A title
   // that wraps itself just starts higher.) The home cards' text only counts where it always shows (touch screens);
-  // with a mouse it opens on hover, one card at a time.
+  // with a mouse it opens on hover, one card at a time. The free review boxes under the home cards line up the same
+  // way (name and question), so their "What we look at" rows and buttons start level.
   var touchOnly = window.matchMedia('(hover: none)');
   var evenSets = [['.serve .tile-front', [['.tile-problem'], ['.tile-blurb > span', true]]],
+                  ['.serve .tile-review', [['.tile-review-name'], ['.tile-review-q']]],
                   ['.hub-tiles .hub-tile', [['.tile-problem'], ['.hub-blurb'], ['.hub-go']]]];
   function evenCards() {
     evenSets.forEach(function (set) {

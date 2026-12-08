@@ -109,7 +109,7 @@ SEATS = [
               'What happens if I lose my medical?'],
         focus=[
             ('loan', 'Flight training loans.', 'Flight training loans',
-             'We look at your interest rates, your starting pay and when you expect to upgrade, then set a payoff '
+             'We look at your interest rates, your starting pay and when you expect to upgrade, among other things, then set a payoff '
              'pace that still lets you save.'),
             ('cap', 'Aid, scholarships and grants.', 'Scholarships & grants',
              'We help you weigh financial aid, scholarships, grants and government assistance, so you borrow as '
@@ -161,7 +161,7 @@ SEATS = [
               'What happens to my money if I&rsquo;m grounded?'],
         focus=[
             ('climb', 'Pay raise planning.', 'Pay raise planning',
-             'Give the raise a job before you spend it. We set your savings rate and fix your tax withholding for '
+             'Give the raise a purpose before you spend it. We set your savings rate and fix your tax withholding for '
              'the new income.'),
             ('wallet', 'Profit-sharing checks.', 'Profit-sharing checks',
              'Profit-sharing checks can be big, and they don&rsquo;t come every month. We decide where each one '
@@ -183,7 +183,7 @@ SEATS = [
               '529 college savings', 'Health plans & HSAs', 'Open enrollment', 'Wills & guardians'],
         faq=[
             ('My pay just jumped. What should I do first?',
-             'Give the raise a job before you spend it. We set your savings rate, fix your tax withholding for the '
+             'Give the raise a purpose before you spend it. We set your savings rate, fix your tax withholding for the '
              'new income, and plan for commuting costs, so the raise turns into progress.'),
             ('What if I get furloughed or my airline hits hard times?',
              'Airline careers run in cycles. We size a cash cushion to your situation, check your disability and '
