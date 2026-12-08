@@ -160,8 +160,8 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--ease); }
 .nav-btn::after { right: 15px; }
 .nav-link:hover::after, .nav-item.is-current > .nav-link::after { transform: scaleX(1); }
-.nav-caret { display: grid; place-items: center; width: 22px; height: 30px; margin: 0 -6px 0 1px; padding: 0; background: none; border: 0; cursor: pointer; color: #fff; transition: color 0.3s; }
-.nav-chev { width: 10px; height: 10px; flex: none; transition: transform 0.35s var(--ease); }
+.nav-caret { display: grid; place-items: center; width: 30px; height: 36px; margin: 0 -8px 0 0; border-radius: 8px; padding: 0; background: none; border: 0; cursor: pointer; color: #fff; transition: color 0.3s; }
+.nav-chev { width: 15px; height: 15px; flex: none; transition: transform 0.35s var(--ease); }
 .has-menu.is-open .nav-chev { transform: rotate(180deg); }
 .is-solid .site-nav .nav-link, .is-solid .nav-caret { color: var(--navy); }
 /* Dropdown lists: a white card under the item */
@@ -174,7 +174,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
   opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 0.25s var(--ease), transform 0.4s var(--ease);
 }
 .nav-menu ul { display: grid; gap: 4px; min-width: 260px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 26px 60px -26px rgba(11, 42, 74, 0.5); }
-.nav-menu a { display: block; padding: 13px 18px; border-radius: 11px; color: var(--navy); text-decoration: none; font-family: var(--font-head); font-weight: 500; font-size: 1rem; white-space: nowrap; transition: background-color 0.25s; }
+.nav-menu a { display: block; padding: 11px 18px; border-radius: 11px; color: var(--navy); text-decoration: none; font-family: var(--font-head); font-weight: 500; font-size: 1rem; white-space: nowrap; transition: background-color 0.25s; }
 .nav-menu a:hover, .nav-menu a:focus-visible { background: var(--pale); }
 .nav-menu a[aria-current="page"] { background: var(--pale); }
 .site-header:not(.is-solid) .site-nav .btn:not([data-book]) { --btn-bg: #fff; --btn-fg: var(--navy); }
@@ -225,14 +225,14 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
   .nav-btn { flex: 1; justify-content: space-between; text-align: left; }
   .nav-btn .nav-chev { margin-right: 15px; }
   .nav-caret, .is-solid .nav-caret { width: 44px; height: 44px; margin: 0; color: var(--navy); }
-  .nav-chev { width: 14px; height: 14px; }
+  .nav-chev { width: 18px; height: 18px; }
   .nav-menu, .has-menu.is-open .nav-menu, .no-js .has-menu:hover .nav-menu, .no-js .has-menu:focus-within .nav-menu {
     position: static; flex-basis: 100%; padding: 0 0 12px; opacity: 1; visibility: visible; transform: none; transition: none;
   }
   .nav-menu { display: none; }
   .has-menu.is-open .nav-menu { display: block; }
   .nav-menu ul { min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; }
-  .nav-menu a { padding: 13px 12px; font-size: 1.1rem; white-space: normal; }
+  .nav-menu a { padding: 11px 12px; font-size: 1.1rem; white-space: normal; }
   .nav-login, .is-solid .nav-login { padding-left: 0; border-left: 0; }
   .nav-login .nav-link { gap: 10px; }
   .nav-person { width: 20px; height: 20px; }
@@ -516,14 +516,46 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .cta h2::after { content: ""; display: block; width: 56px; height: 3px; margin: 22px auto 0; border-radius: 2px; background: var(--gold); }
 .cta p { max-width: 34em; margin: 20px auto 0; font-size: 1.15rem; color: rgba(255, 255, 255, 0.86); }
 .cta .btn { margin-top: 40px; }
-/* What to expect: three short steps between the heading and the booking button */
-.cta .cta-steps-label { margin: 34px auto 0; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
-.cta-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); max-width: 960px; margin: 22px auto 0; padding: 0; list-style: none; text-align: left; counter-reset: none; }
-.cta-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); }
-.cta-n { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--font-head); font-weight: 600; font-size: 0.95rem; }
-.cta .cta-steps p { max-width: none; margin: 0; font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
-.cta-steps strong { display: block; margin-bottom: 4px; color: #fff; font-family: var(--font-head); font-weight: 600; font-size: 1.02rem; line-height: 1.35; }
-@media (max-width: 760px) { .cta-steps { grid-template-columns: 1fr; max-width: 30em; } }
+/* Booking box: the intro call on the left, Calendly's calendar on the right (site.js). Until the Calendly link is
+   set, a faded preview of a calendar with an "opens soon" note on top. */
+.book {
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); max-width: 980px; margin: clamp(36px, 4.5vw, 52px) auto 0;
+  text-align: left; color: var(--night); background: #fff; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 40px 80px -36px rgba(0, 10, 30, 0.65);
+}
+.book-info { padding: clamp(26px, 3.4vw, 40px); border-right: 1px solid var(--line); }
+.book-avatar { display: block; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.cta .book p { max-width: none; margin: 0; font-size: 1rem; line-height: 1.6; color: var(--night); }
+.cta .book .book-host { margin-top: 18px; font-size: 0.95rem; color: rgba(11, 42, 74, 0.72); }
+.book-title { margin-top: 6px; font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem); }
+.book-meta { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; font-weight: 700; color: rgba(11, 42, 74, 0.78); }
+.book-meta li { display: flex; align-items: center; gap: 10px; }
+.book-ic { width: 20px; height: 20px; flex: none; color: var(--steel); }
+.cta .book .book-desc { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.book-slot { position: relative; display: grid; place-items: center; min-height: 440px; padding: clamp(22px, 3vw, 34px); }
+.book-cal { width: 100%; max-width: 360px; opacity: 0.4; filter: saturate(0.7); user-select: none; }
+.book-cal-h { display: block; font-family: var(--font-head); font-weight: 600; font-size: 1.1rem; color: var(--navy); }
+.book-cal-m { display: block; margin: 14px 0 10px; text-align: center; font-weight: 700; color: var(--night); }
+.book-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 0.95rem; }
+.book-cal-grid span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; color: rgba(11, 42, 74, 0.6); }
+.book-cal-grid .dow { aspect-ratio: auto; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: rgba(11, 42, 74, 0.6); }
+.book-cal-grid .open { background: var(--pale); color: var(--navy); font-weight: 700; }
+.book-soon {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(86%, 320px);
+  padding: 22px 24px; border-radius: 16px; background: #fff; text-align: center; box-shadow: 0 18px 50px -18px rgba(11, 42, 74, 0.45);
+  border: 1px solid var(--line);
+}
+.cta .book .book-soon-h { margin-bottom: 6px; font-family: var(--font-head); font-weight: 600; font-size: 1.08rem; color: var(--navy); }
+.cta .book .book-soon p { font-size: 0.95rem; }
+.book-soon a { color: var(--steel); font-weight: 700; overflow-wrap: anywhere; }
+.book-slot.is-live { display: block; min-height: 0; padding: 0; }
+.book-frame { display: block; width: 100%; height: 700px; border: 0; }
+@media (max-width: 760px) {
+  .book { grid-template-columns: 1fr; }
+  .book-info { border-right: 0; border-bottom: 1px solid var(--line); }
+  .book-slot { min-height: 400px; }
+  .book-frame { height: 860px; }
+}
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--deep); color: rgba(255, 255, 255, 0.72); padding: clamp(56px, 7vw, 84px) 0 0; font-size: 0.94rem; }

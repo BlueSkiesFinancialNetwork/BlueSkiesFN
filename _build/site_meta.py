@@ -18,7 +18,7 @@ SITE_URL = ''
 # NEEDS TREVOR: visitor stats. Paste the script Plausible gives you for the site (Site settings, then Site
 # installation), between the triple quotes, then run _build/build.sh. Empty means no stats script on any page.
 # site.js then also counts these actions as Plausible custom events; add each as a goal in Plausible to see it:
-#   Book a call, Email, Phone, Client login, Newsletter signup, Fee calculator.
+#   Book a call, Intro call booked, Email, Phone, Client login, Newsletter signup, Fee calculator.
 ANALYTICS = """"""
 
 NAME = 'Blue Skies Financial Network'

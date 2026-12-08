@@ -14,6 +14,9 @@ def client_login_href():
 
 COPILOT_LOGIN = 'https://app.copilot.money/login'
 EMAIL = 'hello@blueskiesfn.com'  # the business contact address (footer, privacy page)
+# NEEDS TREVOR: the Calendly link for the free 15-minute intro call, e.g. 'https://calendly.com/your-name/intro-call'.
+# Once it's set, the booking box at the bottom of every page shows Calendly's calendar instead of "opens soon".
+CALENDLY = ''
 COPILOT_DOWNLOAD = 'https://www.copilot.money/download'
 # Small arrow after a link that opens another company's site in a new tab
 EXT = ('<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false">'
@@ -38,7 +41,7 @@ def head(rel, title, desc):
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
-  <div id="config" data-calendly="" hidden></div>
+  <div id="config" data-calendly="{escape(CALENDLY)}" hidden></div>
   <a class="skip-link" href="#main">Skip to content</a>
 '''
 
@@ -184,22 +187,45 @@ def footer(rel):
 '''
 
 
+BOOK_CLOCK = ('<svg class="book-ic" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" '
+              'stroke="currentColor" stroke-width="1.6"/><path d="M10 5.8V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" '
+              'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+BOOK_TAG = ('<svg class="book-ic" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10.6V4.2c0-.7.5-1.2 1.2-1.2h6.4l6.4 '
+            '6.4c.5.5.5 1.2 0 1.7l-5.3 5.3c-.5.5-1.2.5-1.7 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+            '<circle cx="7" cy="7" r="1.3" fill="currentColor"/></svg>')
+
+
 def cta(rel):
+    """The booking section at the bottom of every page: every "See if you're a fit" button jumps here (#book).
+    The right side shows Calendly's calendar once CALENDLY is set (site.js); until then, a preview and "opens soon"."""
     return f'''
-    <!-- 4. Call to action -->
+    <!-- 4. Call to action: book the free intro call -->
     <section class="cta" id="book" aria-labelledby="cta-title">
       <div class="cta-clouds" aria-hidden="true"><span></span><span></span></div>
       <div class="wrap">
         <div class="reveal">
           <img class="cta-logo" src="{rel}assets/brand/logo-white.svg" alt="Blue Skies Financial Network" width="260" height="60" loading="lazy">
           <h2 id="cta-title">Let's plan your next leg.</h2>
-          <p class="cta-steps-label" id="cta-steps-label">What to expect</p>
-          <ol class="cta-steps" aria-labelledby="cta-steps-label">
-            <li><span class="cta-n" aria-hidden="true">1</span><p><strong>Book your free 15-minute consultation.</strong> Pick a time that fits around your trips.</p></li>
-            <li><span class="cta-n" aria-hidden="true">2</span><p><strong>Tell me where you are.</strong> Your seat, your airline and where you want to go next.</p></li>
-            <li><span class="cta-n" aria-hidden="true">3</span><p><strong>If we're a fit, we build your plan together.</strong> No pressure either way.</p></li>
-          </ol>
-          <a class="btn btn-light btn-lg" href="#book" data-book>See if you're a fit. <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <p>Book a free 15-minute intro call to see if we're a fit.</p>
+        </div>
+        <div class="book reveal" style="--d:0.1s">
+          <div class="book-info">
+            <picture><source srcset="{rel}assets/img/trevor-avatar.webp" type="image/webp"><img class="book-avatar" src="{rel}assets/img/trevor-avatar.jpg" alt="" width="72" height="72" loading="lazy"></picture>
+            <p class="book-host">Trevor &middot; Blue Skies Financial Network</p>
+            <h3 class="book-title">Free 15-minute intro call</h3>
+            <ul class="book-meta">
+              <li>{BOOK_CLOCK}15 minutes</li>
+              <li>{BOOK_TAG}Free, no obligation</li>
+            </ul>
+            <p class="book-desc">Tell me where you are in your career and where you want to go. If we're a fit, we'll build your plan together.</p>
+          </div>
+          <div class="book-slot" data-book-slot>
+            <div class="book-cal" aria-hidden="true"></div>
+            <div class="book-soon">
+              <p class="book-soon-h">Online booking opens soon</p>
+              <p>Until then, email <a href="mailto:{EMAIL}">{EMAIL}</a> and we'll set up your intro call.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

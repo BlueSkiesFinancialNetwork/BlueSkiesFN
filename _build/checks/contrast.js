@@ -14,7 +14,8 @@ const pages = process.argv.slice(2);
     for (const plan of rel.startsWith('pricing') ? ['both', 'planning', 'investing'] : [null]) {
       if (plan) { await p.click(`[data-plan-btn="${plan}"]`); await p.waitForTimeout(1500); } else { await p.waitForTimeout(1200); }
       await p.addScriptTag({ content: axeSrc });
-      const r = await p.evaluate(async () => (await axe.run(document, { runOnly: ['color-contrast', 'link-in-text-block'] })).violations.flatMap(v => v.nodes.map(n => ({ id: v.id, t: n.target.join(' '), d: (n.any[0] && n.any[0].data) || {}, txt: (document.querySelector(n.target[0]) || {}).textContent }))));
+      // .book-cal: the faded calendar preview in the booking box, decoration only, gone once the Calendly link is set.
+      const r = await p.evaluate(async () => (await axe.run({ exclude: [['.book-cal']] }, { runOnly: ['color-contrast', 'link-in-text-block'] })).violations.flatMap(v => v.nodes.map(n => ({ id: v.id, t: n.target.join(' '), d: (n.any[0] && n.any[0].data) || {}, txt: (document.querySelector(n.target[0]) || {}).textContent }))));
       for (const x of r) { const cls = x.t.replace(/:nth-child\(\d+\)/g, '').replace(/\[[^\]]*\]/g, '').split(' ').slice(-2).join(' '); const k = `${rel} | ${x.id} | ${cls} | ${x.d.fgColor} on ${x.d.bgColor} = ${x.d.contrastRatio} (${x.d.fontSize})`; if (!seen.has(k)) seen.set(k, (x.txt || '').trim().replace(/\s+/g, ' ').slice(0, 50)); }
     }
     await p.close();

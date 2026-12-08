@@ -5,15 +5,36 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var raf = window.requestAnimationFrame.bind(window);
 
-  /* ---------- Booking links (one place to set the Calendly URL) ---------- */
+  /* ---------- Booking box: Calendly's calendar for the free intro call (#book, at the bottom of each page) ---------- */
+  // Every "See if you're a fit" button jumps to the box. The link is set once, in CALENDLY in _build/common.py.
   var config = document.getElementById('config');
-  var calendly = config && config.getAttribute('data-calendly');
-  if (calendly) {
-    document.querySelectorAll('[data-book]').forEach(function (a) {
-      a.href = calendly;
-      a.target = '_blank';
-      a.rel = 'noopener';
-    });
+  var calendly = (config && config.getAttribute('data-calendly')) || '';
+  var bookSlot = document.querySelector('[data-book-slot]');
+  if (bookSlot && /^https:\/\/calendly\.com\/[^\s"'<>]+$/.test(calendly)) {
+    // Calendly's own inline embed, without its event details (the box's left side already shows them).
+    var frame = document.createElement('iframe');
+    frame.src = calendly + (calendly.indexOf('?') < 0 ? '?' : '&') + 'embed_type=Inline&embed_domain=' +
+      encodeURIComponent(location.hostname || 'localhost') + '&hide_event_type_details=1&hide_gdpr_banner=1&primary_color=004b8d';
+    frame.title = 'Book your free 15-minute intro call';
+    frame.loading = 'lazy';
+    frame.className = 'book-frame';
+    bookSlot.textContent = '';
+    bookSlot.appendChild(frame);
+    bookSlot.classList.add('is-live');
+  } else if (bookSlot) {
+    // Not set yet: draw this month's calendar, faded, behind the "opens soon" note.
+    var cal = bookSlot.querySelector('.book-cal');
+    var now = new Date(), y = now.getFullYear(), mo = now.getMonth();
+    var lead = new Date(y, mo, 1).getDay(), days = new Date(y, mo + 1, 0).getDate();
+    var html = '<span class="book-cal-h">Select a day</span><span class="book-cal-m">' +
+      now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + '</span><div class="book-cal-grid">';
+    'SMTWTFS'.split('').forEach(function (d) { html += '<span class="dow">' + d + '</span>'; });
+    for (var i = 0; i < lead; i++) html += '<span></span>';
+    for (var d = 1; d <= days; d++) {
+      var wd = (lead + d - 1) % 7;
+      html += '<span' + (d > now.getDate() && wd > 0 && wd < 6 ? ' class="open"' : '') + '>' + d + '</span>';
+    }
+    if (cal) cal.innerHTML = html + '</div>';
   }
 
   /* ---------- Visitor stats: count the actions that matter ---------- */
@@ -30,6 +51,10 @@
     else if (a.hasAttribute('data-client-login')) track('Client login');
     else if (href.indexOf('mailto:') === 0) track('Email');
     else if (href.indexOf('tel:') === 0) track('Phone');
+  });
+  // Calendly tells the page when someone books (the embed posts a message).
+  window.addEventListener('message', function (e) {
+    if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') track('Intro call booked');
   });
 
   /* ---------- Header: reversed logo over the sky, primary on the page ---------- */

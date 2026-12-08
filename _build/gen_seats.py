@@ -632,8 +632,7 @@ def why_page():
             {WING}
             <p class="eyebrow">Your advisor</p>
             <h2 id="wb-trevor-title">Meet Trevor.</h2>
-            <p>I started Blue Skies to give pilots the personalized financial advice their careers so desperately demand. It began with helping friends and family, from pilots early in their careers to retired captains navigating retirement. I earned my master&rsquo;s degree in financial planning at Utah Valley University and have spent the past seven years in the financial services industry.</p>
-            <!-- NEEDS TREVOR: confirm the degree is finished (or say "I&rsquo;m earning") and its exact name. -->
+            <p>I started Blue Skies to give pilots the personalized financial advice their careers so desperately demand. It began with helping friends and family, from pilots early in their careers to retired captains navigating retirement. I graduated from Utah Valley University with a B.S. in Finance and an M.S. in Financial Planning &amp; Analytics, and I&rsquo;ve spent the past seven years in the financial services industry.</p>
             <p>I&rsquo;m a fee-only advisor and a fiduciary, so the only way I&rsquo;m paid is by you, and your interests always come first. That keeps my advice simple: what&rsquo;s best for you, your family, and the career you worked so hard to build.</p>
             <ul class="sp-chips wb-facts" aria-label="About Trevor"><li>{CHECK}Fee-only fiduciary</li><li>{CHECK}Springville, Utah</li><li>{CHECK}In person locally, by video nationwide</li></ul>
             <p class="trevor-welcome">Welcome to the Blue Skies Financial Network!</p>

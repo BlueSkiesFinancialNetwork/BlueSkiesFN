@@ -9,9 +9,9 @@ its script, so updating a page means editing its script, then rebuilding.
 
 | Page or part | Edit this |
 |---|---|
-| Home page | `../index.html`, by hand. The build only refreshes its menu and airline logo strip (`patch_hand_pages.py`, `patch_marquee.py`). |
+| Home page | `../index.html`, by hand. The build refreshes its menu, footer, booking box and airline logo strip (`patch_hand_pages.py`, `patch_marquee.py`). |
 | Styles and page behaviour | `../assets/site.css` and `../assets/site.js`, by hand |
-| Header, footer, menu, contact details, client login link | `common.py` |
+| Header, footer, menu, contact details, client login link, the booking box at the bottom of each page and its Calendly link (`CALENDLY`) | `common.py` |
 | Services, Pricing, Copilot, 404 | `gen_services.py`, with `pricing.py` (fees, tiers, calculator) and `copilot.py` |
 | Business Owners | `gen_biz.py` |
 | Cadet, First Officer, Captain, Why Blue Skies | `gen_seats.py`. Prices come from `pricing.py`, so they always match the Pricing page. |
