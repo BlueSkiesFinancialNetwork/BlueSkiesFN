@@ -5,24 +5,27 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var raf = window.requestAnimationFrame.bind(window);
 
-  /* ---------- Booking box: Calendly's calendar for the free intro call (#book, at the bottom of each page) ---------- */
-  // Every "See if you're a fit" button jumps to the box. The link is set once, in CALENDLY in _build/common.py.
+  /* ---------- Booking box (#book, at the bottom of each page): step 1 details, step 2 Calendly ---------- */
+  // Every "See if you're a fit" button jumps to the box. The Calendly link is set once, in CALENDLY in _build/common.py.
+  // Step 1's answers are handed to Calendly (its own prefill), so the visitor doesn't type them twice. Nothing is sent
+  // anywhere until they book a time in Calendly.
   var config = document.getElementById('config');
   var calendly = (config && config.getAttribute('data-calendly')) || '';
+  var calOK = /^https:\/\/calendly\.com\/[^\s"'<>?#]+$/.test(calendly);
   var bookSlot = document.querySelector('[data-book-slot]');
-  if (bookSlot && /^https:\/\/calendly\.com\/[^\s"'<>]+$/.test(calendly)) {
-    // Calendly's own inline embed, without its event details (the box's left side already shows them).
-    var frame = document.createElement('iframe');
-    frame.src = calendly + (calendly.indexOf('?') < 0 ? '?' : '&') + 'embed_type=Inline&embed_domain=' +
-      encodeURIComponent(location.hostname || 'localhost') + '&hide_event_type_details=1&hide_gdpr_banner=1&primary_color=004b8d';
-    frame.title = 'Book your free 15-minute intro call';
-    frame.loading = 'lazy';
-    frame.className = 'book-frame';
-    bookSlot.textContent = '';
-    bookSlot.appendChild(frame);
-    bookSlot.classList.add('is-live');
-  } else if (bookSlot) {
-    // Not set yet: draw this month's calendar, faded, behind the "opens soon" note.
+  var bookForm = document.querySelector('[data-book-form]');
+  function bookNote(heading, parts) {
+    var note = bookSlot && bookSlot.querySelector('.book-soon');
+    if (!note) return;
+    note.querySelector('.book-soon-h').textContent = heading;
+    var p = note.querySelector('.book-soon-h + p');
+    p.textContent = '';
+    parts.forEach(function (x) { p.appendChild(typeof x === 'string' ? document.createTextNode(x) : x); });
+  }
+  var mailLink = bookSlot && bookSlot.querySelector('a[href^="mailto:"]');
+  var bookEmail = mailLink ? mailLink.getAttribute('href').slice(7) : '';
+  if (bookSlot) {
+    // This month's calendar, faded, behind the note: what step 2 will look like.
     var cal = bookSlot.querySelector('.book-cal');
     var now = new Date(), y = now.getFullYear(), mo = now.getMonth();
     var lead = new Date(y, mo, 1).getDay(), days = new Date(y, mo + 1, 0).getDate();
@@ -35,6 +38,51 @@
       html += '<span' + (d > now.getDate() && wd > 0 && wd < 6 ? ' class="open"' : '') + '>' + d + '</span>';
     }
     if (cal) cal.innerHTML = html + '</div>';
+    if (calOK) bookNote('Start with step 1', ['Then pick a day and time for your call right here.']);
+  }
+  if (bookForm && bookSlot) {
+    bookForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (bookForm.reportValidity && !bookForm.reportValidity()) return;
+      var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var seat = bookForm.querySelector('input[name="bk-seat"]:checked');
+      var name = val('bk-name'), email = val('bk-email'), phone = val('bk-phone'), note = val('bk-note');
+      var details = ['Seat: ' + (seat ? seat.value : ''), 'Flies: ' + val('bk-airline')];
+      if (phone) details.push('Phone: ' + phone);
+      if (note) details.push('On their mind: ' + note);
+      track('Intro call details');
+      if (calOK) {
+        var src = calendly + '?embed_type=Inline&embed_domain=' + encodeURIComponent(location.hostname || 'localhost') +
+          '&hide_event_type_details=1&hide_gdpr_banner=1&primary_color=004b8d' +
+          '&name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email) + '&a1=' + encodeURIComponent(details.join('\n'));
+        var frame = bookSlot.querySelector('iframe');
+        if (!frame) {
+          frame = document.createElement('iframe');
+          frame.title = 'Pick a time for your free 15-minute intro call';
+          frame.className = 'book-frame';
+          bookSlot.textContent = '';
+          bookSlot.appendChild(frame);
+          bookSlot.classList.add('is-live');
+        }
+        frame.src = src;
+      } else {
+        // Booking isn't open yet: offer an email with their details already written.
+        var first = name.split(/\s+/)[0];
+        var mail = document.createElement('a');
+        mail.href = 'mailto:' + bookEmail + '?subject=' + encodeURIComponent('Free 15-minute intro call') +
+          '&body=' + encodeURIComponent('Hi Trevor,\n\nI would like to set up a free 15-minute intro call.\n\nName: ' + name +
+          '\nEmail: ' + email + '\n' + details.join('\n') + '\n');
+        mail.textContent = 'Send us your details by email';
+        bookNote('Thanks, ' + first + '!', ['Online booking opens soon. ', mail, ' and we\'ll set up your intro call.']);
+      }
+      // On a phone, step 2 sits below the form: bring it into view.
+      var step2 = document.getElementById('book-time');
+      if (step2 && step2.getBoundingClientRect().top > window.innerHeight * 0.6) {
+        var bar = document.querySelector('[data-header]');
+        window.scrollTo({ top: window.pageYOffset + step2.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) - 12,
+          behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    });
   }
 
   /* ---------- Visitor stats: count the actions that matter ---------- */
