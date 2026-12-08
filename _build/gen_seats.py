@@ -209,8 +209,8 @@ SEATS = [
                'We bring it all into one plan, so the top of your career sets up the years after it.'],
         asks=['I&rsquo;m maxing my 401(k). Where does the rest go?',
               'Am I paying more tax than I need to?',
-              'I have to retire at 65. Am I on track?',
-              'How do I leave the most to my family?'],
+              'How do I leave the most to my family?',
+              'Am I paying too much in fees?'],
         focus=[
             ('tax', 'Taxes at peak pay.', 'Tax return analysis',
              'We review your tax return and project your taxes twice a year, looking at Roth conversions, '

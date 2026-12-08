@@ -145,7 +145,7 @@ def page():
         head(REL, 'Free Reviews for Pilots | Blue Skies',
              'A free 30-minute review for every seat: a flight training loan review for cadets, a benefits review '
              'for first officers and an investment analysis for captains.')
-        + header(REL, page=PATH)
+        + header(REL, current='reviews', page=PATH)
         + f'''
   <main id="main">
     <!-- 1. Landing -->
