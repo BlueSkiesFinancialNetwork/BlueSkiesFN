@@ -516,64 +516,24 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .cta h2::after { content: ""; display: block; width: 56px; height: 3px; margin: 22px auto 0; border-radius: 2px; background: var(--gold); }
 .cta p { max-width: 34em; margin: 20px auto 0; font-size: 1.15rem; color: rgba(255, 255, 255, 0.86); }
 .cta .btn { margin-top: 40px; }
-/* Booking box: the intro call, then two steps. Step 1 asks a few details; step 2 is Calendly's calendar with them
-   filled in (site.js). Until the Calendly link is set, step 2 shows a faded calendar with an "opens soon" note. */
+/* Booking box: the intro call on the left, Calendly's calendar on the right (site.js). Until the Calendly link is
+   set, a faded preview of a calendar with an "opens soon" note on top. */
 .book {
-  max-width: 1120px; margin: clamp(36px, 4.5vw, 52px) auto 0;
-  text-align: left; color: var(--night); background: #fff; border-radius: 24px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); max-width: 980px; margin: clamp(36px, 4.5vw, 52px) auto 0;
+  text-align: left; color: var(--night); background: #fff; border-radius: 22px; overflow: hidden;
   box-shadow: 0 40px 80px -36px rgba(0, 10, 30, 0.65);
 }
+.book-info { padding: clamp(26px, 3.4vw, 40px); border-right: 1px solid var(--line); }
+.book-avatar { display: block; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
 .cta .book p { max-width: none; margin: 0; font-size: 1rem; line-height: 1.6; color: var(--night); }
-.book-top { display: flex; align-items: center; gap: 16px; padding: 20px clamp(24px, 3.4vw, 44px); border-bottom: 1px solid var(--line); }
-.book-avatar { display: block; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
-.cta .book .book-title { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem); line-height: 1.3; color: var(--navy); }
-.book-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 0.95rem; font-weight: 700; color: rgba(11, 42, 74, 0.78); }
-.book-meta li { display: flex; align-items: center; gap: 8px; }
-.book-ic { width: 18px; height: 18px; flex: none; color: var(--steel); }
-.book-steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.book-step { padding: clamp(26px, 3.4vw, 44px); }
-.book-step-1 { background: var(--bg); border-right: 1px solid var(--line); }
-.cta .book .book-step-label { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--steel); }
-.book-step-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-family: var(--font-head); font-weight: 600; font-size: 0.85rem; letter-spacing: 0; }
-.book-step h3 { margin-top: 10px; font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.75rem); }
-/* Step 1: the form */
-.book-form { display: grid; gap: 18px; margin-top: 24px; }
-.bk-field { min-width: 0; margin: 0; padding: 0; border: 0; }
-.bk-label { display: block; margin-bottom: 8px; padding: 0; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(11, 42, 74, 0.82); }
-.bk-opt { letter-spacing: 0.06em; color: rgba(11, 42, 74, 0.72); }
-.bk-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
-.bk-input {
-  display: block; width: 100%; height: 50px; padding: 0 14px; border-radius: 12px; border: 1.5px solid rgba(0, 75, 141, 0.22);
-  background: #fff; color: var(--night); font: inherit; font-size: 1rem; transition: border-color 0.2s, box-shadow 0.2s;
-}
-textarea.bk-input { height: auto; min-height: 104px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
-.bk-input::placeholder { color: rgba(11, 42, 74, 0.5); }
-select.bk-input {
-  -webkit-appearance: none; appearance: none; padding-right: 44px; cursor: pointer;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23004B8D' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center / 15px 15px;
-}
-select.bk-input:invalid { color: rgba(11, 42, 74, 0.6); }
-select.bk-input option { color: var(--night); }
-.bk-input:focus { outline: none; border-color: var(--steel); box-shadow: 0 0 0 3px rgba(130, 202, 255, 0.5); }
-.bk-input:user-invalid { border-color: #b3261e; }
-.bk-seats { display: flex; flex-wrap: wrap; gap: 10px; }
-.bk-seat { position: relative; }
-.bk-seat input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } /* the whole pill is the tap target */
-.bk-seat span {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
-  border: 1.5px solid rgba(0, 75, 141, 0.25); background: #fff; color: var(--navy);
-  font-family: var(--font-head); font-weight: 500; font-size: 0.95rem; transition: background-color 0.2s, color 0.2s, border-color 0.2s;
-}
-.bk-seat:hover span { border-color: var(--navy); }
-.bk-seat input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
-.bk-seat input:focus-visible + span { outline: 3px solid var(--sky); outline-offset: 2px; }
-.cta .book .bk-go { justify-self: start; margin-top: 4px; --btn-bg: var(--gold); --btn-fg: var(--gold-ink); }
-.cta .book .bk-go:hover { --btn-bg: var(--gold-hover); }
-.cta .book .bk-fine { font-size: 0.9rem; color: rgba(11, 42, 74, 0.75); }
-.bk-fine a { color: var(--steel); }
-/* Step 2: the calendar */
-.book-slot { position: relative; display: grid; place-items: center; min-height: 460px; margin-top: 24px; }
-.book-cal { width: 100%; max-width: 380px; opacity: 0.4; filter: saturate(0.7); user-select: none; }
+.cta .book .book-host { margin-top: 18px; font-size: 0.95rem; color: rgba(11, 42, 74, 0.72); }
+.book-title { margin-top: 6px; font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem); }
+.book-meta { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; font-weight: 700; color: rgba(11, 42, 74, 0.78); }
+.book-meta li { display: flex; align-items: center; gap: 10px; }
+.book-ic { width: 20px; height: 20px; flex: none; color: var(--steel); }
+.cta .book .book-desc { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.book-slot { position: relative; display: grid; place-items: center; min-height: 440px; padding: clamp(22px, 3vw, 34px); }
+.book-cal { width: 100%; max-width: 360px; opacity: 0.4; filter: saturate(0.7); user-select: none; }
 .book-cal-h { display: block; font-family: var(--font-head); font-weight: 600; font-size: 1.1rem; color: var(--navy); }
 .book-cal-m { display: block; margin: 14px 0 10px; text-align: center; font-weight: 700; color: var(--night); }
 .book-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 0.95rem; }
@@ -581,22 +541,21 @@ select.bk-input option { color: var(--night); }
 .book-cal-grid .dow { aspect-ratio: auto; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; color: rgba(11, 42, 74, 0.6); }
 .book-cal-grid .open { background: var(--pale); color: var(--navy); font-weight: 700; }
 .book-soon {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(88%, 330px);
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(86%, 320px);
   padding: 22px 24px; border-radius: 16px; background: #fff; text-align: center; box-shadow: 0 18px 50px -18px rgba(11, 42, 74, 0.45);
   border: 1px solid var(--line);
 }
 .cta .book .book-soon-h { margin-bottom: 6px; font-family: var(--font-head); font-weight: 600; font-size: 1.08rem; color: var(--navy); }
 .cta .book .book-soon p { font-size: 0.95rem; }
 .book-soon a { color: var(--steel); font-weight: 700; overflow-wrap: anywhere; }
-.book-slot.is-live { display: block; min-height: 0; }
-.book-frame { display: block; width: 100%; height: 700px; border: 0; }
-@media (max-width: 880px) {
-  .book-steps { grid-template-columns: minmax(0, 1fr); }
-  .book-step-1 { border-right: 0; border-bottom: 1px solid var(--line); }
-  .book-slot { min-height: 420px; }
+.book-slot.is-live { display: block; min-height: 0; padding: 0; }
+.book-frame { display: block; width: 100%; height: 700px; border: 0; } /* site.js grows it to fit Calendly's page */
+@media (max-width: 760px) {
+  .book { grid-template-columns: 1fr; }
+  .book-info { border-right: 0; border-bottom: 1px solid var(--line); }
+  .book-slot { min-height: 400px; }
   .book-frame { height: 860px; }
 }
-@media (max-width: 520px) { .bk-two { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--deep); color: rgba(255, 255, 255, 0.72); padding: clamp(56px, 7vw, 84px) 0 0; font-size: 0.94rem; }

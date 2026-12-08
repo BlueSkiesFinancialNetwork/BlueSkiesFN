@@ -17,17 +17,13 @@ EMAIL = 'hello@blueskiesfn.com'  # the business contact address (footer, privacy
 # NEEDS TREVOR: the Calendly link for the free 15-minute intro call, e.g. 'https://calendly.com/your-name/intro-call'.
 # Once it's set, the booking box at the bottom of every page shows Calendly's calendar instead of "opens soon".
 CALENDLY = ''
-# Step 1 of the booking box hands its answers to Calendly: name and email, plus seat, airline, phone and note in the
-# first question of the Calendly event (Calendly's own "Please share anything that will help prepare for our meeting."
-# works; keep a text question first).
-BOOK_AIRLINES = ['Alaska Airlines', 'American Airlines', 'Breeze Airways', 'Delta Air Lines', 'FedEx Express',
-                 'SkyWest Airlines', 'Southwest Airlines', 'United Airlines', 'Another airline']
-BOOK_OTHER = ['In training (ATP or another school)', 'Corporate, charter or Part 135', 'Military', 'Something else']
-BOOK_SEATS = ['Cadet', 'First Officer', 'Captain', 'Other']
-AIRLINE_OPTIONS = ''.join(f'<option>{a}</option>' for a in BOOK_AIRLINES)
-OTHER_OPTIONS = ''.join(f'<option>{a}</option>' for a in BOOK_OTHER)
-SEAT_OPTIONS = ''.join(f'<label class="bk-seat"><input type="radio" name="bk-seat" value="{x}" required><span>{x}</span></label>'
-                       for x in BOOK_SEATS)
+# In Calendly, people pick a day and time first, then answer the event's questions. Suggested questions for the intro
+# call event (Calendly: the event's settings, Invitee form): name and email (Calendly's own), then
+#   Your seat (one answer: Captain, First Officer, Cadet, Other)
+#   Where do you fly? (Alaska, American, Breeze, Delta, FedEx, SkyWest, Southwest, United, another airline, in training,
+#     corporate or charter, military, something else)
+#   Phone number (optional)
+#   Anything I should know? (optional)
 COPILOT_DOWNLOAD = 'https://www.copilot.money/download'
 # Small arrow after a link that opens another company's site in a new tab
 EXT = ('<svg class="ext" viewBox="0 0 12 12" aria-hidden="true" focusable="false">'
@@ -208,8 +204,8 @@ BOOK_TAG = ('<svg class="book-ic" viewBox="0 0 20 20" aria-hidden="true" focusab
 
 def cta(rel):
     """The booking section at the bottom of every page: every "See if you're a fit" button jumps here (#book).
-    Step 1 asks a few details; step 2 shows Calendly's calendar with them filled in, once CALENDLY is set (site.js).
-    Until then step 2 shows a faded calendar and "opens soon"."""
+    The right side shows Calendly's calendar once CALENDLY is set (site.js): visitors pick a time first, then Calendly asks
+    for their details. Until then, a faded calendar and "opens soon"."""
     return f'''
     <!-- 4. Call to action: book the free intro call -->
     <section class="cta" id="book" aria-labelledby="cta-title">
@@ -221,65 +217,21 @@ def cta(rel):
           <p>Book a free 15-minute intro call to see if we're a fit.</p>
         </div>
         <div class="book reveal" style="--d:0.1s">
-          <div class="book-top">
-            <picture><source srcset="{rel}assets/img/trevor-avatar.webp" type="image/webp"><img class="book-avatar" src="{rel}assets/img/trevor-avatar.jpg" alt="" width="56" height="56" loading="lazy"></picture>
-            <div>
-              <p class="book-title">Free 15-minute intro call with Trevor</p>
-              <ul class="book-meta">
-                <li>{BOOK_CLOCK}15 minutes</li>
-                <li>{BOOK_TAG}Free, no obligation</li>
-              </ul>
-            </div>
+          <div class="book-info">
+            <picture><source srcset="{rel}assets/img/trevor-avatar.webp" type="image/webp"><img class="book-avatar" src="{rel}assets/img/trevor-avatar.jpg" alt="" width="72" height="72" loading="lazy"></picture>
+            <p class="book-host">Trevor &middot; Blue Skies Financial Network</p>
+            <h3 class="book-title">Free 15-minute intro call</h3>
+            <ul class="book-meta">
+              <li>{BOOK_CLOCK}15 minutes</li>
+              <li>{BOOK_TAG}Free, no obligation</li>
+            </ul>
+            <p class="book-desc">Tell me where you are in your career and where you want to go. If we're a fit, we'll build your plan together.</p>
           </div>
-          <div class="book-steps">
-            <div class="book-step book-step-1">
-              <p class="book-step-label"><span class="book-step-n">1</span>About you</p>
-              <h3>Tell me where you are.</h3>
-              <form class="book-form" action="#book" method="get" data-book-form>
-                <div class="bk-field">
-                  <label class="bk-label" for="bk-name">Name</label>
-                  <input class="bk-input" id="bk-name" type="text" autocomplete="name" required>
-                </div>
-                <div class="bk-two">
-                  <div class="bk-field">
-                    <label class="bk-label" for="bk-email">Email</label>
-                    <input class="bk-input" id="bk-email" type="email" autocomplete="email" required>
-                  </div>
-                  <div class="bk-field">
-                    <label class="bk-label" for="bk-phone">Phone <span class="bk-opt">(optional)</span></label>
-                    <input class="bk-input" id="bk-phone" type="tel" autocomplete="tel">
-                  </div>
-                </div>
-                <div class="bk-field">
-                  <label class="bk-label" for="bk-airline">Where you fly</label>
-                  <select class="bk-input" id="bk-airline" required>
-                    <option value="" selected disabled>Choose one</option>
-                    <optgroup label="Airlines">{AIRLINE_OPTIONS}</optgroup>
-                    <optgroup label="Not at an airline">{OTHER_OPTIONS}</optgroup>
-                  </select>
-                </div>
-                <fieldset class="bk-field">
-                  <legend class="bk-label">Your seat</legend>
-                  <div class="bk-seats">{SEAT_OPTIONS}</div>
-                </fieldset>
-                <div class="bk-field">
-                  <label class="bk-label" for="bk-note">Anything I should know? <span class="bk-opt">(optional)</span></label>
-                  <textarea class="bk-input" id="bk-note" rows="3" placeholder="A raise, a new home, training loans, retirement..."></textarea>
-                </div>
-                <button class="btn bk-go" type="submit">Next: pick a time <span class="arrow" aria-hidden="true">&rarr;</span></button>
-                <p class="bk-fine">I'll only use this to get ready for our call. See our <a href="{rel}privacy/">privacy policy</a>.</p>
-              </form>
-            </div>
-            <div class="book-step book-step-2" id="book-time">
-              <p class="book-step-label"><span class="book-step-n">2</span>Your call</p>
-              <h3>Pick a time around your trips.</h3>
-              <div class="book-slot" data-book-slot>
-                <div class="book-cal" aria-hidden="true"></div>
-                <div class="book-soon" role="status">
-                  <p class="book-soon-h">Online booking opens soon</p>
-                  <p>Until then, email <a href="mailto:{EMAIL}">{EMAIL}</a> and we'll set up your intro call.</p>
-                </div>
-              </div>
+          <div class="book-slot" data-book-slot>
+            <div class="book-cal" aria-hidden="true"></div>
+            <div class="book-soon">
+              <p class="book-soon-h">Online booking opens soon</p>
+              <p>Until then, email <a href="mailto:{EMAIL}">{EMAIL}</a> and we'll set up your intro call.</p>
             </div>
           </div>
         </div>

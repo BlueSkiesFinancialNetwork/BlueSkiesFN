@@ -165,65 +165,21 @@
           <p>Book a free 15-minute intro call to see if we're a fit.</p>
         </div>
         <div class="book reveal" style="--d:0.1s">
-          <div class="book-top">
-            <picture><source srcset="../../assets/img/trevor-avatar.webp" type="image/webp"><img class="book-avatar" src="../../assets/img/trevor-avatar.jpg" alt="" width="56" height="56" loading="lazy"></picture>
-            <div>
-              <p class="book-title">Free 15-minute intro call with Trevor</p>
-              <ul class="book-meta">
-                <li><svg class="book-ic" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.8V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>15 minutes</li>
-                <li><svg class="book-ic" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10.6V4.2c0-.7.5-1.2 1.2-1.2h6.4l6.4 6.4c.5.5.5 1.2 0 1.7l-5.3 5.3c-.5.5-1.2.5-1.7 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="7" r="1.3" fill="currentColor"/></svg>Free, no obligation</li>
-              </ul>
-            </div>
+          <div class="book-info">
+            <picture><source srcset="../../assets/img/trevor-avatar.webp" type="image/webp"><img class="book-avatar" src="../../assets/img/trevor-avatar.jpg" alt="" width="72" height="72" loading="lazy"></picture>
+            <p class="book-host">Trevor &middot; Blue Skies Financial Network</p>
+            <h3 class="book-title">Free 15-minute intro call</h3>
+            <ul class="book-meta">
+              <li><svg class="book-ic" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.8V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>15 minutes</li>
+              <li><svg class="book-ic" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10.6V4.2c0-.7.5-1.2 1.2-1.2h6.4l6.4 6.4c.5.5.5 1.2 0 1.7l-5.3 5.3c-.5.5-1.2.5-1.7 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="7" r="1.3" fill="currentColor"/></svg>Free, no obligation</li>
+            </ul>
+            <p class="book-desc">Tell me where you are in your career and where you want to go. If we're a fit, we'll build your plan together.</p>
           </div>
-          <div class="book-steps">
-            <div class="book-step book-step-1">
-              <p class="book-step-label"><span class="book-step-n">1</span>About you</p>
-              <h3>Tell me where you are.</h3>
-              <form class="book-form" action="#book" method="get" data-book-form>
-                <div class="bk-field">
-                  <label class="bk-label" for="bk-name">Name</label>
-                  <input class="bk-input" id="bk-name" type="text" autocomplete="name" required>
-                </div>
-                <div class="bk-two">
-                  <div class="bk-field">
-                    <label class="bk-label" for="bk-email">Email</label>
-                    <input class="bk-input" id="bk-email" type="email" autocomplete="email" required>
-                  </div>
-                  <div class="bk-field">
-                    <label class="bk-label" for="bk-phone">Phone <span class="bk-opt">(optional)</span></label>
-                    <input class="bk-input" id="bk-phone" type="tel" autocomplete="tel">
-                  </div>
-                </div>
-                <div class="bk-field">
-                  <label class="bk-label" for="bk-airline">Where you fly</label>
-                  <select class="bk-input" id="bk-airline" required>
-                    <option value="" selected disabled>Choose one</option>
-                    <optgroup label="Airlines"><option>Alaska Airlines</option><option>American Airlines</option><option>Breeze Airways</option><option>Delta Air Lines</option><option>FedEx Express</option><option>SkyWest Airlines</option><option>Southwest Airlines</option><option>United Airlines</option><option>Another airline</option></optgroup>
-                    <optgroup label="Not at an airline"><option>In training (ATP or another school)</option><option>Corporate, charter or Part 135</option><option>Military</option><option>Something else</option></optgroup>
-                  </select>
-                </div>
-                <fieldset class="bk-field">
-                  <legend class="bk-label">Your seat</legend>
-                  <div class="bk-seats"><label class="bk-seat"><input type="radio" name="bk-seat" value="Cadet" required><span>Cadet</span></label><label class="bk-seat"><input type="radio" name="bk-seat" value="First Officer" required><span>First Officer</span></label><label class="bk-seat"><input type="radio" name="bk-seat" value="Captain" required><span>Captain</span></label><label class="bk-seat"><input type="radio" name="bk-seat" value="Other" required><span>Other</span></label></div>
-                </fieldset>
-                <div class="bk-field">
-                  <label class="bk-label" for="bk-note">Anything I should know? <span class="bk-opt">(optional)</span></label>
-                  <textarea class="bk-input" id="bk-note" rows="3" placeholder="A raise, a new home, training loans, retirement..."></textarea>
-                </div>
-                <button class="btn bk-go" type="submit">Next: pick a time <span class="arrow" aria-hidden="true">&rarr;</span></button>
-                <p class="bk-fine">I'll only use this to get ready for our call. See our <a href="../../privacy/">privacy policy</a>.</p>
-              </form>
-            </div>
-            <div class="book-step book-step-2" id="book-time">
-              <p class="book-step-label"><span class="book-step-n">2</span>Your call</p>
-              <h3>Pick a time around your trips.</h3>
-              <div class="book-slot" data-book-slot>
-                <div class="book-cal" aria-hidden="true"></div>
-                <div class="book-soon" role="status">
-                  <p class="book-soon-h">Online booking opens soon</p>
-                  <p>Until then, email <a href="mailto:hello@blueskiesfn.com">hello@blueskiesfn.com</a> and we'll set up your intro call.</p>
-                </div>
-              </div>
+          <div class="book-slot" data-book-slot>
+            <div class="book-cal" aria-hidden="true"></div>
+            <div class="book-soon">
+              <p class="book-soon-h">Online booking opens soon</p>
+              <p>Until then, email <a href="mailto:hello@blueskiesfn.com">hello@blueskiesfn.com</a> and we'll set up your intro call.</p>
             </div>
           </div>
         </div>
