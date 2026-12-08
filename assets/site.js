@@ -476,7 +476,8 @@
   // tallest card's, so a line that wraps in one card never pushes its title out of line with the others. (A title
   // that wraps itself just starts higher.)
   var touchOnly = window.matchMedia('(hover: none)');
-  var evenSets = [['.tiles .tile-front', [['.tile-problem'], ['.tile-free']]]];
+  // The backs too: their words and free review panels match, so each seat name sits at the same height.
+  var evenSets = [['.tiles .tile-front', [['.tile-problem'], ['.tile-free']]], ['.tiles .tile-back', [['.tile-back-text'], ['.tile-back-free']]]];
   function evenCards() {
     evenSets.forEach(function (set) {
       var cards = [].slice.call(document.querySelectorAll(set[0]));
