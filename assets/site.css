@@ -909,6 +909,13 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .pr-lede { margin-top: 18px; font-size: 1.1rem; color: var(--night); text-wrap: pretty; }
 .section-head.center .pr-lede { max-width: 36em; margin-left: auto; margin-right: auto; }
 .pr-legal { margin-top: 14px; font-size: 0.82rem; font-style: italic; color: rgba(11, 42, 74, 0.68); }
+.pr-legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.pr-legal a:hover { color: var(--navy); }
+/* Fee details: one short disclosure under the fees (Pricing: after "Good to know"; Business Owners: after plan pricing) */
+.pr-terms { max-width: 780px; margin-top: clamp(28px, 4vw, 44px); padding-top: 22px; border-top: 1px solid var(--line); }
+.pr-terms-title { margin-bottom: 10px; font-size: 1rem; }
+.pr-terms p { font-size: 0.88rem; line-height: 1.55; color: rgba(11, 42, 74, 0.74); }
+.pr-terms p + p { margin-top: 6px; }
 
 /* Planning tier cards */
 .pr-tiers { padding: clamp(84px, 10vw, 130px) 0 clamp(64px, 8vw, 100px); background: var(--cream); }
@@ -1008,7 +1015,7 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 .pr-body[data-plan="both"] .aum-disc, .pr-body[data-plan="investing"] .aum-solo { background: rgba(130, 202, 255, 0.16); color: var(--navy); font-weight: 600; }
 .pr-body[data-plan="both"] td.aum-solo, .pr-body[data-plan="investing"] td.aum-disc { color: rgba(11, 42, 74, 0.66); }
 .aum-notes { display: grid; gap: 6px; padding: 18px clamp(14px, 2vw, 24px) 20px; font-size: 0.9rem; color: rgba(11, 42, 74, 0.75); }
-.aum-sec .pr-legal { margin-top: 18px; text-align: right; }
+.aum-sec .pr-legal { max-width: 780px; margin-top: 18px; } /* the source note: under the callout its * belongs to */
 
 /* Fee calculator */
 .calc-sec { padding: clamp(40px, 5vw, 72px) 0 clamp(64px, 8vw, 110px); background: var(--cream); }
