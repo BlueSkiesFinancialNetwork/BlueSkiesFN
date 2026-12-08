@@ -6,6 +6,7 @@ page's open tab. Each review answers one question on one page; the plan covers t
   name   the review's name everywhere (headings, booking tabs, the email subject)
   short  one line for the seat page's box
   btn    the seat page's button
+The home page's seat cards (index.html, by hand) link to each review under its name: keep those names in step.
 The captain's review is an Investment Analysis, not a retirement check (Trevor's call: what you own, what it costs
 and how it's set up).
 """

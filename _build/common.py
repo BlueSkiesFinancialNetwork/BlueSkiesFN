@@ -80,7 +80,6 @@ NAV = [
         ('business-owners/', 'Retirement Plans for Business Owners'),
     ]),
     ('pricing', 'Pricing', 'pricing/', None),
-    ('reviews', 'Free Reviews', 'free-reviews/', None),
     ('about', 'About', None, [
         ('why-blue-skies/', 'Why Blue Skies'),
         ('#approach', 'Our Approach'),
