@@ -472,12 +472,11 @@
   });
 
   /* ---------- Seat cards: titles line up (home page and Who We Serve) ---------- */
-  // Side by side, each part under a card's title (its one-line problem, its free review, its text, its button) takes
-  // the height of the tallest card's, so a line that wraps in one card never pushes its title out of line with the
-  // others. (A title that wraps itself just starts higher.)
+  // Side by side, each part under a card's title (its one-line problem, its free review) takes the height of the
+  // tallest card's, so a line that wraps in one card never pushes its title out of line with the others. (A title
+  // that wraps itself just starts higher.)
   var touchOnly = window.matchMedia('(hover: none)');
-  var evenSets = [['.serve .tile-front', [['.tile-problem'], ['.tile-free']]],
-                  ['.hub-tiles .hub-tile', [['.tile-problem'], ['.hub-blurb'], ['.hub-go']]]];
+  var evenSets = [['.tiles .tile-front', [['.tile-problem'], ['.tile-free']]]];
   function evenCards() {
     evenSets.forEach(function (set) {
       var cards = [].slice.call(document.querySelectorAll(set[0]));
@@ -492,7 +491,7 @@
       });
     });
   }
-  if (document.querySelector('.serve .tile-front, .hub-tiles')) {
+  if (document.querySelector('.tiles .tile-front')) {
     evenCards();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(evenCards);
     var evenTimer;

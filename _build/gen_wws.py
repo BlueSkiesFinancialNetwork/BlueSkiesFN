@@ -9,6 +9,7 @@ from html import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import WING, head, header, footer, cta  # noqa: E402
+from seat_cards import seat_cards  # noqa: E402
 
 sil = json.load(open(sys.argv[1]))
 ROOT = sys.argv[2]
@@ -25,16 +26,6 @@ AIRLINES = [
     ('skywest', 'SkyWest Airlines', 35, 502, 118, 'Regional'),
     ('atp', 'ATP Flight School', 30, 485, 90, 'Flight school'),
 ]
-
-TILES = [
-    ('cadet', 'Cadet', 'tile-cadet', 'Training debt and building hours.',
-     "You're investing in a career before it pays. We help you manage training costs, build savings, and map the road to the right seat."),
-    ('first-officer', 'First Officer', 'tile-fo', 'Your pay just jumped. Now what?',
-     'Income climbs fast, and so do taxes, commuting costs, and lifestyle creep. We help you turn every raise and profit-sharing check into a plan.'),
-    ('captain', 'Captain', 'tile-captain', 'Peak earnings, bigger decisions.',
-     'Tax strategy, retirement timing, and protecting your income all matter more than ever now. We build a plan for the years ahead.'),
-]
-
 
 def map_block():
     W, H = sil['W'], sil['H']
@@ -96,28 +87,6 @@ def map_block():
 '''
 
 
-def tiles_block():
-    out = []
-    for i, (slug, name, img, problem, blurb) in enumerate(TILES):
-        d = f' style="--d:{i * 0.1:.1f}s"' if i else ''
-        out.append(f'''
-          <a class="hub-tile reveal" href="../{slug}/"{d}>
-            <picture>
-              <source srcset="../assets/img/{img}.webp" type="image/webp">
-              <img src="../assets/img/{img}.jpg" alt="" width="900" height="1205"{' fetchpriority="high"' if i == 0 else ''}>
-            </picture>
-            <span class="tile-shade" aria-hidden="true"></span>
-            <span class="hub-text">
-              <span class="tile-num" aria-hidden="true">0{i + 1}</span>
-              <h2 class="tile-name">{name}</h2>
-              <span class="tile-problem">{escape(problem)}</span>
-              <span class="hub-blurb">{escape(blurb)}</span>
-              <span class="hub-go">{name} planning <span aria-hidden="true">&rarr;</span></span>
-            </span>
-          </a>''')
-    return ''.join(out)
-
-
 def airline_cards():
     out = []
     for i, (slug, name, h, w, ih, kind) in enumerate(AIRLINES):
@@ -147,8 +116,7 @@ page = (
     <section class="hub" aria-label="Career stages">
       <div class="wrap hub-wrap">
         <div class="hub-panel">
-          <div class="hub-tiles">{tiles_block()}
-          </div>
+          {seat_cards('../', above_fold=True)}
           <svg class="hub-wing" viewBox="158 265 342 130" aria-hidden="true" focusable="false"><path d="M158 265 H407 Q429 265 437 292 H202 Q166 292 158 265 Z" fill="#82CAFF"/><path d="M226 299 H430 Q452 299 460 326 H268 Q234 326 226 299 Z" fill="#57A0D9"/><path d="M293 333 H448 Q470 333 478 360 H335 Q301 360 293 333 Z" fill="#2B75B3"/><path d="M360 367 H470 Q492 367 500 395 H402 Q368 395 360 367 Z" fill="#004B8D"/></svg>
         </div>
       </div>
