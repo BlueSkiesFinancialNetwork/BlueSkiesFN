@@ -166,7 +166,7 @@ def copilot_page(REL):
     ], 'cm-pv')
 
     start = steps([
-        ('Book an intro call.', 'A short call to talk through your career, your goals and whether Blue Skies is the right fit.'),
+        ('Book a mutual fit call.', 'A free 30-minute call to talk through your career, your goals and whether Blue Skies is the right fit.'),
         ('Set up Copilot Money.', 'Once you&rsquo;re a client, we help you set up Copilot Money as part of your plan. The subscription is on us.'),
         ('Connect your accounts.', 'Link your bank, card and investment accounts. From then on, Copilot keeps your numbers current.'),
     ], 'cm-sstep')

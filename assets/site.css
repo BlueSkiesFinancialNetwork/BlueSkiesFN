@@ -279,7 +279,6 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .rotator-word.is-current { transform: none; opacity: 1; }
 .rotator-word.is-leaving { transform: translateY(-105%); opacity: 0; }
 .hero-cta { margin-top: clamp(30px, 4vw, 44px); animation: rise 1.2s 0.24s var(--ease) both; }
-.hero-note { margin-top: 14px; font-size: 0.95rem; color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 14px rgba(0, 30, 70, 0.55); }
 .scroll-cue {
   position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
   width: 26px; height: 42px; border: 1.5px solid rgba(255, 255, 255, 0.75); border-radius: 14px;
@@ -330,6 +329,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .marquee { max-width: 1440px; margin-left: auto; margin-right: auto; }
 @media (max-width: 639px) { .marquee-track { animation-duration: var(--mq-dur, 90.7s); } } /* phones: a quarter slower (site.js sets the exact time) */
 .mq-wait .marquee-track { animation-play-state: paused; } /* held at the start (Delta first) until the strip is in view */
+.marquee.reveal { transform: none; transition: opacity 1.6s var(--ease); } /* the logo rows fade in where they are, no rise, while they pick up speed (site.js) */
 .airlines.is-paused .marquee-track { animation-play-state: paused; }
 @media (hover: hover) and (pointer: fine) {
   .marquee { pointer-events: auto; }
@@ -404,6 +404,11 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 /* ---------- Approach (wing draws on scroll) ---------- */
 .approach { padding: var(--section) 0; background: linear-gradient(to bottom, #eef6fd, var(--cream)); }
 .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 96px); }
+/* Before step 01: the free mutual fit call (home page and the seat pages) */
+.approach-fit { display: flex; gap: 12px; align-items: flex-start; max-width: 34em; margin-top: 22px; padding: 16px 20px; border-radius: 14px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); font-size: 1.02rem; line-height: 1.5; color: var(--night); text-align: left; text-wrap: pretty; }
+.approach-fit strong { color: var(--navy); }
+.approach-fit-ic { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--steel); }
+.section-head.center .approach-fit { margin-left: auto; margin-right: auto; }
 .approach-wing { position: sticky; top: calc(50vh - 120px); align-self: start; padding: clamp(10px, 2vw, 30px) 0; }
 .approach-wing svg { width: 100%; height: auto; overflow: visible; }
 .wing-bar { transition: clip-path 1.3s var(--ease); clip-path: inset(0 100% 0 0); }
@@ -516,7 +521,7 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .cta h2::after { content: ""; display: block; width: 56px; height: 3px; margin: 22px auto 0; border-radius: 2px; background: var(--gold); }
 .cta p { max-width: 34em; margin: 20px auto 0; font-size: 1.15rem; color: rgba(255, 255, 255, 0.86); }
 .cta .btn { margin-top: 40px; }
-/* Booking box: the intro call on the left, Calendly's calendar on the right (site.js). Until the Calendly link is
+/* Booking box: the mutual fit call on the left, Calendly's calendar on the right (site.js). Until the Calendly link is
    set, a faded preview of a calendar with an "opens soon" note on top. */
 .book {
   display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); max-width: 980px; margin: clamp(36px, 4.5vw, 52px) auto 0;
@@ -527,7 +532,8 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .book-avatar { display: block; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
 .cta .book p { max-width: none; margin: 0; font-size: 1rem; line-height: 1.6; color: var(--night); }
 .cta .book .book-host { margin-top: 18px; font-size: 0.95rem; color: rgba(11, 42, 74, 0.72); }
-.book-title { margin-top: 6px; font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem); }
+.book-title { margin-top: 6px; font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem); text-wrap: balance; }
+.cta .reveal > p { text-wrap: balance; } /* no one-word last line under the heading */
 .book-meta { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; font-weight: 700; color: rgba(11, 42, 74, 0.78); }
 .book-meta li { display: flex; align-items: center; gap: 10px; }
 .book-ic { width: 20px; height: 20px; flex: none; color: var(--steel); }

@@ -14,11 +14,11 @@ def client_login_href():
 
 COPILOT_LOGIN = 'https://app.copilot.money/login'
 EMAIL = 'hello@blueskiesfn.com'  # the business contact address (footer, privacy page)
-# NEEDS TREVOR: the Calendly link for the free 15-minute intro call, e.g. 'https://calendly.com/your-name/intro-call'.
+# NEEDS TREVOR: the Calendly link for the free 30-minute mutual fit call, e.g. 'https://calendly.com/your-name/mutual-fit-call'.
 # Once it's set, the booking box at the bottom of every page shows Calendly's calendar instead of "opens soon".
 CALENDLY = ''
-# In Calendly, people pick a day and time first, then answer the event's questions. Suggested questions for the intro
-# call event (Calendly: the event's settings, Invitee form): name and email (Calendly's own), then
+# In Calendly, people pick a day and time first, then answer the event's questions. Suggested questions for the mutual
+# fit call event (Calendly: the event's settings, Invitee form): name and email (Calendly's own), then
 #   Your seat (one answer: Captain, First Officer, Cadet, Other)
 #   Where do you fly? (Alaska, American, Breeze, Delta, FedEx, SkyWest, Southwest, United, another airline, in training,
 #     corporate or charter, military, something else)
@@ -216,22 +216,22 @@ def cta(rel):
     The right side shows Calendly's calendar once CALENDLY is set (site.js): visitors pick a time first, then Calendly asks
     for their details. Until then, a faded calendar and "opens soon"."""
     return f'''
-    <!-- 4. Call to action: book the free intro call -->
+    <!-- 4. Call to action: book the free mutual fit call -->
     <section class="cta" id="book" aria-labelledby="cta-title">
       <div class="cta-clouds" aria-hidden="true"><span></span><span></span></div>
       <div class="wrap">
         <div class="reveal">
           <img class="cta-logo" src="{rel}assets/brand/logo-white.svg" alt="Blue Skies Financial Network" width="260" height="60" loading="lazy">
           <h2 id="cta-title">Let's plan your next leg.</h2>
-          <p>Book a free 15-minute intro call to see if we're a fit.</p>
+          <p>Book a free 30-minute mutual fit call, so we can both see if Blue Skies is right for you.</p>
         </div>
         <div class="book reveal" style="--d:0.1s">
           <div class="book-info">
             <picture><source srcset="{rel}assets/img/trevor-avatar.webp" type="image/webp"><img class="book-avatar" src="{rel}assets/img/trevor-avatar.jpg" alt="" width="72" height="72" loading="lazy"></picture>
             <p class="book-host">Trevor &middot; Blue Skies Financial Network</p>
-            <h3 class="book-title">Free 15-minute intro call</h3>
+            <h3 class="book-title">Free 30-minute mutual fit call</h3>
             <ul class="book-meta">
-              <li>{BOOK_CLOCK}15 minutes</li>
+              <li>{BOOK_CLOCK}30 minutes</li>
               <li>{BOOK_TAG}Free, no obligation</li>
             </ul>
             <p class="book-desc">Tell me where you are in your career and where you want to go. If we're a fit, we'll build your plan together.</p>
@@ -240,7 +240,7 @@ def cta(rel):
             <div class="book-cal" aria-hidden="true"></div>
             <div class="book-soon">
               <p class="book-soon-h">Online booking opens soon</p>
-              <p>Until then, email <a href="mailto:{EMAIL}">{EMAIL}</a> and we'll set up your intro call.</p>
+              <p>Until then, email <a href="mailto:{EMAIL}">{EMAIL}</a> and we'll set up your mutual fit call.</p>
             </div>
           </div>
         </div>

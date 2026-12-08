@@ -129,7 +129,7 @@ def booking():
         <div class="rv-booking reveal" style="--d:0.1s">
           <div class="rv-tabs" role="tablist" aria-label="Pick your review" data-rv-tabs>{tabs}</div>{panels}
         </div>
-        <p class="rv-alt">Just want to talk first? <a href="{REL}#book" data-book>Book a free 15-minute intro call</a>.</p>
+        <p class="rv-alt">Just want to talk first? <a href="{REL}#book" data-book>Book a free 30-minute mutual fit call</a>.</p>
       </div>
     </section>
 '''
@@ -154,7 +154,7 @@ FAQ = [
     ('Where do we meet?',
      'By video from anywhere in the U.S., or in person if you&rsquo;re near Springville, Utah.'),
     ('What if none of these fit me?',
-     'Book a <a href="{rel}#book" data-book>free 15-minute intro call</a> instead, and tell us what&rsquo;s on your '
+     'Book a <a href="{rel}#book" data-book>free 30-minute mutual fit call</a> instead, and tell us what&rsquo;s on your '
      'mind.'),
 ]
 

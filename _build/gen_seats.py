@@ -86,7 +86,7 @@ def faq_block(items, title, extra=''):
 WHICH_SEAT = ('Which plan is right for me?',
               'It&rsquo;s your choice. A good place to start is the one that matches where you are in your career: '
               'Cadet, First Officer or Captain. They differ in what&rsquo;s covered, how often we update your plan and '
-              'how often we meet, and we&rsquo;ll help you choose on your intro call. '
+              'how often we meet, and we&rsquo;ll help you choose on your mutual fit call. '
               '<a href="{rel}pricing/#plans">Compare the plans</a>.')
 
 SEATS = [
@@ -305,7 +305,8 @@ def boarding_pass(s):
 
 def approach_strip(s):
     updates = LABELS['Proactive plan updates'][IDX[s['key']]]
-    steps = [('Preflight.', 'Understand where you want to go.', 'Your goals, your Financial Purpose Statement and the life you want around you.'),
+    steps = [('Preflight.', 'Understand where you want to go.', 'After the 30-minute mutual fit call, we start with you: your goals, your '
+              'Financial Purpose Statement and the life you want around you.'),
              ('Flight Check.', 'Understand where you are.', 'Pay, debt, savings, benefits, insurance and your airline&rsquo;s retirement plans.'),
              ('Flight Plan.', 'Determine how you&rsquo;ll get there.', 'Your One-Page Financial Flight Plan, with a reason behind every step.'),
              ('In Flight.', 'Stay on course along the way.', f'{updates.split()[0]} proactive plan updates a year in the {s["name"]} seat, adjusted as life changes.')]
@@ -318,6 +319,7 @@ def approach_strip(s):
           {WING}
           <p class="eyebrow">How it works</p>
           <h2 id="sp-approach-title">The Blue Skies Approach.</h2>
+          <p class="approach-fit"><svg class="approach-fit-ic" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.8V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>It starts with a free 30-minute mutual fit call.</strong> We get to know each other and see if we&rsquo;re a good match. If we are, here&rsquo;s how we build your plan.</span></p>
         </header>
         <ol class="sp-steps">{lis}</ol>
         <p class="sp-more reveal"><a href="{REL}#approach">More about our approach {ARROW}</a></p>

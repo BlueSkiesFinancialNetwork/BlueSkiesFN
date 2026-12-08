@@ -5,8 +5,8 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var raf = window.requestAnimationFrame.bind(window);
 
-  /* ---------- Booking boxes: Calendly's calendar for the free intro call (#book, at the bottom of each page) ---------- */
-  // Every "See if you're a fit" button jumps to the box. The intro call link is set once, in CALENDLY in
+  /* ---------- Booking boxes: Calendly's calendar for the free mutual fit call (#book, at the bottom of each page) ---------- */
+  // Every "See if you're a fit" button jumps to the box. The mutual fit call link is set once, in CALENDLY in
   // _build/common.py. A box can carry its own link instead (data-calendly: the free reviews, REVIEW_CALENDLY).
   // Visitors pick a day and time first; Calendly then asks for their details, right in the box.
   var config = document.getElementById('config');
@@ -21,7 +21,7 @@
       var frame = document.createElement('iframe');
       frame.src = link + (link.indexOf('?') < 0 ? '?' : '&') + 'embed_type=Inline&embed_domain=' +
         encodeURIComponent(location.hostname || 'localhost') + '&hide_event_type_details=1&hide_gdpr_banner=1&primary_color=004b8d';
-      frame.title = slot.getAttribute('data-book-title') || 'Book your free 15-minute intro call';
+      frame.title = slot.getAttribute('data-book-title') || 'Book your free 30-minute mutual fit call';
       frame.loading = 'lazy';
       frame.className = 'book-frame';
       slot.textContent = '';
@@ -102,7 +102,7 @@
     var slot = frame.closest('[data-book-slot]');
     if (e.data.event === 'calendly.event_scheduled') {
       var review = slot && slot.getAttribute('data-book-review');
-      track((slot && slot.getAttribute('data-book-goal')) || 'Intro call booked', review ? { review: review } : null);
+      track((slot && slot.getAttribute('data-book-goal')) || 'Fit call booked', review ? { review: review } : null);
     }
     if (e.data.event === 'calendly.page_height' && e.data.payload) {
       var h = parseInt(e.data.payload.height, 10);
@@ -404,13 +404,27 @@
     mqLayout();
     var mqTimer;
     window.addEventListener('resize', function () { clearTimeout(mqTimer); mqTimer = setTimeout(mqLayout, 150); });
-    // Hold both rows at the start until the strip is in view, so Delta leads when it's first seen. Both rows start
-    // in the same frame, which keeps them in step.
+    // Hold both rows at the start until the strip comes into view, so Delta leads when it's first seen. Then, as the
+    // rows fade in, they pick up speed gently over about two seconds instead of jumping straight to full speed.
+    // Both rows start in the same frame and speed up together, which keeps them in step.
     if ('IntersectionObserver' in window) {
       mqSec.classList.add('mq-wait');
       var mqIO = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { mqSec.classList.remove('mq-wait'); mqIO.disconnect(); }
-      }, { threshold: 0.5 });
+        if (!entries[0].isIntersecting) return;
+        mqIO.disconnect();
+        var anims = [];
+        if (mqTracks[0].getAnimations) mqTracks.forEach(function (t) { anims = anims.concat(t.getAnimations()); });
+        anims.forEach(function (a) { a.playbackRate = 0; });
+        mqSec.classList.remove('mq-wait');
+        if (!anims.length) return;
+        var t0 = performance.now(), RAMP = 2200;
+        (function ramp(now) {
+          var k = Math.min(1, Math.max(0, (now - t0) / RAMP));
+          var rate = (1 - Math.cos(Math.PI * k)) / 2;  // eases in and out
+          anims.forEach(function (a) { a.playbackRate = rate; });
+          if (k < 1) raf(ramp);
+        })(t0);
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });  // the same moment the rows fade in (Reveal on scroll)
       mqIO.observe(mqRows[0]);
     }
     // The button under the strip pauses and restarts both rows together.
