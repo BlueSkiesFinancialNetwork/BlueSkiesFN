@@ -1400,6 +1400,10 @@ html:has(.pr-switch) { scroll-padding-top: calc(var(--header-h) + 96px); }
 /* ---------- Seat pages: Cadet, First Officer, Captain ---------- */
 .ck, .dash { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .sp-hero h1 { max-width: 13em; }
+/* A phrase kept on one line (the First Officer heading, "Your pay just jumped."). It is about 10.9em wide, so on phones
+   that heading shrinks a little (7.9vw) to fit; from about 600px up it is the usual size. */
+.h1-keep { white-space: nowrap; }
+.sp-hero h1:has(.h1-keep) { font-size: min(clamp(2.2rem, 1.4rem + 3.4vw, 4rem), 7.9vw); }
 .sp-focus h2, .sp-approach h2, .sp-next h2 { text-wrap: balance; }
 .sp-focus .cm-lede, .wb-fee .cm-lede, .wb-cs .cm-lede { text-wrap: pretty; }
 .sp-where, .sp-focus, .sp-seat, .sp-approach, .sp-case, .sp-next { padding: var(--section) 0; }

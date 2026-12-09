@@ -114,8 +114,8 @@ SEATS = [
              'We look at your interest rates, your starting pay and when you expect to upgrade, among other things, then set a payoff '
              'pace that still lets you save.'),
             ('cap', 'Aid, scholarships and grants.', 'Scholarships & grants',
-             'We help you weigh financial aid, scholarships, grants and government assistance, so you borrow as '
-             'little as you can.'),
+             'We help you weigh financial aid, scholarships, grants and government assistance, so you can borrow '
+             'what is best for your situation.'),
             ('clock', 'Hour building.', 'Hour building strategy',
              'Instructing or paying for time? We plan how to fund the hours between you and your first airline '
              'job.'),
@@ -152,6 +152,8 @@ SEATS = [
         photo_alt='A first officer at the controls of an airliner above the clouds.',
         title='Financial Planning for First Officers',
         h1='Your pay just jumped. Now what?',
+        # the page heading keeps "Your pay just jumped." on one line wherever it fits (site.css .h1-keep)
+        h1_html='<span class="h1-keep">Your pay just jumped.</span> Now what?',
         intro='Income climbs fast, and so do taxes, commuting costs, and lifestyle creep. We help you turn every raise '
               'and profit-sharing check into a plan.',
         where_h='More money, more moving parts.',
@@ -358,7 +360,7 @@ def seat_page(s):
     <section class="page-hero svc-hero sp-hero" aria-labelledby="page-title">
       <div class="wrap">
         <p class="eyebrow">Who we serve &middot; {s['plural']}</p>
-        <h1 id="page-title">{s['h1']}</h1>
+        <h1 id="page-title">{s.get('h1_html', s['h1'])}</h1>
         <p class="svc-intro">{s['intro']}</p>
         <div class="hero-cta cm-hero-cta">
           {FIT}
