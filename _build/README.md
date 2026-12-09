@@ -43,7 +43,7 @@ _build/check.sh   # check every page
    images with no description, small tap targets, tiny text and script errors.
 4. Checks colour contrast. It prints nothing when every page passes.
 
-Steps 3 and 4 need Node with Playwright and its Chromium browser, plus `npm install` once in `_build/checks`.
+Steps 3 and 4 need Node with Playwright and its Chromium browser. Step 4 installs its one package (axe-core) itself.
 
 These flags from step 3 are expected, because their sizes were chosen on purpose:
 
@@ -66,7 +66,8 @@ when uploading the site to a host.
 The live site deploys from GitHub to Hostinger, which copies the whole repository. Its settings: root directory = the
 top of the repository, no build command, no output directory, no environment variables. Two files make that work:
 
-- `package.json` at the top holds nothing but a name. Hostinger only offers folders that have one, and without it the
-  only choice was `_build/checks` (the test tools), which published the checks instead of the site.
+- `package.json` at the top holds nothing but a name. Hostinger only offers folders that have one. Keep it the only
+  one in the repository: when `_build/checks` had its own, Hostinger chose that folder and published the test tools
+  instead of the site. (That is why check.sh installs its checker package without a package.json.)
 - `.htaccess` answers "not found" for the working folders, hidden files (`.git`, `.env`) and the host's setup files,
   so only the site itself can be opened.
