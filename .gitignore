@@ -7,9 +7,22 @@ node_modules/
 __pycache__/
 
 # Secrets never go in the repository (keys and passwords live in the host's settings, not in files)
+# Environment files, in any folder: .env, .env.local, .env.production, production.env
 .env
 .env.*
+*.env
 !.env.example
+# Private keys and certificates
 *.pem
 *.key
 *.p12
+*.p8
+*.pfx
+id_rsa*
+id_ed25519*
+# Files that commonly hold API keys or logins
+secrets.*
+*.secret
+credentials.json
+service-account*.json
+.npmrc
