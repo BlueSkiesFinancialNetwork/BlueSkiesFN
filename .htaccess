@@ -13,6 +13,8 @@ ErrorDocument 404 /404.html
   # Hidden files and folders (.git, .gitignore, .env, .htaccess), except .well-known, which the host uses for the
   # site's security certificate
   RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+  # The host's setup files (package.json tells the host where the site is; its install step may add the others)
+  RewriteRule ^(package\.json|package-lock\.json|node_modules(/|$)) - [R=404,L]
 </IfModule>
 
 # Fallback if the rewrite module is ever off: refuse hidden files outright

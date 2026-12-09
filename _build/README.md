@@ -62,3 +62,11 @@ And this one from step 4:
 
 Folders starting with `_` (`_build`, `_plan`, `_source`) are working files, not part of the website. Leave them out
 when uploading the site to a host.
+
+The live site deploys from GitHub to Hostinger, which copies the whole repository. Its settings: root directory = the
+top of the repository, no build command, no output directory, no environment variables. Two files make that work:
+
+- `package.json` at the top holds nothing but a name. Hostinger only offers folders that have one, and without it the
+  only choice was `_build/checks` (the test tools), which published the checks instead of the site.
+- `.htaccess` answers "not found" for the working folders, hidden files (`.git`, `.env`) and the host's setup files,
+  so only the site itself can be opened.
