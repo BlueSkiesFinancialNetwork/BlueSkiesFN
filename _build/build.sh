@@ -20,4 +20,5 @@ python3 -I apply_chrome.py "$ROOT"            # shared header and footer on the 
 python3 -I patch_hand_pages.py "$ROOT"        # the home page's menu
 python3 -I patch_marquee.py "$ROOT"           # the home page's airline logo strip
 python3 -I site_meta.py "$ROOT"               # icons, link previews, search tags, sitemap, visitor stats
+python3 -I asset_versions.py "$ROOT"          # site.css?v=… and site.js?v=…, so browsers fetch them again after a change
 python3 -I strip_notes.py "$ROOT"             # last: no NEEDS TREVOR notes in the pages that go live

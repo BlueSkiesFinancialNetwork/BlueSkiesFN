@@ -10,10 +10,10 @@ import re
 import sys
 from html import escape
 
-# NEEDS TREVOR: the site's address, like 'https://www.example.com' (no slash at the end). Once it's set, link
-# previews get their picture and home-page link, and canonical tags, the sitemap and Google's business details
-# switch on.
-SITE_URL = ''
+# The live site's address (no slash at the end). Link previews get their picture and home-page link from it, and the
+# canonical tags, the sitemap and Google's business details are on because it is set. www.blueskiesfn.com shows the
+# same pages; the canonical tags tell search engines this address is the main one.
+SITE_URL = 'https://blueskiesfn.com'
 
 # NEEDS TREVOR: visitor stats. Paste the script Plausible gives you for the site (Site settings, then Site
 # installation), between the triple quotes, then run _build/build.sh. Empty means no stats script on any page.

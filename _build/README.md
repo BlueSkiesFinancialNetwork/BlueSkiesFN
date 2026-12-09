@@ -71,3 +71,9 @@ top of the repository, no build command, no output directory, no environment var
   instead of the site. (That is why check.sh installs its checker package without a package.json.)
 - `.htaccess` answers "not found" for the working folders, hidden files (`.git`, `.env`) and the host's setup files,
   so only the site itself can be opened.
+
+Every push to `main` on GitHub goes live by itself (Hostinger's auto-deployment, about a minute). The build's
+`asset_versions.py` step tags the links to site.css and site.js with a fingerprint of each file
+(`site.css?v=e96f94a7`): Hostinger tells browsers to keep those two files for 7 days, and the tag changing is what
+makes browsers fetch the new copy right after an update. `site_meta.py` writes `sitemap.xml` and `robots.txt` from
+the site's address (`SITE_URL`), listing every page that is in search.
