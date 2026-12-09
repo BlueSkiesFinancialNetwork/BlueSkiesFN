@@ -93,6 +93,8 @@ WHICH_SEAT = ('Which plan is right for me?',
 SEATS = [
     dict(
         key='cadet', path='cadet/', name='Cadet', plural='Cadets', photo='tile-cadet', case='case-cadet', n=1,
+        check='We gather your training loans, income, savings, spending and insurance, then show you where you '
+              'stand: what you owe and at what rates, where your money goes each month and how big your cushion is.',
         photo_alt='A student pilot at the controls of a small training airplane.',
         title='Financial Planning for Cadets',
         h1='Training debt and building hours.',
@@ -144,6 +146,8 @@ SEATS = [
     ),
     dict(
         key='fo', path='first-officer/', name='First Officer', plural='First Officers', photo='tile-fo',
+        check='We gather your pay and profit sharing, debt, savings, 401(k), benefits and insurance, then show you '
+              'where you stand: where your money goes, what your benefits are worth and where the gaps are.',
         case='case-fo', n=2,
         photo_alt='A first officer at the controls of an airliner above the clouds.',
         title='Financial Planning for First Officers',
@@ -153,7 +157,7 @@ SEATS = [
         where_h='More money, more moving parts.',
         where=['As a first officer, a lot changes at once: bigger paychecks, profit-sharing checks, a new base, a '
                'commute, new benefits and a retirement plan worth understanding.',
-               'Every raise from here is a choice. We help you give each one a job before it disappears into a '
+               'Every raise from here is a choice. We help you give each one a purpose before it disappears into a '
                'bigger lifestyle.'],
         asks=['My pay just jumped. What should I do first?',
               'Where should my profit-sharing check go?',
@@ -196,6 +200,8 @@ SEATS = [
     ),
     dict(
         key='captain', path='captain/', name='Captain', plural='Captains', photo='tile-captain', case='case-captain',
+        check='We gather your pay, tax returns, retirement plans, investments, insurance and estate documents, then '
+              'show you where you stand: what you own, what it costs, what you pay in tax and where the gaps are.',
         n=3,
         photo_alt='A captain at the controls of an airliner, flying toward a sunrise.',
         title='Financial Planning for Captains',
@@ -308,7 +314,7 @@ def approach_strip(s):
     updates = LABELS['Proactive plan updates'][IDX[s['key']]]
     steps = [('Preflight.', 'Understand where you want to go.', 'After the 30-minute mutual fit call, we start with you: your goals, your '
               'Financial Purpose Statement and the life you want around you.'),
-             ('Flight Check.', 'Understand where you are.', 'Pay, debt, savings, benefits, insurance and your airline&rsquo;s retirement plans.'),
+             ('Flight Check.', 'Understand where you are.', s['check']),
              ('Flight Plan.', 'Determine how you&rsquo;ll get there.', 'Your Blue Skies One-Page Financial Flight Plan, with a reason behind every step.'),
              ('In Flight.', 'Stay on course along the way.', f'{updates.split()[0]} proactive plan updates a year in the {s["name"]} seat, adjusted as life changes.')]
     lis = ''.join(f'<li class="sp-step reveal" style="--d:{k * 0.1:.1f}s"><span class="cm-num">0{k + 1}</span>'
@@ -412,7 +418,6 @@ def seat_page(s):
         <a class="sp-case-card reveal" href="{REL}case-stories/{s['path']}">
           {picture(s['case'], '', 1400, 930)}
           <span class="sp-case-body">
-            <span class="eyebrow">Illustrative example</span>
             <span class="sp-case-h">{CASE[s['key']]['first']}&rsquo;s Story: {s['name']}</span>
             <span class="sp-case-p">Meet {CASE[s['key']]['first']}. {CASE[s['key']]['intro']}</span>
             <span class="sp-case-link">Read {CASE[s['key']]['first']}&rsquo;s story {ARROW}</span>
