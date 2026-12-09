@@ -22,8 +22,9 @@ its script, so updating a page means editing its script, then rebuilding.
 | Each airline page | `gen_delta.py`, `gen_united.py`, `gen_alaska.py` and so on. `airline.py` is the layout they share. |
 | Site address, link previews, sitemap, robots.txt, visitor stats | `site_meta.py` |
 
-Notes starting with `NEEDS TREVOR` mark something still waiting on information or a decision. They show up as
-hidden comments in the pages too.
+Notes starting with `NEEDS TREVOR` mark something still waiting on information or a decision. They live in
+the build scripts only: the last build step (`strip_notes.py`) takes them out of the pages, so visitors can't read
+them with View Source. To list what's still open: `grep -rn "NEEDS TREVOR" _build/*.py`.
 
 ## Rebuild and check
 

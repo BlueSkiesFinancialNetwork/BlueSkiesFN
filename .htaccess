@@ -1,0 +1,23 @@
+# Blue Skies Financial Network: live server rules (Hostinger reads this file; Apache and LiteSpeed both understand it).
+#
+# The repository holds more than the website: the build scripts (_build), design notes (_plan), original brand files
+# (_source) and git's own data (.git). If the host deploys the whole repository, those folders sit next to the site.
+# These rules answer "not found" for them, so only the site itself can be opened.
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Working folders: anything under a top-level folder whose name starts with an underscore
+  RewriteRule ^_ - [R=404,L]
+  # Hidden files and folders (.git, .gitignore, .env, .htaccess), except .well-known, which the host uses for the
+  # site's security certificate
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+</IfModule>
+
+# Fallback if the rewrite module is ever off: refuse hidden files outright
+<IfModule !mod_rewrite.c>
+  <FilesMatch "^\.">
+    Require all denied
+  </FilesMatch>
+</IfModule>

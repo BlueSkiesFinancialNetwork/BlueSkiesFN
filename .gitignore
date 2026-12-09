@@ -5,3 +5,11 @@ _review/
 node_modules/
 .DS_Store
 __pycache__/
+
+# Secrets never go in the repository (keys and passwords live in the host's settings, not in files)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
