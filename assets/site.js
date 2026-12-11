@@ -398,6 +398,7 @@
       var pace = W < 640 ? 0.75 : 1;
       mqSec.style.setProperty('--mq-dur', (68 * L / (sum + n * base) / pace).toFixed(2) + 's');
       // Row 1 starts with Delta, just clear of the left fade (one round back, so the track still covers the left end).
+      // Both rows run from the moment the page loads, so they are already moving when a visitor scrolls to them.
       var m1 = Math.round(fade) - L;
       // The two centres of one airline always add up to m1 + m2 + L - gap (mod L): set that to W + L/2 to put the
       // mirror lines at W/2 +/- L/4. Row 2 keeps a shift between -L and 0 so its track always covers both ends.
@@ -408,29 +409,6 @@
     mqLayout();
     var mqTimer;
     window.addEventListener('resize', function () { clearTimeout(mqTimer); mqTimer = setTimeout(mqLayout, 150); });
-    // Hold both rows at the start until the strip comes into view, so Delta leads when it's first seen. Then, as the
-    // rows fade in, they pick up speed gently over about two seconds instead of jumping straight to full speed.
-    // Both rows start in the same frame and speed up together, which keeps them in step.
-    if ('IntersectionObserver' in window) {
-      mqSec.classList.add('mq-wait');
-      var mqIO = new IntersectionObserver(function (entries) {
-        if (!entries[0].isIntersecting) return;
-        mqIO.disconnect();
-        var anims = [];
-        if (mqTracks[0].getAnimations) mqTracks.forEach(function (t) { anims = anims.concat(t.getAnimations()); });
-        anims.forEach(function (a) { a.playbackRate = 0; });
-        mqSec.classList.remove('mq-wait');
-        if (!anims.length) return;
-        var t0 = performance.now(), RAMP = 2200;
-        (function ramp(now) {
-          var k = Math.min(1, Math.max(0, (now - t0) / RAMP));
-          var rate = (1 - Math.cos(Math.PI * k)) / 2;  // eases in and out
-          anims.forEach(function (a) { a.playbackRate = rate; });
-          if (k < 1) raf(ramp);
-        })(t0);
-      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });  // the same moment the rows fade in (Reveal on scroll)
-      mqIO.observe(mqRows[0]);
-    }
     // The button under the strip pauses and restarts both rows together.
     var mqBtn = mqSec.querySelector('.mq-pause');
     if (mqBtn) {

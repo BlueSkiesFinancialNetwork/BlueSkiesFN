@@ -37,17 +37,17 @@ ROW2 = LOGOS[::-1]
 first = [li(*l, spoken=True) for l in LOGOS] + [li(*l, spoken=False, dup=True) for l in LOGOS]
 second = [li(*l, spoken=False) for l in LOGOS] * 2
 row2 = [li(*l, spoken=False) for l in ROW2] * 2
-block = ('<div class="marquee reveal">\n        <div class="marquee-track">\n'
+block = ('<div class="marquee">\n        <div class="marquee-track">\n'
          '          <ul class="marquee-list">\n' + '\n'.join(first) + '\n          </ul>\n'
          '          <ul class="marquee-list" aria-hidden="true">\n' + '\n'.join(second) + '\n          </ul>\n'
          '        </div>\n      </div>\n'
-         '      <div class="marquee marquee-2 reveal" aria-hidden="true" style="--d:0.1s">\n        <div class="marquee-track">\n'
+         '      <div class="marquee marquee-2" aria-hidden="true">\n        <div class="marquee-track">\n'
          '          <ul class="marquee-list">\n' + '\n'.join(row2) + '\n          </ul>\n'
          '          <ul class="marquee-list">\n' + '\n'.join(row2) + '\n          </ul>\n'
          '        </div>\n      </div>')
 p = os.path.join(ROOT, 'index.html')
 s = open(p).read()
-s2, n = re.subn(r'<div class="marquee reveal">.*?</div>\s*</div>(\s*<div class="marquee marquee-2[^>]*>.*?</div>\s*</div>)?',
+s2, n = re.subn(r'<div class="marquee(?: reveal)?">.*?</div>\s*</div>(\s*<div class="marquee marquee-2[^>]*>.*?</div>\s*</div>)?',
                 lambda m: block, s, count=1, flags=re.S)
 assert n == 1, n
 open(p, 'w').write(s2)

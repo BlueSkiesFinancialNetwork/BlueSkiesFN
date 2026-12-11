@@ -328,8 +328,6 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
    so the logos don't spread far apart. */
 .marquee { max-width: 1440px; margin-left: auto; margin-right: auto; }
 @media (max-width: 639px) { .marquee-track { animation-duration: var(--mq-dur, 90.7s); } } /* phones: a quarter slower (site.js sets the exact time) */
-.mq-wait .marquee-track { animation-play-state: paused; } /* held at the start (Delta first) until the strip is in view */
-.marquee.reveal { transform: none; transition: opacity 1.6s var(--ease); } /* the logo rows fade in where they are, no rise, while they pick up speed (site.js) */
 .airlines.is-paused .marquee-track { animation-play-state: paused; }
 @media (hover: hover) and (pointer: fine) {
   .marquee { pointer-events: auto; }
@@ -343,9 +341,20 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .pilot-life { padding: clamp(72px, 9vw, 124px) 0; color: #fff; background: linear-gradient(170deg, var(--navy) 0%, var(--night) 100%); }
 .pl-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 90px); align-items: center; }
 .pilot-life .section-head { margin-bottom: 0; }
-.pilot-life .wingmark path:nth-child(4) { fill: #fff; } /* the navy stripe would vanish on navy */
+/* The wings in the colours of the reversed logo (assets/brand/logo-reversed.svg): white down to sky, as on the header over the video. */
+.pilot-life .wingmark path:nth-child(1) { fill: #fff; }
+.pilot-life .wingmark path:nth-child(2) { fill: var(--pale); }
+.pilot-life .wingmark path:nth-child(3) { fill: #B0DCFF; }
+.pilot-life .wingmark path:nth-child(4) { fill: var(--sky); }
 .pilot-life h2 { color: #fff; font-size: clamp(1.9rem, 1.3rem + 2vw, 2.7rem); text-wrap: balance; }
-.pilot-life h2 .pl-accent { display: block; margin-top: 0.25em; color: var(--sky); }
+.pilot-life h2 .pl-accent { display: block; margin-top: 0.2em; line-height: 1.34; color: var(--sky); } /* room for the stroke between its two lines */
+/* The site's gold pen stroke under the sky-blue line, one stroke per line when it wraps, drawn in as the heading comes into view. */
+.pl-mark {
+  padding-bottom: 0.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath fill='%23F5B841' d='M3 9.55 C 50 7.92, 150 6.88, 197 7.05 C 198.8 7.26, 198.6 8.06, 196.6 8.25 C 150 9.48, 50 10.92, 3.4 10.75 C 1.6 10.44, 1.7 9.74, 3 9.55 Z'/%3E%3C/svg%3E") no-repeat left bottom / 0% 0.42em;
+  transition: background-size 0.9s 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.is-in .pl-mark, .no-js .pl-mark { background-size: 100% 0.42em; }
 .nowrap { white-space: nowrap; }
 .pilot-life .section-head p { margin-top: 16px; max-width: 36em; color: rgba(255, 255, 255, 0.8); text-wrap: pretty; }
 .pilot-life .section-head .pl-lede { margin-top: 24px; font-size: 1.12rem; color: rgba(255, 255, 255, 0.92); }
