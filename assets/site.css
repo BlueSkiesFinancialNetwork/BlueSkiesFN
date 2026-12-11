@@ -339,6 +339,39 @@ html .scribble.is-redraw.is-drawn .scribble-line { animation-delay: 0.2s; } /* c
 .airlines-foot + .disclaimer { margin-top: clamp(18px, 2vw, 24px); }
 .disclaimer { margin-top: clamp(26px, 3vw, 36px); font-size: 0.86rem; font-style: italic; color: rgba(11, 42, 74, 0.68); padding: 0 var(--gutter); }
 
+/* ---------- Not a 9-to-5: a navy band after the logos, the message on the left, four highlights on the right ---------- */
+.pilot-life { padding: clamp(72px, 9vw, 124px) 0; color: #fff; background: linear-gradient(170deg, var(--navy) 0%, var(--night) 100%); }
+.pl-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 90px); align-items: center; }
+.pilot-life .section-head { margin-bottom: 0; }
+.pilot-life .wingmark path:nth-child(4) { fill: #fff; } /* the navy stripe would vanish on navy */
+.pilot-life h2 { color: #fff; font-size: clamp(1.9rem, 1.3rem + 2vw, 2.7rem); text-wrap: balance; }
+.pilot-life h2 .pl-accent { display: block; margin-top: 0.25em; color: var(--sky); }
+.nowrap { white-space: nowrap; }
+.pilot-life .section-head p { margin-top: 16px; max-width: 36em; color: rgba(255, 255, 255, 0.8); text-wrap: pretty; }
+.pilot-life .section-head .pl-lede { margin-top: 24px; font-size: 1.12rem; color: rgba(255, 255, 255, 0.92); }
+.pilot-life .section-head .pl-close { color: #fff; font-weight: 700; }
+.pl-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 20px); }
+.pl-point {
+  padding: clamp(22px, 2.4vw, 30px); border: 1px solid rgba(130, 202, 255, 0.22); border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.05);
+}
+.pl-icon {
+  display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 18px; border-radius: 50%;
+  color: var(--gold); background: rgba(245, 184, 65, 0.1); border: 1px solid rgba(245, 184, 65, 0.4);
+}
+.pl-icon svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pl-point h3 { color: #fff; font-size: 1.15rem; }
+.pl-point p { margin-top: 8px; font-size: 0.97rem; line-height: 1.55; color: rgba(255, 255, 255, 0.8); }
+.pilot-life + .serve { padding-top: var(--section); } /* the logos no longer run straight into Who we serve */
+@media (max-width: 900px) { .pl-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .pl-points { grid-template-columns: 1fr; gap: 12px; }
+  .pl-point { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; padding: 18px 20px; }
+  .pl-icon { grid-row: span 2; width: 48px; height: 48px; margin-bottom: 0; }
+  .pl-icon svg { width: 26px; height: 26px; }
+  .pl-point p { margin-top: 4px; }
+}
+
 /* ---------- Who we serve: flip tiles ---------- */
 .serve { padding: clamp(40px, 5vw, 80px) 0 var(--section); background: linear-gradient(to bottom, var(--cream), #eef6fd); }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 26px); }
